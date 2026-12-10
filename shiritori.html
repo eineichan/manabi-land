@@ -2844,7 +2844,12 @@
       for (var n = 0; n < vs.length; n++) {
         if (vs[n].lang && vs[n].lang.indexOf('ja') === 0) { u.voice = vs[n]; break; }
       }
-      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }
