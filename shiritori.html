@@ -3472,12 +3472,16 @@
     bubble(r.dmg.retry
       ? (r.dmg.total ? '「' + r.word + '」！\nよく みつけたね。' : '「' + r.word + '」…\nなんども おすと ダメージ 0 だよ。\nゆっくり えらぼうね。')
       : ('「' + r.word + '」！\n' + praise()));
-    if (r.dmg.isCrit || (G.combo > 0 && G.combo % 3 === 0)) { speak(praise()); }
+    if (!r.dmg.retry && (r.dmg.isCrit || (G.combo > 0 && G.combo % 3 === 0))) {
+      speak(r.word + '！ ' + praise());
+    } else {
+      speak(r.word);
+    }
     toast(r.dmg.isCrit ? '🔥' : '⚡', dmgText(r.dmg));
     UI.kbText = '';
     if (UI.mode === 'type') { renderKb(); }
 
-    var wait = r.dmg.isCrit ? 980 : 800;
+    var wait = (r.dmg.isCrit || (!r.dmg.retry && G.combo > 0 && G.combo % 3 === 0)) ? 1650 : 1250;
     var g0 = G;
     setTimeout(function () {
       if (G !== g0 || !G) { return; }
@@ -3535,6 +3539,7 @@
       msg2 = '「' + r.first + '」から はじまらないよ！\nつぎは 「' + r.req + '」から だよ。';
     }
     bubble(msg2);
+    if (r.word) { speak(r.word); }
     if (srcEl) { shake(srcEl); }
     SR.retry(G);
     var healed = false;
