@@ -1,1654 +1,3046 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#FFF3F9">
-<meta name="format-detection" content="telephone=no">
-<meta name="description" content="わくわく ゲームパーク。こくご、さんすう、たしざんくく、しりとり、ひゃくにんいっしゅ、にほんちず、こっき、つみき＆てんかいずの 8つの ゲームが あるよ。">
-<meta name="apple-mobile-web-app-title" content="わくわくゲームパーク">
-<title>🎉 わくわく ゲームパーク</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFB3D2'/%3E%3Cstop offset='1' stop-color='%23FF7FB0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M50 16c3 12 7 20 12 26 6 5 14 8 22 8-8 0-16 3-22 8-5 6-9 14-12 26-3-12-7-20-12-26-6-5-14-8-22-8 8 0 16-3 22-8 5-6 9-14 12-26z' fill='%23fff'/%3E%3Ccircle cx='24' cy='24' r='7' fill='%23FFF178'/%3E%3Ccircle cx='78' cy='78' r='5' fill='%237BE0C0'/%3E%3C/svg%3E">
-<style>
-  /* ===== palette ===== */
-  :root{
-    --ink:#53323F;
-    --ink2:#8A6478;
-    --cream:#FFFCF5;
-    /* card colors */
-    --pk1:#FFE6F0; --pk2:#FFC3DC; --pkd:#F49CBF; --pkt:#A02B5C;
-    --bl1:#E8ECFF; --bl2:#CBD6FF; --bld:#A3B2F2; --blt:#37479B;
-    --gr1:#E1FBEC; --gr2:#BBF1D5; --grd:#82D9AA; --grt:#106B49;
-    --yl1:#FFF6D6; --yl2:#FFE39C; --yld:#F0C261; --ylt:#7A4A00;
-    --sk1:#E0F5FF; --sk2:#BCE7FF; --skd:#82C9ED; --skt:#0F5C82;
-    --pp1:#F4E6FF; --pp2:#E0C8FF; --ppd:#BE93E9; --ppt:#5D2691;
-    --ic1:#E4F7FA; --ic2:#B7E5F0; --icd:#7FC8DA; --ict:#1B6478;
-  }
-  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{overflow-x:hidden;height:100%}
-  html,body{height:100%}
-  body{
-    margin:0;height:100vh;height:100dvh;overflow:hidden;
-    color:var(--ink);
-    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    background-color:var(--cream);
-    background-image:
-      radial-gradient(120% 70% at 2% -6%, #FFDFEF 0%, rgba(255,223,239,0) 58%),
-      radial-gradient(110% 66% at 102% 0%, #DDEBFF 0%, rgba(221,235,255,0) 56%),
-      radial-gradient(120% 76% at 50% 108%, #FFF3C9 0%, rgba(255,243,201,0) 62%),
-      linear-gradient(180deg,#FFFCF6 0%,#FFF6FB 46%,#F1FAFF 100%);
-    background-attachment:fixed;
-    padding:calc(4px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
-    display:flex;flex-direction:column;
-  }
-  body.lock{overflow:hidden}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0D1528">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="わくわく ゲームパーク。こくご、さんすう、たしざんくく、しりとり、ひゃくにんいっしゅ、にほんちず、こっき、つみき＆てんかいずの 8つの ゲームが あるよ。">
+  <meta name="apple-mobile-web-app-title" content="わくわくゲームパーク">
+  <title>🎉 わくわく ゲームパーク</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231B2D5E'/%3E%3Cstop offset='1' stop-color='%230C1630'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M50 16c3 12 7 20 12 26 6 5 14 8 22 8-8 0-16 3-22 8-5 6-9 14-12 26-3-12-7-20-12-26-6-5-14-8-22-8 8 0 16-3 22-8 5-6 9-14 12-26z' fill='%2345E0FF'/%3E%3C/svg%3E">
+  <style>
+    /* === Tokens === */
+    :root {
+      /* Base colors */
+      --bg-top: #0D1528;
+      --bg-mid: #162447;
+      --bg-bottom: #0F1A30;
+      --ink: #F3F8FF;
+      --ink-soft: #C3D1EC;
+      --ink-mute: #8FA3C6;
+      --line: rgba(255, 255, 255, .12);
+      --line-strong: rgba(255, 255, 255, .22);
+      --cyan: #45E0FF;
+      --cyan-rgb: 69, 224, 255;
+      --shadow: rgba(2, 6, 18, .45);
 
-  /* ===== floating deco ===== */
-  .deco span{
-    position:fixed;pointer-events:none;z-index:0;line-height:1;
-    font-size:var(--fs);opacity:.7;
-    animation:floaty var(--dur) ease-in-out infinite alternate;
-    animation-delay:var(--dl);
-    filter:drop-shadow(0 4px 6px rgba(160,110,150,.16));
-  }
-  .d1{left:2%;top:9%;--fs:clamp(16px,3.6vw,28px);--dur:4.4s;--dl:0s}
-  .d2{right:3%;top:6%;--fs:clamp(14px,3.2vw,24px);--dur:5.6s;--dl:.6s}
-  .d3{left:5%;top:48%;--fs:clamp(13px,3vw,22px);--dur:6.2s;--dl:1.1s}
-  .d4{right:4%;top:44%;--fs:clamp(16px,3.8vw,26px);--dur:5s;--dl:.3s}
-  .d5{left:9%;bottom:8%;--fs:clamp(13px,3vw,22px);--dur:5.4s;--dl:.9s}
-  .d6{right:8%;bottom:12%;--fs:clamp(14px,3.2vw,24px);--dur:4.8s;--dl:1.4s}
-  .d7{left:46%;top:2%;--fs:clamp(12px,2.8vw,20px);--dur:6.6s;--dl:.5s}
-  .d8{right:30%;bottom:2%;--fs:clamp(12px,2.8vw,20px);--dur:5.8s;--dl:1.7s}
-  @keyframes floaty{
-    from{transform:translateY(0) rotate(-8deg) scale(1)}
-    to{transform:translateY(-16px) rotate(8deg) scale(1.06)}
-  }
+      /* Game accents (RGB triplets) */
+      --ac-kokugo: 255, 111, 165;
+      --ac-sansu: 90, 150, 255;
+      --ac-tashizan: 255, 145, 79;
+      --ac-shiritori: 76, 224, 143;
+      --ac-hyakunin: 255, 209, 92;
+      --ac-todofuken: 47, 195, 232;
+      --ac-kokki: 170, 140, 255;
+      --ac-zukei: 138, 228, 255;
 
-  /* ===== layout ===== */
-  .wrap{
-    position:relative;z-index:1;
-    width:100%;max-width:760px;margin:0 auto;
-    height:100%;min-height:0;
-    display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,.8vh,10px);
-  }
+      /* Radius */
+      --r-card: clamp(16px, 2.4vw, 26px);
+      --r-panel: 20px;
+      --r-box: 24px;
+      --r-pill: 999px;
 
-  /* ===== header ===== */
-  header{text-align:center;padding:0 2px}
-  .logo{
-    margin:0;display:inline-flex;align-items:center;justify-content:center;gap:.16em;flex-wrap:nowrap;
-    font-size:clamp(17px,3.6vh,40px);font-weight:900;letter-spacing:.03em;line-height:1.1;
-    color:#4E2C42;
-    text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9),0 4px 10px rgba(180,120,160,.18);
-  }
-  .logo .party{
-    display:inline-block;font-size:1.12em;transform-origin:50% 90%;
-    animation:wiggle 2.4s ease-in-out infinite;
-    filter:drop-shadow(0 4px 8px rgba(180,120,160,.25));
-  }
-  @keyframes wiggle{
-    0%,100%{transform:rotate(-10deg) translateY(0)}
-    50%{transform:rotate(10deg) translateY(-4px)}
-  }
-  .sub{
-    margin:.15em 0 0;font-size:clamp(9.5px,1.6vh,15px);font-weight:800;
-    letter-spacing:.05em;color:var(--ink2);
-  }
+      /* Type scale (fluid, one-screen layout) */
+      --fs-logo: clamp(17px, 3.6vh, 40px);
+      --fs-sub: clamp(9.5px, 1.6vh, 15px);
+      --fs-q: clamp(9.5px, 1.7vh, 14px);
+      --fs-add: clamp(9px, 1.6vh, 13px);
+      --fs-pill: clamp(9.5px, 1.7vh, 14px);
+      --fs-name: clamp(12px, 2.6vh, 28px);
+      --fs-desc: clamp(8px, 1.55vh, 14px);
+      --fs-ptxt: clamp(7.5px, 1.35vh, 13px);
+      --fs-note: clamp(8.5px, 1.45vh, 13px);
+      --fs-parent: clamp(8.5px, 1.4vh, 12.5px);
+      --fs-ico: clamp(17px, 3.7vh, 46px);
 
-  /* ===== cards ===== */
-  .grid{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-auto-rows:minmax(0,1fr);
-    gap:clamp(5px,1vh,14px);
-    flex:1 1 auto;min-height:0;
-  }
-  a.card{
-    --c1:#fff;--c2:#eee;--cd:#ddd;--ct:#555;
-    position:relative;overflow:hidden;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(1px,.5vh,7px);
-    min-height:0;height:100%;
-    padding:clamp(4px,1vh,16px) clamp(5px,1.4vw,16px);
-    text-align:center;text-decoration:none;color:var(--ct);
-    border:3px solid #fff;border-radius:clamp(15px,2.6vw,32px);
-    background:linear-gradient(180deg,var(--c1),var(--c2));
-    box-shadow:
-      0 clamp(5px,1vh,9px) 0 var(--cd),
-      0 clamp(10px,1.8vh,18px) clamp(16px,2.6vh,30px) rgba(126,84,112,.16),
-      inset 0 2px 0 rgba(255,255,255,.85);
-    transition:transform .13s cubic-bezier(.2,.9,.3,1.4),box-shadow .13s ease;
-    -webkit-user-select:none;user-select:none;
-    -webkit-touch-callout:none;
-  }
-  a.card::before{
-    content:"";position:absolute;left:6%;right:6%;top:3px;height:42%;
-    border-radius:50%;pointer-events:none;
-    background:radial-gradient(58% 100% at 50% 0%,rgba(255,255,255,.72),rgba(255,255,255,0) 72%);
-  }
-  a.card:active{
-    transform:translateY(6px) scale(.975);
-    box-shadow:
-      0 1px 0 var(--cd),
-      0 3px 8px rgba(126,84,112,.2),
-      inset 0 2px 0 rgba(255,255,255,.85);
-  }
-  @media (hover:hover){
-    a.card:hover{transform:translateY(-4px) scale(1.015)}
-  }
-  a.card:focus-visible{outline:3px solid #7C6FE0;outline-offset:3px}
+      /* Sizes */
+      --ico-size: clamp(32px, 6.6vh, 84px);
+      --pbar-h: clamp(4px, 1.1vh, 8px);
+      --pill-h: clamp(28px, 4.6vh, 38px);
+      --add-h: clamp(26px, 4.2vh, 34px);
+      --parent-h: clamp(26px, 4vh, 34px);
 
-  .ico{
-    position:relative;display:grid;place-items:center;line-height:1;
-    width:clamp(32px,6.6vh,86px);height:clamp(32px,6.6vh,86px);
-    border-radius:50%;background:rgba(255,255,255,.92);
-    font-size:clamp(17px,3.7vh,48px);
-    box-shadow:0 3px 0 rgba(255,255,255,.7),0 6px 14px rgba(120,80,110,.14),inset 0 -3px 0 rgba(150,110,140,.06);
-    animation:bob 2.8s ease-in-out infinite alternate;
-  }
-  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-  a.card:nth-child(2) .ico{animation-delay:.25s}
-  a.card:nth-child(3) .ico{animation-delay:.5s}
-  a.card:nth-child(4) .ico{animation-delay:.15s}
-  a.card:nth-child(5) .ico{animation-delay:.4s}
-  a.card:nth-child(6) .ico{animation-delay:.6s}
+      /* Spacing */
+      --gap-wrap: clamp(4px, .9vh, 10px);
+      --gap-card: clamp(6px, 1vh, 14px);
+      --pad-card-y: clamp(4px, .7vh, 14px);
+      --pad-card-x: clamp(6px, 1.4vw, 16px);
+      --pad-panel: clamp(4px, 1.1vh, 9px) 10px clamp(5px, 1.2vh, 10px);
+    }
 
-  .name{
-    font-size:clamp(12px,2.6vh,28px);font-weight:900;letter-spacing:.01em;line-height:1.12;
-    text-wrap:balance;
-  }
-  .w{display:inline-block;white-space:nowrap}
-  .desc{
-    font-size:clamp(8px,1.55vh,14px);font-weight:800;line-height:1.18;letter-spacing:.01em;
-    opacity:.92;
-  }
-  .tw{
-    position:absolute;right:6px;top:4px;line-height:1;
-    font-size:clamp(11px,2.6vw,18px);opacity:.9;
-    animation:twinkle 2.2s ease-in-out infinite;
-  }
-  @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(12deg)}}
+    /* === Base === */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* ===== players ===== */
-  .pp{
-    display:flex;flex-direction:column;gap:clamp(3px,.7vh,6px);flex:0 0 auto;
-    padding:clamp(4px,1.1vh,9px) 9px clamp(5px,1.2vh,10px);border-radius:20px;
-    background:rgba(255,255,255,.78);border:2px solid #FFE3EF;
-    box-shadow:0 6px 16px rgba(180,120,160,.10);
-  }
-  .pp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .pp-q{
-    font-size:clamp(9.5px,1.7vh,14px);font-weight:900;letter-spacing:.03em;
-    color:#A02B5C;white-space:nowrap;
-  }
-  .pp-add{
-    flex:0 0 auto;min-height:clamp(26px,4.2vh,34px);border:0;border-radius:999px;padding:5px 11px;
-    background:linear-gradient(180deg,#FFD9E8,#FFB9D4);color:#8E2A57;
-    font-family:inherit;font-size:clamp(9px,1.6vh,13px);font-weight:900;
-    box-shadow:0 3px 0 #F7A9C8;cursor:pointer;white-space:nowrap;
-  }
-  .pp-add:active{transform:translateY(2px);box-shadow:0 1px 0 #F7A9C8}
-  .pp-pills{
-    display:flex;gap:6px;overflow-x:auto;padding:2px 1px;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;
-  }
-  .pp-pills::-webkit-scrollbar{display:none}
-  .pp-pill{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;max-width:172px;
-    min-height:clamp(28px,4.6vh,38px);padding:4px 12px;border-radius:999px;
-    border:2px solid #F3E2EA;background:#fff;color:#8A6478;
-    font-family:inherit;font-size:clamp(9.5px,1.7vh,14px);font-weight:900;cursor:pointer;
-  }
-  .pp-pill .em{font-size:1.1em;line-height:1}
-  .pp-pill .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pp-pill.on{
-    border-color:#FF9CC1;background:linear-gradient(180deg,#FFE7F1,#FFD2E5);
-    color:#8E2A57;box-shadow:0 3px 0 #FFB3D2;
-  }
-  .pp-pill:active{transform:translateY(1px)}
-  .pp-empty{font-size:clamp(10.5px,2.7vw,13px);font-weight:800;color:#A9959F}
+    html {
+      height: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
 
-  /* ===== add player modal ===== */
-  .pp-modal{
-    position:fixed;inset:0;z-index:70;display:none;
-    align-items:center;justify-content:center;padding:16px;
-    background:rgba(76,44,62,.42);
-    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  }
-  .pp-modal.open{display:flex}
-  .pp-box{
-    width:100%;max-width:380px;max-height:88vh;max-height:88svh;overflow:auto;
-    background:#FFFDF8;border-radius:26px;padding:18px 16px 16px;
-    border:1px solid #F3E6EC;box-shadow:0 26px 70px rgba(70,40,60,.36);text-align:center;
-  }
-  .pp-box h2{margin:0 0 4px;font-size:clamp(15px,4.2vw,19px);color:#4E2C42}
-  .pp-box .lead{margin:0 0 12px;font-size:clamp(10.5px,2.8vw,12.5px);font-weight:800;color:#9C8494;line-height:1.4}
-  .pp-ics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
-  .pp-ics button{
-    width:40px;height:40px;border-radius:50%;border:2px solid #F3E2EA;background:#fff;
-    font-size:20px;line-height:1;font-family:inherit;cursor:pointer;
-  }
-  .pp-ics button.on{border-color:#FF9CC1;background:#FFF0F6;box-shadow:0 2px 0 #FFC3DC}
-  .pp-input{
-    width:100%;min-height:46px;border-radius:16px;border:2px solid #F0DCE7;background:#fff;
-    padding:11px 14px;font-family:inherit;font-size:16px;font-weight:800;color:#53323F;text-align:center;
-  }
-  .pp-input:focus{outline:3px solid #FFC3DC;outline-offset:1px}
-  .pp-err{margin:6px 0 0;min-height:1.2em;font-size:11.5px;font-weight:800;color:#B03A56}
-  .pp-btns{display:flex;gap:8px;margin-top:6px}
-  .pp-btns button{
-    flex:1;min-height:44px;border-radius:14px;border:1.5px solid #F0DCE7;background:#fff;
-    font-family:inherit;font-weight:900;font-size:14px;color:#7B4E67;cursor:pointer;
-  }
-  .pp-btns button.save{background:linear-gradient(180deg,#FFD9E8,#FFB9D4);border-color:#F7A9C8;color:#8E2A57}
+    html,
+    body {
+      height: 100%;
+    }
 
-  /* progress badge */
-  .prog{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:1px}
-  .pbar{
-    width:100%;max-width:180px;height:clamp(4px,1.1vh,8px);border-radius:999px;
-    background:rgba(255,255,255,.8);
-    box-shadow:inset 0 1px 2px rgba(110,70,100,.18);
-    overflow:hidden;
-  }
-  .pbar i{
-    display:block;height:100%;width:0;border-radius:999px;
-    background:var(--ct);opacity:.8;
-    transition:width .5s ease;
-  }
-  .ptxt{
-    font-size:clamp(7.5px,1.35vh,13px);font-weight:900;letter-spacing:.02em;
-    line-height:1.2;white-space:nowrap;
-  }
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding:
+        calc(4px + env(safe-area-inset-top))
+        calc(10px + env(safe-area-inset-right))
+        calc(6px + env(safe-area-inset-bottom))
+        calc(10px + env(safe-area-inset-left));
+      color: var(--ink);
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg-top);
+      background-image:
+        radial-gradient(60% 42% at 12% -4%, rgba(56, 132, 255, .30), rgba(56, 132, 255, 0) 70%),
+        radial-gradient(55% 38% at 100% 4%, rgba(44, 210, 255, .20), rgba(44, 210, 255, 0) 70%),
+        radial-gradient(70% 46% at 50% 108%, rgba(104, 86, 255, .22), rgba(104, 86, 255, 0) 70%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+    }
 
-  /* card colors */
-  a.c-kokugo{--c1:var(--pk1);--c2:var(--pk2);--cd:var(--pkd);--ct:var(--pkt)}
-  a.c-sansu{--c1:var(--bl1);--c2:var(--bl2);--cd:var(--bld);--ct:var(--blt)}
-  a.c-shiritori{--c1:var(--gr1);--c2:var(--gr2);--cd:var(--grd);--ct:var(--grt)}
-  a.c-hyakunin{--c1:var(--yl1);--c2:var(--yl2);--cd:var(--yld);--ct:var(--ylt)}
-  a.c-todofuken{--c1:var(--sk1);--c2:var(--sk2);--cd:var(--skd);--ct:var(--skt)}
-  a.c-kokki{--c1:var(--pp1);--c2:var(--pp2);--cd:var(--ppd);--ct:var(--ppt)}
-  a.c-zukei{--c1:var(--ic1);--c2:var(--ic2);--cd:var(--icd);--ct:var(--ict)}
-  a.c-tashizan{--c1:#FFEFE9;--c2:#FFD3C4;--cd:#F0A08C;--ct:#8E4630}
+    /* Subtle dot grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(150, 196, 255, .16) 1px, transparent 1.4px);
+      background-size: 22px 22px;
+      opacity: .55;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, .6) 100%);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, .6) 100%);
+    }
 
-  /* ===== footer ===== */
-  footer{text-align:center;padding:0 2px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(2px,.6vh,6px)}
-  footer br{display:none}
-  .home-note{
-    display:inline-flex;align-items:center;gap:.4em;
-    margin:0;padding:.28em .8em;border-radius:999px;
-    background:rgba(255,255,255,.8);
-    border:2px dashed #F0DCE8;
-    color:var(--ink2);font-size:clamp(8.5px,1.45vh,13px);font-weight:800;
-    letter-spacing:.02em;line-height:1.25;
-  }
-  .parent-open{
-    display:inline-flex;align-items:center;gap:.35em;
-    margin-top:0;padding:.4em .9em;border-radius:999px;
-    border:1.5px solid #EADDE6;background:rgba(255,255,255,.66);
-    color:#9C8494;font-size:clamp(8.5px,1.4vh,12.5px);font-weight:800;
-    font-family:inherit;letter-spacing:.02em;line-height:1.2;cursor:pointer;
-    min-height:clamp(26px,4vh,34px);
-  }
-  .parent-open:active{transform:translateY(1px)}
+    body.lock {
+      overflow: hidden;
+    }
 
-  /* ===== parent panel ===== */
-  .pm{
-    position:fixed;inset:0;z-index:60;display:none;
-    align-items:center;justify-content:center;
-    padding:14px;
-    background:rgba(76,44,62,.42);
-    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  }
-  .pm.open{display:flex}
-  .pm-card{
-    position:relative;width:100%;max-width:540px;max-height:90vh;max-height:90svh;
-    display:flex;flex-direction:column;
-    background:#FFFDF8;color:#4B3A42;
-    border-radius:24px;border:1px solid #F3E6EC;
-    box-shadow:0 26px 70px rgba(70,40,60,.36);
-    font-size:13px;line-height:1.55;
-  }
-  .pm-head{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:14px 16px 10px;border-bottom:1px solid #F5E9EE;
-  }
-  .pm-head h2{margin:0;font-size:16px;letter-spacing:.02em}
-  .pm-x{
-    flex:0 0 auto;border:0;background:#F4E8EF;color:#8A5F76;
-    border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;
-  }
-  .pm-x:active{transform:translateY(1px)}
-  .pm-body{overflow:auto;padding:12px 16px 4px;-webkit-overflow-scrolling:touch}
-  .pm-lead{margin:0 0 10px;color:#8B7280;font-size:12px}
-  .pm-app{border-top:1px dashed #F0E3EA;padding:10px 0 8px}
-  .pm-app:first-of-type{border-top:0;padding-top:0}
-  .pm-app h3{
-    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-    margin:0 0 6px;font-size:13.5px;font-weight:800;color:#5C3B50;
-  }
-  .pm-app h3 .pm-tot{
-    margin-left:auto;font-size:11.5px;font-weight:800;color:#93707F;
-    background:#F8EFF4;border-radius:999px;padding:2px 9px;white-space:nowrap;
-  }
-  .pm-ul{margin:0;padding:0;list-style:none}
-  .pm-ul li{
-    display:flex;align-items:baseline;gap:8px;
-    padding:3px 0;font-size:12.5px;
-  }
-  .pm-ul li b{font-weight:800;color:#4B3A42;white-space:nowrap}
-  .pm-ul li span{margin-left:auto;color:#7E6673;text-align:right}
-  .pm-empty{margin:2px 0;color:#A9959F;font-size:12px}
-  .pm-foot{border-top:1px solid #F5E9EE;padding:12px 16px 14px}
-  .pm-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .pm-btn{
-    flex:1 1 46%;min-height:44px;
-    border-radius:14px;border:1.5px solid #F0DCE7;background:#fff;
-    color:#7B4E67;font:inherit;font-weight:800;font-size:13px;
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    cursor:pointer;
-  }
-  .pm-btn.primary{background:linear-gradient(180deg,#FFD9E8,#FFB9D4);border-color:#F7A9C8;color:#8E2A57}
-  .pm-btn:active{transform:translateY(1px)}
-  .pm-msg{
-    margin:10px 0 0;min-height:1.4em;font-size:12.5px;font-weight:700;color:#3E7A5E;
-  }
-  .pm-msg.err{color:#B03A56}
-  .pm-confirm{
-    margin-top:10px;padding:10px 12px;border-radius:14px;
-    background:#FFF6E6;border:1px solid #F6E3BE;font-size:12.5px;color:#7A5A2E;
-  }
-  .pm-confirm p{margin:0 0 8px}
-  .pm-confirm .pm-actions{margin-top:2px}
-  .pm-warn{margin:8px 0 0;font-size:11.5px;color:#9C8894}
+    /* === Layout === */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--gap-wrap);
+    }
 
-  /* たてが ひくい がめん（iPhone たて・よこ） */
-  @media (max-height:700px){
-    .logo{font-size:clamp(17px,3.4vh,26px)}
-    .sub{display:none}
-    .pp{padding:3px 8px 4px}
-    .pp-q{font-size:10px}
-    .home-note{display:none}
-    .parent-open{min-height:26px;padding:.3em .8em}
-    .tw{font-size:11px}
-  }
+    /* === Header === */
+    header {
+      text-align: center;
+      padding: 0 2px;
+    }
 
-  /* よこもち タブレット：4れつ × 2だん で ひろく みる */
-  @media (orientation:landscape) and (min-width:900px){
-    .wrap{max-width:1000px}
-    .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .logo{font-size:clamp(22px,4vh,34px)}
-    .sub{font-size:clamp(10px,1.7vh,14px)}
-    .ico{width:clamp(40px,8vh,84px);height:clamp(40px,8vh,84px);font-size:clamp(21px,4.4vh,46px)}
-    .name{font-size:clamp(14px,2.9vh,24px)}
-    .desc{font-size:clamp(9.5px,1.8vh,13px)}
-    .ptxt{font-size:clamp(8.5px,1.5vh,12px)}
-    .pbar{max-width:150px}
-  }
+    .logo {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .14em;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      font-size: var(--fs-logo);
+      font-weight: 900;
+      letter-spacing: .03em;
+      line-height: 1.15;
+    }
 
-  @media (max-width:344px){
-    body{padding-left:6px;padding-right:6px}
-    .grid{gap:5px}
-    a.card{border-radius:14px;border-width:2px;padding:4px 3px;gap:1px}
-    .ico{width:30px;height:30px;font-size:16px}
-    .name{font-size:11.5px}
-    .desc{font-size:7.5px;line-height:1.16}
-    .ptxt{font-size:7.5px}
-    .pbar{height:4px}
-    .logo{font-size:16px}
-    .home-note{display:none}
-  }
+    .logo .party {
+      display: inline-block;
+      font-size: 1.05em;
+      transform-origin: 50% 90%;
+      animation: wiggle 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 2px 8px rgba(69, 224, 255, .35));
+    }
 
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none !important;transition:none !important}
-  }
-</style>
+    .logo-txt {
+      color: #F5FAFF;
+      text-shadow: 0 2px 0 rgba(6, 14, 32, .7), 0 0 18px rgba(69, 224, 255, .35);
+    }
+
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .logo-txt {
+        background: linear-gradient(180deg, #FFFFFF 28%, #A9EEFF 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 0 14px rgba(69, 224, 255, .38));
+      }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    .sub {
+      margin: .3em 0 0;
+      font-size: var(--fs-sub);
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--ink-soft);
+    }
+
+    /* === Player picker === */
+    .pp {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(3px, .7vh, 6px);
+      padding: var(--pad-panel);
+      border-radius: var(--r-panel);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .04));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 10px 24px rgba(2, 6, 18, .30);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .pp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pp-q {
+      font-size: var(--fs-q);
+      font-weight: 900;
+      letter-spacing: .03em;
+      color: #9FE8FF;
+      white-space: nowrap;
+    }
+
+    .pp-add {
+      flex: 0 0 auto;
+      min-height: var(--add-h);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(var(--cyan-rgb), .55);
+      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .30), rgba(var(--cyan-rgb), .12));
+      color: #E6FBFF;
+      font-family: inherit;
+      font-size: var(--fs-add);
+      font-weight: 900;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(12, 86, 116, .9), 0 0 14px rgba(var(--cyan-rgb), .18);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+
+    .pp-add:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(12, 86, 116, .9);
+    }
+
+    .pp-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 1px 3px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .pp-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pp-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 172px;
+      min-height: var(--pill-h);
+      padding: 4px 13px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--line-strong);
+      background: rgba(255, 255, 255, .05);
+      color: #C6D4EE;
+      font-family: inherit;
+      font-size: var(--fs-pill);
+      font-weight: 900;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, color .15s ease;
+    }
+
+    .pp-pill .em {
+      font-size: 1.1em;
+      line-height: 1;
+    }
+
+    .pp-pill .nm {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pp-pill.on {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .34), rgba(var(--cyan-rgb), .12));
+      color: #F2FDFF;
+      box-shadow:
+        0 0 0 3px rgba(var(--cyan-rgb), .14),
+        0 3px 0 rgba(14, 104, 138, .95),
+        0 0 18px rgba(var(--cyan-rgb), .32);
+    }
+
+    .pp-pill:active {
+      transform: translateY(1px);
+    }
+
+    .pp-empty {
+      font-size: clamp(10.5px, 2.7vw, 13px);
+      font-weight: 800;
+      color: var(--ink-mute);
+    }
+
+    /* === Game grid === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+      gap: var(--gap-card);
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* === Game card === */
+    .card {
+      --ac: var(--ac-kokugo);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1px, .35vh, 6px);
+      min-height: 0;
+      height: 100%;
+      padding: var(--pad-card-y) var(--pad-card-x);
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      border-radius: var(--r-card);
+      border: 1px solid rgba(var(--ac), .42);
+      background:
+        radial-gradient(120% 78% at 50% 0%, rgba(var(--ac), .24), rgba(var(--ac), 0) 64%),
+        linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025)),
+        rgba(16, 26, 52, .72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .18),
+        0 4px 0 rgba(var(--ac), .34),
+        0 12px 22px var(--shadow);
+      transition: transform .13s cubic-bezier(.2, .9, .3, 1.4), box-shadow .13s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 0;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background: linear-gradient(90deg, rgba(var(--ac), 0), rgb(var(--ac)), rgba(var(--ac), 0));
+      pointer-events: none;
+    }
+
+    .card:active {
+      transform: translateY(4px) scale(.985);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .18),
+        0 1px 0 rgba(var(--ac), .34),
+        0 4px 10px var(--shadow);
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .18),
+          0 6px 0 rgba(var(--ac), .40),
+          0 16px 26px var(--shadow),
+          0 0 22px rgba(var(--ac), .20);
+      }
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .ico {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: var(--ico-size);
+      height: var(--ico-size);
+      border-radius: 50%;
+      font-size: var(--fs-ico);
+      line-height: 1;
+      background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .30), rgba(var(--ac), .22) 58%, rgba(var(--ac), .10));
+      border: 1px solid rgba(var(--ac), .6);
+      box-shadow: 0 0 0 3px rgba(var(--ac), .14), inset 0 -3px 6px rgba(0, 0, 0, .25);
+    }
+
+    .ico::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      box-shadow: 0 0 14px 2px rgba(var(--ac), .45);
+      opacity: .55;
+      animation: pulse 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .35; }
+      50% { opacity: .9; }
+    }
+
+    .card:nth-child(2) .ico::after { animation-delay: .3s; }
+    .card:nth-child(3) .ico::after { animation-delay: .6s; }
+    .card:nth-child(4) .ico::after { animation-delay: .15s; }
+    .card:nth-child(5) .ico::after { animation-delay: .45s; }
+    .card:nth-child(6) .ico::after { animation-delay: .75s; }
+    .card:nth-child(7) .ico::after { animation-delay: .25s; }
+    .card:nth-child(8) .ico::after { animation-delay: .55s; }
+
+    .name {
+      font-size: var(--fs-name);
+      font-weight: 900;
+      letter-spacing: .01em;
+      line-height: 1.15;
+      color: #F7FBFF;
+      text-shadow: 0 1px 0 rgba(4, 10, 24, .6);
+      text-wrap: balance;
+    }
+
+    .w {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .desc {
+      font-size: var(--fs-desc);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: .01em;
+      color: var(--ink-soft);
+      text-wrap: balance;
+    }
+
+    .prog {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+      margin-top: 1px;
+    }
+
+    .pbar {
+      width: 100%;
+      max-width: 150px;
+      height: var(--pbar-h);
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, .14);
+      overflow: hidden;
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, rgba(var(--ac), .80), rgb(var(--ac)));
+      box-shadow: 0 0 8px rgba(var(--ac), .8);
+      transition: width .5s ease;
+    }
+
+    .ptxt {
+      font-size: var(--fs-ptxt);
+      font-weight: 900;
+      letter-spacing: .02em;
+      line-height: 1.15;
+      color: #B9C9E6;
+      white-space: nowrap;
+    }
+
+    /* Card accents */
+    .c-kokugo { --ac: var(--ac-kokugo); }
+    .c-sansu { --ac: var(--ac-sansu); }
+    .c-tashizan { --ac: var(--ac-tashizan); }
+    .c-shiritori { --ac: var(--ac-shiritori); }
+    .c-hyakunin { --ac: var(--ac-hyakunin); }
+    .c-todofuken { --ac: var(--ac-todofuken); }
+    .c-kokki { --ac: var(--ac-kokki); }
+    .c-zukei { --ac: var(--ac-zukei); }
+
+    /* === Footer === */
+    footer {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(2px, .6vh, 6px);
+      padding: 0 2px;
+      text-align: center;
+    }
+
+    .home-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .4em;
+      margin: 0;
+      padding: .3em .85em;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .05);
+      color: var(--ink-soft);
+      font-size: var(--fs-note);
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.25;
+    }
+
+    .parent-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35em;
+      min-height: var(--parent-h);
+      padding: .4em 1em;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .06);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: var(--fs-parent);
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+
+    .parent-open:hover {
+      border-color: rgba(var(--cyan-rgb), .55);
+      color: #DFF9FF;
+    }
+
+    .parent-open:active {
+      transform: translateY(1px);
+    }
+
+    /* === Player modal === */
+    .pp-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 10, 24, .62);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+    }
+
+    .pp-modal.open {
+      display: flex;
+    }
+
+    .pp-box {
+      width: 100%;
+      max-width: 380px;
+      max-height: 88vh;
+      max-height: 88svh;
+      overflow: auto;
+      padding: 20px 16px 16px;
+      text-align: center;
+      color: var(--ink);
+      border-radius: var(--r-box);
+      border: 1px solid rgba(var(--cyan-rgb), .28);
+      background: linear-gradient(180deg, #17254A, #0D1730);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .10);
+    }
+
+    .pp-box h2 {
+      margin: 0 0 4px;
+      font-size: clamp(15px, 4.2vw, 19px);
+      color: #F3FAFF;
+    }
+
+    .pp-box .lead {
+      margin: 0 0 12px;
+      font-size: clamp(10.5px, 2.8vw, 12.5px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .pp-ics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pp-ics button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line-strong);
+      background: rgba(255, 255, 255, .06);
+      font-size: 20px;
+      line-height: 1;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .pp-ics button.on {
+      border-color: var(--cyan);
+      background: rgba(var(--cyan-rgb), .18);
+      box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), .16), 0 0 14px rgba(var(--cyan-rgb), .35);
+    }
+
+    .pp-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line-strong);
+      background: rgba(255, 255, 255, .07);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .pp-input::placeholder {
+      color: #7E92B6;
+    }
+
+    .pp-input:focus {
+      outline: 2px solid rgba(var(--cyan-rgb), .65);
+      outline-offset: 1px;
+      border-color: var(--cyan);
+    }
+
+    .pp-err {
+      margin: 6px 0 0;
+      min-height: 1.2em;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FF93A8;
+    }
+
+    .pp-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pp-btns button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .06);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 14px;
+      color: #CFE0FA;
+      cursor: pointer;
+    }
+
+    .pp-btns button.save {
+      border-color: rgba(var(--cyan-rgb), .7);
+      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .38), rgba(26, 168, 214, .38));
+      color: #F2FDFF;
+      box-shadow: 0 3px 0 rgba(10, 92, 122, .95);
+    }
+
+    .pp-btns button.save:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(10, 92, 122, .95);
+    }
+
+    /* === Parent panel === */
+    .pm {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(4, 10, 24, .62);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+    }
+
+    .pm.open {
+      display: flex;
+    }
+
+    .pm-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      max-height: 90svh;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--r-box);
+      border: 1px solid rgba(var(--cyan-rgb), .24);
+      background: linear-gradient(180deg, #17254A, #0D1730);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .10);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .pm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pm-head h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: .02em;
+      color: #F3FAFF;
+    }
+
+    .pm-x {
+      flex: 0 0 auto;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .06);
+      color: #CFE0FA;
+      border-radius: var(--r-pill);
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pm-x:active {
+      transform: translateY(1px);
+    }
+
+    .pm-body {
+      overflow: auto;
+      padding: 12px 16px 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pm-lead {
+      margin: 0 0 10px;
+      color: var(--ink-mute);
+      font-size: 12px;
+    }
+
+    .pm-app {
+      border-top: 1px dashed var(--line);
+      padding: 10px 0 8px;
+    }
+
+    .pm-app:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .pm-app h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #E8F1FF;
+    }
+
+    .pm-app h3 .pm-tot {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #9FE8FF;
+      background: rgba(var(--cyan-rgb), .12);
+      border: 1px solid rgba(var(--cyan-rgb), .22);
+      border-radius: var(--r-pill);
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .pm-ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pm-ul li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 3px 0;
+      font-size: 12.5px;
+    }
+
+    .pm-ul li b {
+      font-weight: 800;
+      color: #E8F1FF;
+      white-space: nowrap;
+    }
+
+    .pm-ul li span {
+      margin-left: auto;
+      color: #A5B6D6;
+      text-align: right;
+    }
+
+    .pm-empty {
+      margin: 2px 0;
+      color: #7E92B4;
+      font-size: 12px;
+    }
+
+    .pm-foot {
+      border-top: 1px solid var(--line);
+      padding: 12px 16px 14px;
+    }
+
+    .pm-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pm-btn {
+      flex: 1 1 46%;
+      min-height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .06);
+      color: #CFE0FA;
+      font: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .pm-btn.primary {
+      border-color: rgba(var(--cyan-rgb), .7);
+      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .38), rgba(26, 168, 214, .38));
+      color: #F2FDFF;
+      box-shadow: 0 3px 0 rgba(10, 92, 122, .95);
+    }
+
+    .pm-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pm-msg {
+      margin: 10px 0 0;
+      min-height: 1.4em;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6FE3B0;
+    }
+
+    .pm-msg.err {
+      color: #FF93A8;
+    }
+
+    .pm-confirm {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 196, 77, .10);
+      border: 1px solid rgba(255, 196, 77, .35);
+      font-size: 12.5px;
+      color: #FFE3A6;
+    }
+
+    .pm-confirm p {
+      margin: 0 0 8px;
+    }
+
+    .pm-confirm .pm-actions {
+      margin-top: 2px;
+    }
+
+    .pm-warn {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      color: #8798B8;
+    }
+
+    /* === Responsive: compact height (non-phone) === */
+    @media (max-height: 700px) and (min-width: 641px) {
+      :root {
+        --fs-logo: clamp(17px, 3.4vh, 26px);
+        --fs-q: 10px;
+      }
+
+      .sub,
+      .home-note {
+        display: none;
+      }
+
+      .pp {
+        padding: 3px 8px 4px;
+      }
+
+      .parent-open {
+        min-height: 26px;
+        padding: .3em .8em;
+      }
+    }
+
+    /* === Responsive: landscape tablet === */
+    @media (orientation: landscape) and (min-width: 900px) {
+      :root {
+        --fs-logo: clamp(22px, 4vh, 34px);
+        --fs-sub: clamp(10px, 1.7vh, 14px);
+        --fs-ico: clamp(21px, 4.4vh, 46px);
+        --fs-name: clamp(14px, 2.9vh, 24px);
+        --fs-desc: clamp(9.5px, 1.8vh, 13px);
+        --fs-ptxt: clamp(8.5px, 1.5vh, 12px);
+        --ico-size: clamp(40px, 8vh, 84px);
+      }
+
+      .wrap {
+        max-width: 1000px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* === Responsive: phone portrait (scroll) === */
+    @media (max-width: 640px) {
+      :root {
+        --fs-logo: clamp(20px, 6.8vw, 38px);
+        --fs-sub: clamp(11px, 3vw, 15px);
+        --fs-q: clamp(11.5px, 3.1vw, 14px);
+        --fs-add: clamp(11px, 2.9vw, 13px);
+        --fs-pill: clamp(11.5px, 3vw, 14px);
+        --fs-name: clamp(13.5px, 4vw, 19px);
+        --fs-desc: clamp(9.5px, 2.65vw, 12.5px);
+        --fs-ptxt: clamp(9px, 2.45vw, 11.5px);
+        --fs-note: clamp(10px, 2.75vw, 12.5px);
+        --fs-parent: clamp(10px, 2.75vw, 12.5px);
+        --fs-ico: clamp(23px, 6.4vw, 32px);
+        --ico-size: clamp(44px, 12.2vw, 62px);
+        --pbar-h: 5px;
+        --pill-h: 34px;
+        --add-h: 34px;
+        --parent-h: 34px;
+        --gap-card: 10px;
+        --pad-card-y: 14px;
+        --pad-card-x: 7px;
+        --r-card: 20px;
+      }
+
+      html {
+        height: auto;
+      }
+
+      html,
+      body {
+        height: auto;
+      }
+
+      html:has(body.lock) {
+        overflow: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding:
+          calc(8px + env(safe-area-inset-top))
+          calc(12px + env(safe-area-inset-right))
+          calc(18px + env(safe-area-inset-bottom))
+          calc(12px + env(safe-area-inset-left));
+        background-attachment: scroll;
+      }
+
+      .wrap {
+        height: auto;
+        max-width: 520px;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 2px 0 4px;
+      }
+
+      header {
+        padding-top: 2px;
+      }
+
+      .pp {
+        padding: 8px 10px 10px;
+        gap: 6px;
+      }
+
+      .pp-pill {
+        max-width: 160px;
+        padding: 5px 13px;
+      }
+
+      .grid {
+        flex: 0 0 auto;
+        grid-auto-rows: auto;
+      }
+
+      .card {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        gap: 5px;
+        padding: var(--pad-card-y) var(--pad-card-x) 12px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .18),
+          0 4px 0 rgba(var(--ac), .34),
+          0 10px 18px var(--shadow);
+      }
+
+      .card:active {
+        transform: translateY(4px) scale(.985);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .18),
+          0 1px 0 rgba(var(--ac), .34),
+          0 4px 8px var(--shadow);
+      }
+
+      .prog {
+        margin-top: 2px;
+      }
+
+      footer {
+        gap: 8px;
+        padding: 2px 0 0;
+      }
+
+      .home-note {
+        padding: 6px 12px;
+      }
+
+      .parent-open {
+        padding: 6px 14px;
+      }
+    }
+
+    /* === Responsive: tiny phone === */
+    @media (max-width: 344px) {
+      :root {
+        --fs-logo: 19px;
+        --fs-name: 12.5px;
+        --fs-desc: 9px;
+        --fs-ptxt: 8.5px;
+        --fs-ico: 20px;
+        --ico-size: 38px;
+        --gap-card: 8px;
+        --pad-card-x: 4px;
+      }
+
+      body {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      .card {
+        border-radius: 16px;
+        padding: 12px 4px 10px;
+        gap: 4px;
+      }
+
+      .home-note {
+        display: none;
+      }
+    }
+
+    /* === Motion === */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <h1 class="logo">
+        <span class="party" aria-hidden="true">🎉</span>
+        <span class="logo-txt">わくわく ゲームパーク</span>
+      </h1>
+      <p class="sub">すきな ゲームを タップしてね！</p>
+    </header>
 
-<div class="deco" aria-hidden="true">
-  <span class="d1">✨</span>
-  <span class="d2">⭐</span>
-  <span class="d3">💖</span>
-  <span class="d4">🎈</span>
-  <span class="d5">🌟</span>
-  <span class="d6">🍭</span>
-  <span class="d7">✨</span>
-  <span class="d8">💫</span>
-</div>
+    <section class="pp" id="pp" aria-label="だれが あそぶ？">
+      <div class="pp-head">
+        <span class="pp-q"><span aria-hidden="true">👧</span> だれが あそぶ？</span>
+        <button class="pp-add" id="ppAdd" type="button">＋ なまえを ついか</button>
+      </div>
+      <div class="pp-pills" id="ppPills"></div>
+    </section>
 
-<div class="wrap">
+    <main class="grid">
+      <a class="card c-kokugo" href="kokugo.html" aria-label="こくご クイズで あそぶ">
+        <span class="ico" aria-hidden="true">📚</span>
+        <span class="name"><span class="w">こくご</span> <span class="w">クイズ</span></span>
+        <span class="desc"><span class="w">3もん</span> <span class="w">クリアで</span> <span class="w">ガチャ！</span></span>
+        <span class="prog" data-app="kokugo" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-  <header>
-    <h1 class="logo"><span class="party" aria-hidden="true">🎉</span>わくわく ゲームパーク</h1>
-    <p class="sub">すきな ゲームを タップしてね！</p>
-  </header>
+      <a class="card c-sansu" href="sansu.html" aria-label="さんすう ボードで あそぶ">
+        <span class="ico" aria-hidden="true">🔢</span>
+        <span class="name"><span class="w">さんすう</span> <span class="w">ボード</span></span>
+        <span class="desc"><span class="w">あなを</span> <span class="w">うめて</span> <span class="w">👑 ゲット！</span></span>
+        <span class="prog" data-app="sansu" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-  <section class="pp" id="pp" aria-label="だれが あそぶ？">
-    <div class="pp-head">
-      <span class="pp-q"><span aria-hidden="true">👧</span> だれが あそぶ？</span>
-      <button class="pp-add" id="ppAdd" type="button">＋ なまえを ついか</button>
-    </div>
-    <div class="pp-pills" id="ppPills"></div>
-  </section>
+      <a class="card c-tashizan" href="tashizan.html" aria-label="たしざん くくで あそぶ">
+        <span class="ico" aria-hidden="true">🧮</span>
+        <span class="name"><span class="w">たしざん</span> <span class="w">くく</span></span>
+        <span class="desc"><span class="w">10を</span> <span class="w">こえて</span> <span class="w">🍒 さくらんぼ！</span></span>
+        <span class="prog" data-app="tashizan" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-  <main class="grid">
+      <a class="card c-shiritori" href="shiritori.html" aria-label="しりとり ロボで あそぶ">
+        <span class="ico" aria-hidden="true">🤖</span>
+        <span class="name"><span class="w">しりとり</span> <span class="w">ロボ</span></span>
+        <span class="desc"><span class="w">かわいい</span> <span class="w">ロボと</span> <span class="w">ことばバトル！</span></span>
+        <span class="prog" data-app="shiritori" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-    <a class="card c-kokugo" href="kokugo.html" aria-label="こくご クイズで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">📚</span>
-      <span class="name"><span class="w">こくご</span> <span class="w">クイズ</span></span>
-      <span class="desc"><span class="w">3もん</span> <span class="w">クリアで</span> <span class="w">ガチャ！</span></span>
-      <span class="prog" data-app="kokugo" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
+      <a class="card c-hyakunin" href="hyakunin.html" aria-label="ひゃくにん いっしゅで あそぶ">
+        <span class="ico" aria-hidden="true">🎋</span>
+        <span class="name"><span class="w">ひゃくにん</span> <span class="w">いっしゅ</span></span>
+        <span class="desc"><span class="w">うさぎひめと</span> <span class="w">かるた</span> <span class="w">しょうぶ！</span></span>
+        <span class="prog" data-app="hyakunin" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-    <a class="card c-sansu" href="sansu.html" aria-label="さんすう ボードで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🔢</span>
-      <span class="name"><span class="w">さんすう</span> <span class="w">ボード</span></span>
-      <span class="desc"><span class="w">あなを</span> <span class="w">うめて</span> <span class="w">👑 ゲット！</span></span>
-      <span class="prog" data-app="sansu" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
+      <a class="card c-todofuken" href="todofuken.html" aria-label="にほんちず パズルで あそぶ">
+        <span class="ico" aria-hidden="true">🗾</span>
+        <span class="name"><span class="w">にほんちず</span> <span class="w">パズル</span></span>
+        <span class="desc"><span class="w">ちずに</span> <span class="w">ピースを</span> <span class="w">はめよう！</span></span>
+        <span class="prog" data-app="todofuken" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-    <a class="card c-tashizan" href="tashizan.html" aria-label="たしざん くくで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🧮</span>
-      <span class="name"><span class="w">たしざん</span> <span class="w">くく</span></span>
-      <span class="desc"><span class="w">10を</span> <span class="w">こえて</span> <span class="w">🍒 さくらんぼ！</span></span>
-      <span class="prog" data-app="tashizan" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
+      <a class="card c-kokki" href="kokki.html" aria-label="せかいの こっきで あそぶ">
+        <span class="ico" aria-hidden="true">🏳️</span>
+        <span class="name"><span class="w">せかいの</span> <span class="w">こっき</span></span>
+        <span class="desc"><span class="w">こっきクイズで</span> <span class="w">おみやげ</span> <span class="w">あつめ！</span></span>
+        <span class="prog" data-app="kokki" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
 
-    <a class="card c-shiritori" href="shiritori.html" aria-label="しりとり ロボで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🤖</span>
-      <span class="name"><span class="w">しりとり</span> <span class="w">ロボ</span></span>
-      <span class="desc"><span class="w">かわいい</span> <span class="w">ロボと</span> <span class="w">ことばバトル！</span></span>
-      <span class="prog" data-app="shiritori" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
+      <a class="card c-zukei" href="zukei.html" aria-label="つみきと てんかいずで あそぶ">
+        <span class="ico" aria-hidden="true">🧊</span>
+        <span class="name"><span class="w">つみき＆</span> <span class="w">てんかいず</span></span>
+        <span class="desc"><span class="w">かぞえて</span> <span class="w">おって</span> <span class="w">ずけいマスター！</span></span>
+        <span class="prog" data-app="zukei" aria-hidden="true">
+          <span class="pbar"><i></i></span>
+          <span class="ptxt">これから！</span>
+        </span>
+      </a>
+    </main>
 
-    <a class="card c-hyakunin" href="hyakunin.html" aria-label="ひゃくにん いっしゅで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🎋</span>
-      <span class="name"><span class="w">ひゃくにん</span> <span class="w">いっしゅ</span></span>
-      <span class="desc"><span class="w">うさぎひめと</span> <span class="w">かるた</span> <span class="w">しょうぶ！</span></span>
-      <span class="prog" data-app="hyakunin" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
+    <footer>
+      <p class="home-note"><span aria-hidden="true">📲</span>ホームがめんに ついかすると すぐ あそべるよ</p>
+      <button class="parent-open" id="pmOpen" type="button">📊 おうちのひとへ（きろく・CSV）</button>
+    </footer>
+  </div>
 
-    <a class="card c-todofuken" href="todofuken.html" aria-label="にほんちず パズルで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🗾</span>
-      <span class="name"><span class="w">にほんちず</span> <span class="w">パズル</span></span>
-      <span class="desc"><span class="w">ちずに</span> <span class="w">ピースを</span> <span class="w">はめよう！</span></span>
-      <span class="prog" data-app="todofuken" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
-
-    <a class="card c-kokki" href="kokki.html" aria-label="せかいの こっきで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🏳️</span>
-      <span class="name"><span class="w">せかいの</span> <span class="w">こっき</span></span>
-      <span class="desc"><span class="w">こっきクイズで</span> <span class="w">おみやげ</span> <span class="w">あつめ！</span></span>
-      <span class="prog" data-app="kokki" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
-
-    <a class="card c-zukei" href="zukei.html" aria-label="つみきと てんかいずで あそぶ">
-      <span class="tw" aria-hidden="true">✨</span>
-      <span class="ico" aria-hidden="true">🧊</span>
-      <span class="name"><span class="w">つみき＆</span> <span class="w">てんかいず</span></span>
-      <span class="desc"><span class="w">かぞえて</span> <span class="w">おって</span> <span class="w">ずけいマスター！</span></span>
-      <span class="prog" data-app="zukei" aria-hidden="true"><span class="pbar"><i></i></span><span class="ptxt">これから！</span></span>
-    </a>
-
-  </main>
-
-  <footer>
-    <p class="home-note"><span aria-hidden="true">📲</span>ホームがめんに ついかすると すぐ あそべるよ</p>
-    <br>
-    <button class="parent-open" id="pmOpen" type="button">📊 おうちのひとへ（きろく・CSV）</button>
-  </footer>
-
-</div>
-
-<!-- ===== player modal ===== -->
-<div class="pp-modal" id="ppModal" aria-hidden="true">
-  <div class="pp-box" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
-    <h2 id="ppTitle">なまえを おしえてね</h2>
-    <p class="lead">なまえごとに きろくが のこるよ。<br>つぎからは えらぶだけで あそべるよ</p>
-    <div class="pp-ics" id="ppIcs"></div>
-    <input class="pp-input" id="ppName" type="text" maxlength="10" placeholder="なまえ（ひらがな）" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <p class="pp-err" id="ppErr" role="status" aria-live="polite"></p>
-    <div class="pp-btns">
-      <button class="save" id="ppSave" type="button">これで いく！</button>
-      <button id="ppCancel" type="button">とじる</button>
+  <!-- Player modal -->
+  <div class="pp-modal" id="ppModal" aria-hidden="true">
+    <div class="pp-box" role="dialog" aria-modal="true" aria-labelledby="ppTitle">
+      <h2 id="ppTitle">なまえを おしえてね</h2>
+      <p class="lead">なまえごとに きろくが のこるよ。<br>つぎからは えらぶだけで あそべるよ</p>
+      <div class="pp-ics" id="ppIcs"></div>
+      <input class="pp-input" id="ppName" type="text" maxlength="10" placeholder="なまえ（ひらがな）" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="pp-err" id="ppErr" role="status" aria-live="polite"></p>
+      <div class="pp-btns">
+        <button class="save" id="ppSave" type="button">これで いく！</button>
+        <button id="ppCancel" type="button">とじる</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- parent-panel:start -->
-<div class="pm" id="pm" aria-hidden="true">
-  <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <div class="pm-head">
-      <h2 id="pmTitle">📊 おうちのひと用 きろく</h2>
-      <button class="pm-x" id="pmClose" type="button">とじる</button>
-    </div>
-    <div class="pm-body">
-      <p class="pm-lead">8つのアプリの保存データ（この端末のブラウザ内）をまとめて表示しています。CSVに保存すると、Numbers や Excel でそのまま開けます。</p>
-      <div id="pmList"></div>
-    </div>
-    <div class="pm-foot">
-      <div class="pm-actions">
-        <button class="pm-btn primary" id="pmExport" type="button">⬇️ CSVで保存</button>
-        <label class="pm-btn" for="pmFile">⬆️ CSVを読みこむ</label>
-        <input id="pmFile" type="file" accept=".csv,text/csv" hidden>
+  <!-- Parent panel -->
+  <div class="pm" id="pm" aria-hidden="true">
+    <div class="pm-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="pm-head">
+        <h2 id="pmTitle">📊 おうちのひと用 きろく</h2>
+        <button class="pm-x" id="pmClose" type="button">とじる</button>
       </div>
-      <div id="pmConfirm" class="pm-confirm" hidden>
-        <p id="pmConfirmText"></p>
+      <div class="pm-body">
+        <p class="pm-lead">8つのアプリの保存データ（この端末のブラウザ内）をまとめて表示しています。CSVに保存すると、Numbers や Excel でそのまま開けます。</p>
+        <div id="pmList"></div>
+      </div>
+      <div class="pm-foot">
         <div class="pm-actions">
-          <button class="pm-btn primary" id="pmDoImport" type="button">復元する</button>
-          <button class="pm-btn" id="pmCancelImport" type="button">やめる</button>
+          <button class="pm-btn primary" id="pmExport" type="button">⬇️ CSVで保存</button>
+          <label class="pm-btn" for="pmFile">⬆️ CSVを読みこむ</label>
+          <input id="pmFile" type="file" accept=".csv,text/csv" hidden>
         </div>
+        <div id="pmConfirm" class="pm-confirm" hidden>
+          <p id="pmConfirmText"></p>
+          <div class="pm-actions">
+            <button class="pm-btn primary" id="pmDoImport" type="button">復元する</button>
+            <button class="pm-btn" id="pmCancelImport" type="button">やめる</button>
+          </div>
+        </div>
+        <p class="pm-msg" id="pmMsg" role="status" aria-live="polite"></p>
+        <p class="pm-warn">※ 読みこむと、いまの記録は上書きされます。先にCSVで保存しておくと安心です。</p>
       </div>
-      <p class="pm-msg" id="pmMsg" role="status" aria-live="polite"></p>
-      <p class="pm-warn">※ 読みこむと、いまの記録は上書きされます。先にCSVで保存しておくと安心です。</p>
     </div>
   </div>
-</div>
 
-<script>
-(function () {
-  'use strict';
+  <script>
+  (function () {
+    'use strict';
+    /* Storage helpers */
 
-  var LS = (function () {
-    var st = null;
-    try { st = window.localStorage; st.setItem('__gp_probe', '1'); st.removeItem('__gp_probe'); }
-    catch (e) { st = null; }
-    return st;
-  })();
+    var LS = (function () {
+      var st = null;
+      try {
+        st = window.localStorage;
+        st.setItem('__gp_probe', '1');
+        st.removeItem('__gp_probe');
+      } catch (e) {
+        st = null;
+      }
+      return st;
+    })();
 
-  function getRaw(k) { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } }
-  function setRaw(k, v) { try { if (!LS) { return false; } LS.setItem(k, v); return true; } catch (e) { return false; } }
-  function readJSON(k) {
-    var raw = getRaw(k);
-    if (raw == null) { return null; }
-    try { return JSON.parse(raw); } catch (e) { return null; }
-  }
-  function keysOf(o) { return (o && typeof o === 'object') ? Object.keys(o) : []; }
-  function asPlayers(k) {
-    var a = readJSON(k);
-    if (!Array.isArray(a)) { return []; }
-    var out = [];
-    for (var i = 0; i < a.length; i++) {
-      var p = a[i];
-      if (p && p.id && p.name) { out.push(p); }
-    }
-    return out;
-  }
-  function playerName(listKey, id) {
-    var list = asPlayers(listKey);
-    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { return list[i].name; } }
-    return id;
-  }
-  function pct(n, total) { return total > 0 ? Math.max(0, Math.min(100, Math.round(n / total * 1000) / 10)) : 0; }
-
-  /* ---------------- 共通プレイヤー（トップで いちど えらぶ） ---------------- */
-  var SH_P = 'wakuwaku-park:players';
-  var SH_C = 'wakuwaku-park:current';
-  var P_ICONS = ['🐰', '🌸', '🍡', '🌙', '⭐', '🍓', '🐱', '🐶'];
-  var P_MAX = 8;
-  var SHARED = [];
-  var CUR_ID = '';
-  var pickedIcon = P_ICONS[0];
-
-  function dropRaw(k) { try { if (LS) { LS.removeItem(k); } } catch (e) {} }
-
-  function toHira(s) {
-    var t = String(s == null ? '' : s), out = '', i, c;
-    for (i = 0; i < t.length; i++) {
-      c = t.charCodeAt(i);
-      if (c >= 0x30A1 && c <= 0x30F6) { out += String.fromCharCode(c - 0x60); }
-      else { out += t.charAt(i); }
-    }
-    return out;
-  }
-  function nrmName(s) { return toHira(s).replace(/[\s\u3000]+/g, ''); }
-
-  /* おなじ なまえ か（しりとりロボは 8もじで きるので、みじかい ほうが まえに つく なら おなじ） */
-  function sameName(a, b) {
-    var x = nrmName(a), y = nrmName(b), L;
-    if (!x || !y) { return false; }
-    if (x === y) { return true; }
-    L = Math.min(x.length, y.length);
-    if (L < 3) { return false; }
-    return x.slice(0, L) === y.slice(0, L);
-  }
-
-  function readShared() {
-    var a = readJSON(SH_P), out = [], i, p;
-    if (Object.prototype.toString.call(a) !== '[object Array]') { return out; }
-    for (i = 0; i < a.length; i++) {
-      p = a[i];
-      if (p && p.id && p.name) {
-        out.push({ id: String(p.id), name: String(p.name).slice(0, 10), icon: String(p.icon || '🐰') });
+    function getRaw(k) {
+      try {
+        return LS ? LS.getItem(k) : null;
+      } catch (e) {
+        return null;
       }
     }
-    return out;
-  }
-  function writeShared(list) { setRaw(SH_P, JSON.stringify(list)); }
-  function byIdP(list, id) {
-    for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { return list[i]; } }
-    return null;
-  }
-  function byNameP(list, name) {
-    for (var i = 0; i < list.length; i++) { if (sameName(list[i].name, name)) { return list[i]; } }
-    return null;
-  }
-  function curPlayer() { return byIdP(SHARED, CUR_ID) || SHARED[0] || null; }
-  function newPid() { return 'w' + new Date().getTime().toString(36) + String(Math.floor(Math.random() * 900) + 100); }
 
-  function srcList(src) {
-    var d = readJSON(src.k), a = null, out = [], i, p;
-    if (src.kind === 'array') { a = Object.prototype.toString.call(d) === '[object Array]' ? d : null; }
-    else { a = (d && Object.prototype.toString.call(d.players) === '[object Array]') ? d.players : null; }
-    if (!a) { return out; }
-    for (i = 0; i < a.length; i++) {
-      p = a[i];
-      if (p && p.id && p.name) {
-        out.push({ id: String(p.id), name: String(p.name).slice(0, 10), icon: String(p.icon || '🐰') });
+    function setRaw(k, v) {
+      try {
+        if (!LS) {
+          return false;
+        }
+        LS.setItem(k, v);
+        return true;
+      } catch (e) {
+        return false;
       }
     }
-    return out;
-  }
 
-  var SRC = [
-    { kind: 'array', k: 'kotoba-quiz-v2:players' },
-    { kind: 'obj', k: 'shiritori-robot-v3:meta' },
-    { kind: 'array', k: 'hyakunin-isshu-v2:players' },
-    { kind: 'obj', k: 'todofuken-sugoroku-v2' },
-    { kind: 'array', k: 'kokki-flashcard-v2:players' },
-    { kind: 'array', k: 'sansu-board-v2:players' },
-    { kind: 'array', k: 'zukei-v1:players' },
-    { kind: 'array', k: 'tashizan-v1:players' }
-  ];
-
-  /* これまで つかっていた なまえを ひろって、だぶりを まとめる */
-  function gatherShared() {
-    var changed = false, i, k, list;
-    for (i = 0; i < SRC.length; i++) {
-      list = srcList(SRC[i]);
-      for (k = 0; k < list.length; k++) {
-        if (byIdP(SHARED, list[k].id) || byNameP(SHARED, list[k].name)) { continue; }
-        SHARED.push(list[k]);
-        changed = true;
+    function readJSON(k) {
+      var raw = getRaw(k);
+      if (raw == null) {
+        return null;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
       }
     }
-    return changed;
-  }
 
-  /* さいごに あそんでいた なまえ（どこかの アプリの 「いまの プレイヤー」） */
-  var CURSRC = [
-    { meta: 'shiritori-robot-v3:meta' },
-    { meta: 'todofuken-sugoroku-v2' },
-    { list: 'kotoba-quiz-v2:players', cur: 'kotoba-quiz-v2:current' },
-    { list: 'hyakunin-isshu-v2:players', cur: 'hyakunin-isshu-v2:current' },
-    { list: 'kokki-flashcard-v2:players', cur: 'kokki-flashcard-v2:current' },
-    { list: 'sansu-board-v2:players', cur: 'sansu-board-v2:current' },
-    { list: 'zukei-v1:players', cur: 'zukei-v1:current' },
-    { list: 'tashizan-v1:players', cur: 'tashizan-v1:current' }
-  ];
-  function guessPlayer() {
-    var i, k, src, m, cid, list, p;
-    for (i = 0; i < CURSRC.length; i++) {
-      src = CURSRC[i];
-      if (src.meta) {
-        m = readJSON(src.meta) || {};
-        cid = m.last || m.cur || '';
-        list = srcList({ kind: 'obj', k: src.meta });
-      } else {
-        cid = getRaw(src.cur) || '';
-        list = srcList({ kind: 'array', k: src.list });
+    function keysOf(o) {
+      return (o && typeof o === 'object') ? Object.keys(o) : [];
+    }
+
+    function asPlayers(k) {
+      var a = readJSON(k);
+      if (!Array.isArray(a)) {
+        return [];
       }
-      if (!cid) { continue; }
-      p = null;
-      for (k = 0; k < list.length; k++) { if (String(list[k].id) === String(cid)) { p = list[k]; } }
-      if (p) { return byNameP(SHARED, p.name); }
-    }
-    return null;
-  }
-
-  function initShared() {
-    SHARED = readShared();
-    var changed = gatherShared();
-    var p = byIdP(SHARED, getRaw(SH_C) || '');
-    if (!p) { p = guessPlayer() || SHARED[0] || null; }
-    CUR_ID = p ? p.id : '';
-    if (changed) { writeShared(SHARED); }
-    if (CUR_ID) { setRaw(SH_C, CUR_ID); } else { dropRaw(SH_C); }
-  }
-
-  function refreshShared() {
-    SHARED = readShared();
-    if (!byIdP(SHARED, CUR_ID)) {
-      var g = guessPlayer() || SHARED[0] || null;
-      CUR_ID = g ? g.id : '';
-      if (CUR_ID) { setRaw(SH_C, CUR_ID); }
-    }
-    if (gatherShared()) { writeShared(SHARED); }
-    renderPills();
-    renderBadges();
-  }
-
-  /* ---------------- storage prefixes ---------------- */
-  var PREFIXES = [
-    'wakuwaku-park',
-    'kotoba-quiz-v2', 'kotoba-gacha-v2',
-    'sansu-board-v2',
-    'shiritori-robot-v3',
-    'hyakunin-isshu-v2',
-    'todofuken-map-v1', 'todofuken-sugoroku-v2', 'todofuken-puzzle-v1',
-    'kokki-flashcard-v2', 'kokki-flashcard-v1',
-    'zukei-v1', 'tashizan-v1'
-  ];
-
-  function prefixOf(k) {
-    for (var i = 0; i < PREFIXES.length; i++) {
-      var p = PREFIXES[i];
-      if (k === p || k.indexOf(p + ':') === 0 || k.indexOf(p + '-') === 0) { return p; }
-    }
-    return null;
-  }
-
-  /* ---------------- per app readers ---------------- */
-  var TOTAL = { kokugo: 333, sansu: 162, tashizan: 45, shiritori: 727, hyakunin: 100, todofuken: 47, kokki: 50, zukei: 50 };
-  var APPNAME = {
-    'wakuwaku-park': 'プレイヤー（ぜんぶの アプリで いっしょ）',
-    'kotoba-quiz-v2': 'こくご クイズ', 'kotoba-gacha-v2': 'こくご クイズ',
-    'sansu-board-v2': 'さんすう ボード', 'shiritori-robot-v3': 'しりとり ロボ',
-    'hyakunin-isshu-v2': 'ひゃくにん いっしゅ', 'todofuken-map-v1': 'にほんちず パズル',
-    'todofuken-sugoroku-v2': 'にほんいっしゅう クイズ', 'todofuken-puzzle-v1': 'にほんいっしゅう クイズ',
-    'kokki-flashcard-v2': 'せかいの こっき', 'kokki-flashcard-v1': 'せかいの こっき',
-    'zukei-v1': 'つみき＆てんかいず', 'tashizan-v1': 'たしざん くく'
-  };
-
-  function kokugoRows() {
-    var out = [], pl = asPlayers('kotoba-quiz-v2:players');
-    for (var i = 0; i < pl.length; i++) {
-      var s = readJSON('kotoba-quiz-v2:p:' + pl[i].id) || {};
-      var n = keysOf(s.owned).length;
-      out.push({
-        icon: pl[i].icon || '🐰', who: pl[i].name, n: n,
-        memo: 'カード ' + n + ' / 333' + (s.pulls ? '・ガチャ ' + s.pulls + '回' : '')
-      });
-    }
-    if (!out.length) {
-      var lg = readJSON('kotoba-gacha-v2');
-      if (lg) {
-        var m = keysOf(lg.owned).length;
-        out.push({ icon: '🐰', who: '（名前とうろく まえ）', n: m, memo: 'カード ' + m + ' / 333' });
-      }
-    }
-    return out;
-  }
-
-  function sansuStats() {
-    var s = readJSON('sansu-board-v2');
-    var q = (s && s.q && typeof s.q === 'object') ? s.q : {};
-    var c = 0, g = 0, k = 0;
-    for (var key in q) {
-      if (!Object.prototype.hasOwnProperty.call(q, key)) { continue; }
-      var v = q[key] || {};
-      if (v.c) { c++; }
-      if (v.n) { g++; }
-      if (v.p) { k++; }
-    }
-    return { clear: c, nigate: g, crown: k, rounds: (s && s.rounds) || 0, exist: !!s };
-  }
-
-  function sansuPlayer(pid) {
-    var s = readJSON('sansu-board-v2:p:' + pid) || {};
-    var q = (s.q && typeof s.q === 'object') ? s.q : {};
-    var c = 0, g = 0, k = 0;
-    for (var key in q) {
-      if (!Object.prototype.hasOwnProperty.call(q, key)) { continue; }
-      var v = q[key] || {};
-      if (v.c) { c++; }
-      if (v.n) { g++; }
-      if (v.p) { k++; }
-    }
-    return { clear: c, nigate: g, crown: k, rounds: s.rounds || 0 };
-  }
-
-  function sansuRows() {
-    var pl = asPlayers('sansu-board-v2:players'), out = [], i;
-    for (i = 0; i < pl.length; i++) {
-      var st = sansuPlayer(pl[i].id);
-      out.push({
-        icon: pl[i].icon || '🔢', who: pl[i].name, n: st.clear,
-        memo: 'クリア ' + st.clear + ' / 162・にがて ' + st.nigate + '・👑 ' + st.crown +
-              (st.rounds ? '・' + st.rounds + '回プレイ' : '')
-      });
-    }
-    if (out.length) { return out; }
-    var s = sansuStats();
-    if (!s.exist) { return []; }
-    return [{
-      icon: '🔢', who: 'きろく', n: s.clear,
-      memo: 'クリア ' + s.clear + ' / 162・にがて ' + s.nigate + '・👑 ' + s.crown +
-            (s.rounds ? '・' + s.rounds + '回プレイ' : '')
-    }];
-  }
-
-  function shiritoriRows() {
-    var meta = readJSON('shiritori-robot-v3:meta') || {};
-    var pl = Array.isArray(meta.players) ? meta.players : [];
-    var out = [];
-    for (var i = 0; i < pl.length; i++) {
-      if (!pl[i] || !pl[i].id) { continue; }
-      var s = readJSON('shiritori-robot-v3:' + pl[i].id) || {};
-      var st = keysOf(s.stamps).length;
-      var tr = Array.isArray(s.cleared) ? s.cleared.length : 0;
-      out.push({
-        icon: pl[i].icon || '🤖', who: pl[i].name, n: st,
-        memo: 'スタンプ ' + st + ' / 727・トロフィー ' + tr + ' / 3'
-      });
-    }
-    return out;
-  }
-
-  function hyakuninRows() {
-    var pl = asPlayers('hyakunin-isshu-v2:players'), out = [];
-    for (var i = 0; i < pl.length; i++) {
-      var s = readJSON('hyakunin-isshu-v2:p:' + pl[i].id) || {};
-      var set = {}, a1 = keysOf(s.cleared), a2 = keysOf(s.learned), j;
-      for (j = 0; j < a1.length; j++) { set[a1[j]] = 1; }
-      for (j = 0; j < a2.length; j++) { set[a2[j]] = 1; }
-      var n = Object.keys(set).length;
-      out.push({ icon: pl[i].icon || '🎋', who: pl[i].name, n: n, memo: 'おぼえた ' + n + ' / 100' });
-    }
-    return out;
-  }
-
-  function todofukenRows() {
-    /* にほんちず パズル（v1）：ちずに おいた けん と ⭐ */
-    var mpl = asPlayers('todofuken-map-v1:players');
-    var mout = [], mi;
-    for (mi = 0; mi < mpl.length; mi++) {
-      if (!mpl[mi] || !mpl[mi].id) { continue; }
-      var ms = readJSON('todofuken-map-v1:p:' + mpl[mi].id) || {};
-      var mn = ms.placed ? Object.keys(ms.placed).length : 0;
-      var mst = Number(ms.stars) || 0;
-      mout.push({ icon: mpl[mi].icon || '🗾', who: mpl[mi].name, n: mn,
-        memo: 'ちずに おいた ' + mn + ' / 47' + (mst ? '・⭐ ' + mst : '') });
-    }
-    if (mout.length) { return mout; }
-    var gs = readJSON('todofuken-map-v1:p:guest') || {};
-    var gn = gs.placed ? Object.keys(gs.placed).length : 0;
-    if (gn > 0) {
-      mout.push({ icon: '🗾', who: 'きろく', n: gn,
-        memo: 'ちずに おいた ' + gn + ' / 47' + (Number(gs.stars) ? '・⭐ ' + gs.stars : '') });
-      return mout;
-    }
-    var app = readJSON('todofuken-sugoroku-v2') || {};
-    var pl = Array.isArray(app.players) ? app.players : [];
-    var out = [], i;
-    for (i = 0; i < pl.length; i++) {
-      if (!pl[i] || !pl[i].id) { continue; }
-      var s = readJSON('todofuken-sugoroku-v2:p:' + pl[i].id) || {};
-      var n = Array.isArray(s.done) ? s.done.length : 0;
-      var cr = Array.isArray(s.crowns) ? s.crowns.length : 0;
-      out.push({ icon: pl[i].icon || '🚄', who: pl[i].name, n: n, memo: 'めいぶつ ' + n + ' / 47' + (cr ? '・👑 ' + cr : '') });
-    }
-    if (out.length) { return out; }
-    var s1 = readJSON('todofuken-puzzle-v1');
-    if (!s1) { return []; }
-    var n1 = Array.isArray(s1.found) ? s1.found.length : 0;
-    return [{ icon: '🚄', who: 'きろく', n: n1, memo: 'みつけた ' + n1 + ' / 47' }];
-  }
-
-  /* こっき v2: hits（せいかい かいすう）1いじょう か learned を「おみやげ」と して かぞえる */
-  function kokkiDone(s) {
-    var set = {}, h = (s && s.hits) || {}, l = (s && s.learned) || {}, k;
-    for (k in h) { if (h.hasOwnProperty(k) && Number(h[k]) >= 1) { set[k] = 1; } }
-    for (k in l) { if (l.hasOwnProperty(k) && l[k]) { set[k] = 1; } }
-    return Object.keys(set).length;
-  }
-  function kokkiMaster(s) {
-    var h = (s && s.hits) || {}, n = 0, k;
-    for (k in h) { if (h.hasOwnProperty(k) && Number(h[k]) >= 3) { n++; } }
-    return n;
-  }
-  function kokkiRows() {
-    var out = [], i, pl = asPlayers('kokki-flashcard-v2:players');
-    for (i = 0; i < pl.length; i++) {
-      var s = readJSON('kokki-flashcard-v2:p:' + pl[i].id) || {};
-      var n = kokkiDone(s), m = kokkiMaster(s);
-      out.push({
-        icon: pl[i].icon || '🏳️', who: pl[i].name, n: n,
-        memo: 'おみやげ ' + n + ' / 50' + (m ? '・👑 ' + m : '')
-      });
-    }
-    /* まえの ばん（v1）しか きろくが ない ときは、そちらも よむ */
-    if (!out.length) {
-      var s1 = readJSON('kokki-flashcard-v1');
-      if (s1) {
-        var n1 = kokkiDone(s1);
-        if (n1 > 0) {
-          out.push({ icon: '🏳️', who: 'きろく（まえの ばん）', n: n1, memo: 'おみやげ ' + n1 + ' / 50' });
+      var out = [];
+      for (var i = 0; i < a.length; i++) {
+        var p = a[i];
+        if (p && p.id && p.name) {
+          out.push(p);
         }
       }
+      return out;
     }
-    return out;
-  }
 
-  /* つみき＆てんかいず: あつめた ⭐ の かず が すすみぐあい */
-  function zukeiStars(s) {
-    var n = (s && typeof s.stars === 'number') ? s.stars : 0;
-    return n > 0 ? n : 0;
-  }
-  function zukeiRows() {
-    var out = [], i, pl = asPlayers('zukei-v1:players');
-    for (i = 0; i < pl.length; i++) {
-      var s = readJSON('zukei-v1:p:' + pl[i].id) || {};
-      var n = zukeiStars(s);
-      var memo = '⭐ ' + n +
-        (typeof s.best === 'number' && s.best > 0 ? '・さいこうきろく ' + s.best + '/5' : '') +
-        (typeof s.plays === 'number' && s.plays > 0 ? '・' + s.plays + '回プレイ' : '');
-      out.push({ icon: pl[i].icon || '🧊', who: pl[i].name, n: n, memo: memo });
-    }
-    return out;
-  }
-
-  /* たしざん くく: 一発で せいかいした もんだいの しゅるい（45）が すすみぐあい */
-  function tashizanDone(s) {
-    return keysOf(s && s.cleared).length;
-  }
-  function tashizanCrowns(s) {
-    var c = (s && s.cleared) || {}, n = 0, a, b, all;
-    for (a = 9; a >= 1; a--) {
-      all = true;
-      for (b = 10 - a; b <= 9; b++) { if (!c[a + ',' + b]) { all = false; break; } }
-      if (all) { n++; }
-    }
-    return n;
-  }
-  function tashizanRows() {
-    var out = [], i, pl = asPlayers('tashizan-v1:players');
-    for (i = 0; i < pl.length; i++) {
-      var s = readJSON('tashizan-v1:p:' + pl[i].id) || {};
-      var n = tashizanDone(s), cw = tashizanCrowns(s);
-      var stars = Number(s.stars) || 0;
-      out.push({
-        icon: pl[i].icon || '🧮', who: pl[i].name, n: n,
-        memo: 'クリア ' + n + ' / 45・👑 ' + cw + '・⭐ ' + stars +
-              (Number(s.bestTime) > 0 ? '・🚀 ' + s.bestTime + 'びょう' : '') +
-              (Number(s.plays) > 0 ? '・' + s.plays + '回プレイ' : '')
-      });
-    }
-    return out;
-  }
-
-  var READERS = {
-    kokugo: kokugoRows, sansu: sansuRows, tashizan: tashizanRows, shiritori: shiritoriRows,
-    hyakunin: hyakuninRows, todofuken: todofukenRows, kokki: kokkiRows, zukei: zukeiRows
-  };
-  var APP_LIST = ['kokugo', 'sansu', 'tashizan', 'shiritori', 'hyakunin', 'todofuken', 'kokki', 'zukei'];
-
-  function collect() {
-    var data = {}, i, j, me = curPlayer(), mn = me ? me.name : '';
-    for (i = 0; i < APP_LIST.length; i++) {
-      var id = APP_LIST[i], rows = [];
-      try { rows = READERS[id]() || []; } catch (e) { rows = []; }
-      var best = 0, mine = 0;
-      for (j = 0; j < rows.length; j++) {
-        if (rows[j].n > best) { best = rows[j].n; }
-        if (mn && sameName(rows[j].who, mn) && rows[j].n > mine) { mine = rows[j].n; }
+    function playerName(listKey, id) {
+      var list = asPlayers(listKey);
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id) === String(id)) {
+          return list[i].name;
+        }
       }
-      data[id] = { rows: rows, best: best, mine: mine, total: TOTAL[id], people: rows.length };
+      return id;
     }
-    return data;
-  }
 
-  /* ---------------- card badges (child side) ---------------- */
-  function renderBadges() {
-    var data = collect();
-    var nodes = document.querySelectorAll('.prog');
-    for (var i = 0; i < nodes.length; i++) {
-      var id = nodes[i].getAttribute('data-app');
-      var d = data[id];
-      if (!d) { continue; }
-      var txt = nodes[i].querySelector('.ptxt');
-      var fill = nodes[i].querySelector('.pbar i');
-      if (d.mine > 0) {
-        txt.textContent = '⭐ ' + d.mine + ' / ' + d.total;
+    function pct(n, total) {
+      return total > 0 ? Math.max(0, Math.min(100, Math.round(n / total * 1000) / 10)) : 0;
+    }
+
+    /* Shared players */
+    var SH_P = 'wakuwaku-park:players';
+    var SH_C = 'wakuwaku-park:current';
+    var P_ICONS = ['🐰', '🌸', '🍡', '🌙', '⭐', '🍓', '🐱', '🐶'];
+    var P_MAX = 8;
+    var SHARED = [];
+    var CUR_ID = '';
+    var pickedIcon = P_ICONS[0];
+
+    function dropRaw(k) {
+      try {
+        if (LS) {
+          LS.removeItem(k);
+        }
+      } catch (e) {}
+    }
+
+    function toHira(s) {
+      var t = String(s == null ? '' : s),
+        out = '',
+        i, c;
+      for (i = 0; i < t.length; i++) {
+        c = t.charCodeAt(i);
+        if (c >= 0x30A1 && c <= 0x30F6) {
+          out += String.fromCharCode(c - 0x60);
+        } else {
+          out += t.charAt(i);
+        }
+      }
+      return out;
+    }
+
+    function nrmName(s) {
+      return toHira(s).replace(/[\s\u3000]+/g, '');
+    }
+
+    function sameName(a, b) {
+      var x = nrmName(a),
+        y = nrmName(b),
+        L;
+      if (!x || !y) {
+        return false;
+      }
+      if (x === y) {
+        return true;
+      }
+      L = Math.min(x.length, y.length);
+      if (L < 3) {
+        return false;
+      }
+      return x.slice(0, L) === y.slice(0, L);
+    }
+
+    function readShared() {
+      var a = readJSON(SH_P),
+        out = [],
+        i, p;
+      if (Object.prototype.toString.call(a) !== '[object Array]') {
+        return out;
+      }
+      for (i = 0; i < a.length; i++) {
+        p = a[i];
+        if (p && p.id && p.name) {
+          out.push({
+            id: String(p.id),
+            name: String(p.name).slice(0, 10),
+            icon: String(p.icon || '🐰')
+          });
+        }
+      }
+      return out;
+    }
+
+    function writeShared(list) {
+      setRaw(SH_P, JSON.stringify(list));
+    }
+
+    function byIdP(list, id) {
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id) === String(id)) {
+          return list[i];
+        }
+      }
+      return null;
+    }
+
+    function byNameP(list, name) {
+      for (var i = 0; i < list.length; i++) {
+        if (sameName(list[i].name, name)) {
+          return list[i];
+        }
+      }
+      return null;
+    }
+
+    function curPlayer() {
+      return byIdP(SHARED, CUR_ID) || SHARED[0] || null;
+    }
+
+    function newPid() {
+      return 'w' + new Date().getTime().toString(36) + String(Math.floor(Math.random() * 900) + 100);
+    }
+
+    function srcList(src) {
+      var d = readJSON(src.k),
+        a = null,
+        out = [],
+        i, p;
+      if (src.kind === 'array') {
+        a = Object.prototype.toString.call(d) === '[object Array]' ? d : null;
       } else {
-        txt.textContent = 'これから！';
+        a = (d && Object.prototype.toString.call(d.players) === '[object Array]') ? d.players : null;
       }
-      fill.style.width = pct(d.mine, d.total) + '%';
-    }
-  }
-
-  /* ---------------- parent summary ---------------- */
-  var EMOJI = { kokugo: '📚', sansu: '🔢', tashizan: '🧮', shiritori: '🤖', hyakunin: '🎋', todofuken: '🗾', kokki: '🏳️', zukei: '🧊' };
-  var LABEL = {
-    kokugo: 'こくご クイズ', sansu: 'さんすう ボード', tashizan: 'たしざん くく', shiritori: 'しりとり ロボ',
-    hyakunin: 'ひゃくにん いっしゅ', todofuken: 'にほんちず パズル', kokki: 'せかいの こっき',
-    zukei: 'つみき＆てんかいず'
-  };
-
-  function renderSummary() {
-    var data = collect();
-    var box = document.getElementById('pmList');
-    if (!box) { return; }
-    var html = '';
-    html += '<section class="pm-app"><h3><span aria-hidden="true">👧</span>だれが あそぶ？（ぜんぶの アプリ）' +
-            '<span class="pm-tot">' + SHARED.length + 'にん</span></h3>';
-    if (!SHARED.length) {
-      html += '<p class="pm-empty">まだ なまえが ありません</p>';
-    } else {
-      html += '<ul class="pm-ul">';
-      for (var s = 0; s < SHARED.length; s++) {
-        html += '<li><b><span aria-hidden="true">' + esc(SHARED[s].icon) + '</span> ' + esc(SHARED[s].name) +
-                '</b><span>' + (SHARED[s].id === CUR_ID ? '← いま えらんでいる' : '') + '</span></li>';
+      if (!a) {
+        return out;
       }
-      html += '</ul>';
+      for (i = 0; i < a.length; i++) {
+        p = a[i];
+        if (p && p.id && p.name) {
+          out.push({
+            id: String(p.id),
+            name: String(p.name).slice(0, 10),
+            icon: String(p.icon || '🐰')
+          });
+        }
+      }
+      return out;
     }
-    html += '</section>';
-    for (var i = 0; i < APP_LIST.length; i++) {
-      var id = APP_LIST[i], d = data[id];
-      html += '<section class="pm-app"><h3><span aria-hidden="true">' + EMOJI[id] + '</span>' + LABEL[id] +
-              '<span class="pm-tot">' + d.best + ' / ' + d.total + '</span></h3>';
-      if (!d.rows.length) {
-        html += '<p class="pm-empty">まだ記録がありません</p>';
+
+    var SRC = [{
+      kind: 'array',
+      k: 'kotoba-quiz-v2:players'
+    }, {
+      kind: 'obj',
+      k: 'shiritori-robot-v3:meta'
+    }, {
+      kind: 'array',
+      k: 'hyakunin-isshu-v2:players'
+    }, {
+      kind: 'obj',
+      k: 'todofuken-sugoroku-v2'
+    }, {
+      kind: 'array',
+      k: 'kokki-flashcard-v2:players'
+    }, {
+      kind: 'array',
+      k: 'sansu-board-v2:players'
+    }, {
+      kind: 'array',
+      k: 'zukei-v1:players'
+    }, {
+      kind: 'array',
+      k: 'tashizan-v1:players'
+    }];
+
+    function gatherShared() {
+      var changed = false,
+        i, k, list;
+      for (i = 0; i < SRC.length; i++) {
+        list = srcList(SRC[i]);
+        for (k = 0; k < list.length; k++) {
+          if (byIdP(SHARED, list[k].id) || byNameP(SHARED, list[k].name)) {
+            continue;
+          }
+          SHARED.push(list[k]);
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
+    var CURSRC = [{
+      meta: 'shiritori-robot-v3:meta'
+    }, {
+      meta: 'todofuken-sugoroku-v2'
+    }, {
+      list: 'kotoba-quiz-v2:players',
+      cur: 'kotoba-quiz-v2:current'
+    }, {
+      list: 'hyakunin-isshu-v2:players',
+      cur: 'hyakunin-isshu-v2:current'
+    }, {
+      list: 'kokki-flashcard-v2:players',
+      cur: 'kokki-flashcard-v2:current'
+    }, {
+      list: 'sansu-board-v2:players',
+      cur: 'sansu-board-v2:current'
+    }, {
+      list: 'zukei-v1:players',
+      cur: 'zukei-v1:current'
+    }, {
+      list: 'tashizan-v1:players',
+      cur: 'tashizan-v1:current'
+    }];
+
+    function guessPlayer() {
+      var i, k, src, m, cid, list, p;
+      for (i = 0; i < CURSRC.length; i++) {
+        src = CURSRC[i];
+        if (src.meta) {
+          m = readJSON(src.meta) || {};
+          cid = m.last || m.cur || '';
+          list = srcList({
+            kind: 'obj',
+            k: src.meta
+          });
+        } else {
+          cid = getRaw(src.cur) || '';
+          list = srcList({
+            kind: 'array',
+            k: src.list
+          });
+        }
+        if (!cid) {
+          continue;
+        }
+        p = null;
+        for (k = 0; k < list.length; k++) {
+          if (String(list[k].id) === String(cid)) {
+            p = list[k];
+          }
+        }
+        if (p) {
+          return byNameP(SHARED, p.name);
+        }
+      }
+      return null;
+    }
+
+    function initShared() {
+      SHARED = readShared();
+      var changed = gatherShared();
+      var p = byIdP(SHARED, getRaw(SH_C) || '');
+      if (!p) {
+        p = guessPlayer() || SHARED[0] || null;
+      }
+      CUR_ID = p ? p.id : '';
+      if (changed) {
+        writeShared(SHARED);
+      }
+      if (CUR_ID) {
+        setRaw(SH_C, CUR_ID);
+      } else {
+        dropRaw(SH_C);
+      }
+    }
+
+    function refreshShared() {
+      SHARED = readShared();
+      if (!byIdP(SHARED, CUR_ID)) {
+        var g = guessPlayer() || SHARED[0] || null;
+        CUR_ID = g ? g.id : '';
+        if (CUR_ID) {
+          setRaw(SH_C, CUR_ID);
+        }
+      }
+      if (gatherShared()) {
+        writeShared(SHARED);
+      }
+      renderPills();
+      renderBadges();
+    }
+
+    /* Storage prefixes */
+    var PREFIXES = [
+      'wakuwaku-park',
+      'kotoba-quiz-v2', 'kotoba-gacha-v2',
+      'sansu-board-v2',
+      'shiritori-robot-v3',
+      'hyakunin-isshu-v2',
+      'todofuken-map-v1', 'todofuken-sugoroku-v2', 'todofuken-puzzle-v1',
+      'kokki-flashcard-v2', 'kokki-flashcard-v1',
+      'zukei-v1', 'tashizan-v1'
+    ];
+
+    function prefixOf(k) {
+      for (var i = 0; i < PREFIXES.length; i++) {
+        var p = PREFIXES[i];
+        if (k === p || k.indexOf(p + ':') === 0 || k.indexOf(p + '-') === 0) {
+          return p;
+        }
+      }
+      return null;
+    }
+
+    /* App readers */
+    var TOTAL = {
+      kokugo: 333,
+      sansu: 162,
+      tashizan: 45,
+      shiritori: 727,
+      hyakunin: 100,
+      todofuken: 47,
+      kokki: 50,
+      zukei: 50
+    };
+    var APPNAME = {
+      'wakuwaku-park': 'プレイヤー（ぜんぶの アプリで いっしょ）',
+      'kotoba-quiz-v2': 'こくご クイズ',
+      'kotoba-gacha-v2': 'こくご クイズ',
+      'sansu-board-v2': 'さんすう ボード',
+      'shiritori-robot-v3': 'しりとり ロボ',
+      'hyakunin-isshu-v2': 'ひゃくにん いっしゅ',
+      'todofuken-map-v1': 'にほんちず パズル',
+      'todofuken-sugoroku-v2': 'にほんいっしゅう クイズ',
+      'todofuken-puzzle-v1': 'にほんいっしゅう クイズ',
+      'kokki-flashcard-v2': 'せかいの こっき',
+      'kokki-flashcard-v1': 'せかいの こっき',
+      'zukei-v1': 'つみき＆てんかいず',
+      'tashizan-v1': 'たしざん くく'
+    };
+
+    function kokugoRows() {
+      var out = [],
+        pl = asPlayers('kotoba-quiz-v2:players');
+      for (var i = 0; i < pl.length; i++) {
+        var s = readJSON('kotoba-quiz-v2:p:' + pl[i].id) || {};
+        var n = keysOf(s.owned).length;
+        out.push({
+          icon: pl[i].icon || '🐰',
+          who: pl[i].name,
+          n: n,
+          memo: 'カード ' + n + ' / 333' + (s.pulls ? '・ガチャ ' + s.pulls + '回' : '')
+        });
+      }
+      if (!out.length) {
+        var lg = readJSON('kotoba-gacha-v2');
+        if (lg) {
+          var m = keysOf(lg.owned).length;
+          out.push({
+            icon: '🐰',
+            who: '（名前とうろく まえ）',
+            n: m,
+            memo: 'カード ' + m + ' / 333'
+          });
+        }
+      }
+      return out;
+    }
+
+    function sansuStats() {
+      var s = readJSON('sansu-board-v2');
+      var q = (s && s.q && typeof s.q === 'object') ? s.q : {};
+      var c = 0,
+        g = 0,
+        k = 0;
+      for (var key in q) {
+        if (!Object.prototype.hasOwnProperty.call(q, key)) {
+          continue;
+        }
+        var v = q[key] || {};
+        if (v.c) {
+          c++;
+        }
+        if (v.n) {
+          g++;
+        }
+        if (v.p) {
+          k++;
+        }
+      }
+      return {
+        clear: c,
+        nigate: g,
+        crown: k,
+        rounds: (s && s.rounds) || 0,
+        exist: !!s
+      };
+    }
+
+    function sansuPlayer(pid) {
+      var s = readJSON('sansu-board-v2:p:' + pid) || {};
+      var q = (s.q && typeof s.q === 'object') ? s.q : {};
+      var c = 0,
+        g = 0,
+        k = 0;
+      for (var key in q) {
+        if (!Object.prototype.hasOwnProperty.call(q, key)) {
+          continue;
+        }
+        var v = q[key] || {};
+        if (v.c) {
+          c++;
+        }
+        if (v.n) {
+          g++;
+        }
+        if (v.p) {
+          k++;
+        }
+      }
+      return {
+        clear: c,
+        nigate: g,
+        crown: k,
+        rounds: s.rounds || 0
+      };
+    }
+
+    function sansuRows() {
+      var pl = asPlayers('sansu-board-v2:players'),
+        out = [],
+        i;
+      for (i = 0; i < pl.length; i++) {
+        var st = sansuPlayer(pl[i].id);
+        out.push({
+          icon: pl[i].icon || '🔢',
+          who: pl[i].name,
+          n: st.clear,
+          memo: 'クリア ' + st.clear + ' / 162・にがて ' + st.nigate + '・👑 ' + st.crown +
+            (st.rounds ? '・' + st.rounds + '回プレイ' : '')
+        });
+      }
+      if (out.length) {
+        return out;
+      }
+      var s = sansuStats();
+      if (!s.exist) {
+        return [];
+      }
+      return [{
+        icon: '🔢',
+        who: 'きろく',
+        n: s.clear,
+        memo: 'クリア ' + s.clear + ' / 162・にがて ' + s.nigate + '・👑 ' + s.crown +
+          (s.rounds ? '・' + s.rounds + '回プレイ' : '')
+      }];
+    }
+
+    function shiritoriRows() {
+      var meta = readJSON('shiritori-robot-v3:meta') || {};
+      var pl = Array.isArray(meta.players) ? meta.players : [];
+      var out = [];
+      for (var i = 0; i < pl.length; i++) {
+        if (!pl[i] || !pl[i].id) {
+          continue;
+        }
+        var s = readJSON('shiritori-robot-v3:' + pl[i].id) || {};
+        var st = keysOf(s.stamps).length;
+        var tr = Array.isArray(s.cleared) ? s.cleared.length : 0;
+        out.push({
+          icon: pl[i].icon || '🤖',
+          who: pl[i].name,
+          n: st,
+          memo: 'スタンプ ' + st + ' / 727・トロフィー ' + tr + ' / 3'
+        });
+      }
+      return out;
+    }
+
+    function hyakuninRows() {
+      var pl = asPlayers('hyakunin-isshu-v2:players'),
+        out = [];
+      for (var i = 0; i < pl.length; i++) {
+        var s = readJSON('hyakunin-isshu-v2:p:' + pl[i].id) || {};
+        var set = {},
+          a1 = keysOf(s.cleared),
+          a2 = keysOf(s.learned),
+          j;
+        for (j = 0; j < a1.length; j++) {
+          set[a1[j]] = 1;
+        }
+        for (j = 0; j < a2.length; j++) {
+          set[a2[j]] = 1;
+        }
+        var n = Object.keys(set).length;
+        out.push({
+          icon: pl[i].icon || '🎋',
+          who: pl[i].name,
+          n: n,
+          memo: 'おぼえた ' + n + ' / 100'
+        });
+      }
+      return out;
+    }
+
+    function todofukenRows() {
+
+      var mpl = asPlayers('todofuken-map-v1:players');
+      var mout = [],
+        mi;
+      for (mi = 0; mi < mpl.length; mi++) {
+        if (!mpl[mi] || !mpl[mi].id) {
+          continue;
+        }
+        var ms = readJSON('todofuken-map-v1:p:' + mpl[mi].id) || {};
+        var mn = ms.placed ? Object.keys(ms.placed).length : 0;
+        var mst = Number(ms.stars) || 0;
+        mout.push({
+          icon: mpl[mi].icon || '🗾',
+          who: mpl[mi].name,
+          n: mn,
+          memo: 'ちずに おいた ' + mn + ' / 47' + (mst ? '・⭐ ' + mst : '')
+        });
+      }
+      if (mout.length) {
+        return mout;
+      }
+      var gs = readJSON('todofuken-map-v1:p:guest') || {};
+      var gn = gs.placed ? Object.keys(gs.placed).length : 0;
+      if (gn > 0) {
+        mout.push({
+          icon: '🗾',
+          who: 'きろく',
+          n: gn,
+          memo: 'ちずに おいた ' + gn + ' / 47' + (Number(gs.stars) ? '・⭐ ' + gs.stars : '')
+        });
+        return mout;
+      }
+      var app = readJSON('todofuken-sugoroku-v2') || {};
+      var pl = Array.isArray(app.players) ? app.players : [];
+      var out = [],
+        i;
+      for (i = 0; i < pl.length; i++) {
+        if (!pl[i] || !pl[i].id) {
+          continue;
+        }
+        var s = readJSON('todofuken-sugoroku-v2:p:' + pl[i].id) || {};
+        var n = Array.isArray(s.done) ? s.done.length : 0;
+        var cr = Array.isArray(s.crowns) ? s.crowns.length : 0;
+        out.push({
+          icon: pl[i].icon || '🚄',
+          who: pl[i].name,
+          n: n,
+          memo: 'めいぶつ ' + n + ' / 47' + (cr ? '・👑 ' + cr : '')
+        });
+      }
+      if (out.length) {
+        return out;
+      }
+      var s1 = readJSON('todofuken-puzzle-v1');
+      if (!s1) {
+        return [];
+      }
+      var n1 = Array.isArray(s1.found) ? s1.found.length : 0;
+      return [{
+        icon: '🚄',
+        who: 'きろく',
+        n: n1,
+        memo: 'みつけた ' + n1 + ' / 47'
+      }];
+    }
+
+    function kokkiDone(s) {
+      var set = {},
+        h = (s && s.hits) || {},
+        l = (s && s.learned) || {},
+        k;
+      for (k in h) {
+        if (h.hasOwnProperty(k) && Number(h[k]) >= 1) {
+          set[k] = 1;
+        }
+      }
+      for (k in l) {
+        if (l.hasOwnProperty(k) && l[k]) {
+          set[k] = 1;
+        }
+      }
+      return Object.keys(set).length;
+    }
+
+    function kokkiMaster(s) {
+      var h = (s && s.hits) || {},
+        n = 0,
+        k;
+      for (k in h) {
+        if (h.hasOwnProperty(k) && Number(h[k]) >= 3) {
+          n++;
+        }
+      }
+      return n;
+    }
+
+    function kokkiRows() {
+      var out = [],
+        i, pl = asPlayers('kokki-flashcard-v2:players');
+      for (i = 0; i < pl.length; i++) {
+        var s = readJSON('kokki-flashcard-v2:p:' + pl[i].id) || {};
+        var n = kokkiDone(s),
+          m = kokkiMaster(s);
+        out.push({
+          icon: pl[i].icon || '🏳️',
+          who: pl[i].name,
+          n: n,
+          memo: 'おみやげ ' + n + ' / 50' + (m ? '・👑 ' + m : '')
+        });
+      }
+
+      if (!out.length) {
+        var s1 = readJSON('kokki-flashcard-v1');
+        if (s1) {
+          var n1 = kokkiDone(s1);
+          if (n1 > 0) {
+            out.push({
+              icon: '🏳️',
+              who: 'きろく（まえの ばん）',
+              n: n1,
+              memo: 'おみやげ ' + n1 + ' / 50'
+            });
+          }
+        }
+      }
+      return out;
+    }
+
+    function zukeiStars(s) {
+      var n = (s && typeof s.stars === 'number') ? s.stars : 0;
+      return n > 0 ? n : 0;
+    }
+
+    function zukeiRows() {
+      var out = [],
+        i, pl = asPlayers('zukei-v1:players');
+      for (i = 0; i < pl.length; i++) {
+        var s = readJSON('zukei-v1:p:' + pl[i].id) || {};
+        var n = zukeiStars(s);
+        var memo = '⭐ ' + n +
+          (typeof s.best === 'number' && s.best > 0 ? '・さいこうきろく ' + s.best + '/5' : '') +
+          (typeof s.plays === 'number' && s.plays > 0 ? '・' + s.plays + '回プレイ' : '');
+        out.push({
+          icon: pl[i].icon || '🧊',
+          who: pl[i].name,
+          n: n,
+          memo: memo
+        });
+      }
+      return out;
+    }
+
+    function tashizanDone(s) {
+      return keysOf(s && s.cleared).length;
+    }
+
+    function tashizanCrowns(s) {
+      var c = (s && s.cleared) || {},
+        n = 0,
+        a, b, all;
+      for (a = 9; a >= 1; a--) {
+        all = true;
+        for (b = 10 - a; b <= 9; b++) {
+          if (!c[a + ',' + b]) {
+            all = false;
+            break;
+          }
+        }
+        if (all) {
+          n++;
+        }
+      }
+      return n;
+    }
+
+    function tashizanRows() {
+      var out = [],
+        i, pl = asPlayers('tashizan-v1:players');
+      for (i = 0; i < pl.length; i++) {
+        var s = readJSON('tashizan-v1:p:' + pl[i].id) || {};
+        var n = tashizanDone(s),
+          cw = tashizanCrowns(s);
+        var stars = Number(s.stars) || 0;
+        out.push({
+          icon: pl[i].icon || '🧮',
+          who: pl[i].name,
+          n: n,
+          memo: 'クリア ' + n + ' / 45・👑 ' + cw + '・⭐ ' + stars +
+            (Number(s.bestTime) > 0 ? '・🚀 ' + s.bestTime + 'びょう' : '') +
+            (Number(s.plays) > 0 ? '・' + s.plays + '回プレイ' : '')
+        });
+      }
+      return out;
+    }
+
+    var READERS = {
+      kokugo: kokugoRows,
+      sansu: sansuRows,
+      tashizan: tashizanRows,
+      shiritori: shiritoriRows,
+      hyakunin: hyakuninRows,
+      todofuken: todofukenRows,
+      kokki: kokkiRows,
+      zukei: zukeiRows
+    };
+    var APP_LIST = ['kokugo', 'sansu', 'tashizan', 'shiritori', 'hyakunin', 'todofuken', 'kokki', 'zukei'];
+
+    function collect() {
+      var data = {},
+        i, j, me = curPlayer(),
+        mn = me ? me.name : '';
+      for (i = 0; i < APP_LIST.length; i++) {
+        var id = APP_LIST[i],
+          rows = [];
+        try {
+          rows = READERS[id]() || [];
+        } catch (e) {
+          rows = [];
+        }
+        var best = 0,
+          mine = 0;
+        for (j = 0; j < rows.length; j++) {
+          if (rows[j].n > best) {
+            best = rows[j].n;
+          }
+          if (mn && sameName(rows[j].who, mn) && rows[j].n > mine) {
+            mine = rows[j].n;
+          }
+        }
+        data[id] = {
+          rows: rows,
+          best: best,
+          mine: mine,
+          total: TOTAL[id],
+          people: rows.length
+        };
+      }
+      return data;
+    }
+
+    /* Card badges */
+    function renderBadges() {
+      var data = collect();
+      var nodes = document.querySelectorAll('.prog');
+      for (var i = 0; i < nodes.length; i++) {
+        var id = nodes[i].getAttribute('data-app');
+        var d = data[id];
+        if (!d) {
+          continue;
+        }
+        var txt = nodes[i].querySelector('.ptxt');
+        var fill = nodes[i].querySelector('.pbar i');
+        if (d.mine > 0) {
+          txt.textContent = '⭐ ' + d.mine + ' / ' + d.total;
+        } else {
+          txt.textContent = 'これから！';
+        }
+        fill.style.width = pct(d.mine, d.total) + '%';
+      }
+    }
+
+    /* Parent summary */
+    var EMOJI = {
+      kokugo: '📚',
+      sansu: '🔢',
+      tashizan: '🧮',
+      shiritori: '🤖',
+      hyakunin: '🎋',
+      todofuken: '🗾',
+      kokki: '🏳️',
+      zukei: '🧊'
+    };
+    var LABEL = {
+      kokugo: 'こくご クイズ',
+      sansu: 'さんすう ボード',
+      tashizan: 'たしざん くく',
+      shiritori: 'しりとり ロボ',
+      hyakunin: 'ひゃくにん いっしゅ',
+      todofuken: 'にほんちず パズル',
+      kokki: 'せかいの こっき',
+      zukei: 'つみき＆てんかいず'
+    };
+
+    function renderSummary() {
+      var data = collect();
+      var box = document.getElementById('pmList');
+      if (!box) {
+        return;
+      }
+      var html = '';
+      html += '<section class="pm-app"><h3><span aria-hidden="true">👧</span>だれが あそぶ？（ぜんぶの アプリ）' +
+        '<span class="pm-tot">' + SHARED.length + 'にん</span></h3>';
+      if (!SHARED.length) {
+        html += '<p class="pm-empty">まだ なまえが ありません</p>';
       } else {
         html += '<ul class="pm-ul">';
-        for (var j = 0; j < d.rows.length; j++) {
-          var r = d.rows[j];
-          html += '<li><b><span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.who) + '</b><span>' + esc(r.memo) + '</span></li>';
+        for (var s = 0; s < SHARED.length; s++) {
+          html += '<li><b><span aria-hidden="true">' + esc(SHARED[s].icon) + '</span> ' + esc(SHARED[s].name) +
+            '</b><span>' + (SHARED[s].id === CUR_ID ? '← いま えらんでいる' : '') + '</span></li>';
         }
         html += '</ul>';
       }
       html += '</section>';
+      for (var i = 0; i < APP_LIST.length; i++) {
+        var id = APP_LIST[i],
+          d = data[id];
+        html += '<section class="pm-app"><h3><span aria-hidden="true">' + EMOJI[id] + '</span>' + LABEL[id] +
+          '<span class="pm-tot">' + d.best + ' / ' + d.total + '</span></h3>';
+        if (!d.rows.length) {
+          html += '<p class="pm-empty">まだ記録がありません</p>';
+        } else {
+          html += '<ul class="pm-ul">';
+          for (var j = 0; j < d.rows.length; j++) {
+            var r = d.rows[j];
+            html +=
+              '<li><b><span aria-hidden="true">' + esc(r.icon) + '</span> ' + esc(r.who) + '</b>' +
+              '<span>' + esc(r.memo) + '</span></li>';
+          }
+          html += '</ul>';
+        }
+        html += '</section>';
+      }
+      box.innerHTML = html;
     }
-    box.innerHTML = html;
-  }
 
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
-  /* ---------------- CSV ---------------- */
-  function csvCell(v) {
-    var s = String(v == null ? '' : v);
-    if (/[",\r\n]/.test(s)) { return '"' + s.replace(/"/g, '""') + '"'; }
-    return s;
-  }
+    /* CSV export / import */
+    function csvCell(v) {
+      var s = String(v == null ? '' : v);
+      if (/[",\r\n]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
 
-  function describe(k, raw) {
-    var p = prefixOf(k) || '';
-    var app = APPNAME[p] || p || '（その他）';
-    var who = '', memo = '', d = null, id;
-    try { d = JSON.parse(raw); } catch (e) { d = null; }
-    if (p === 'kotoba-quiz-v2' || p === 'kotoba-gacha-v2') {
-      if (k === 'kotoba-quiz-v2:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'kotoba-quiz-v2:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        who = 'プレイヤー「' + playerName('kotoba-quiz-v2:players', id) + '」';
-        memo = 'カード ' + keysOf(d && d.owned).length + ' / 333';
-      } else if (k === 'kotoba-gacha-v2') {
-        who = '（名前とうろく まえ）'; memo = 'カード ' + keysOf(d && d.owned).length + ' / 333';
-      } else if (k === 'kotoba-gacha-v2-muted') {
-        who = '設定：おと'; memo = raw === '1' ? 'ミュート' : 'おと あり';
-      } else {
-        who = 'きろく'; memo = '';
+    function describe(k, raw) {
+      var p = prefixOf(k) || '';
+      var app = APPNAME[p] || p || '（その他）';
+      var who = '',
+        memo = '',
+        d = null,
+        id;
+      try {
+        d = JSON.parse(raw);
+      } catch (e) {
+        d = null;
       }
-    } else if (p === 'sansu-board-v2') {
-      if (k === 'sansu-board-v2:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'sansu-board-v2:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        var sp = sansuPlayer(id);
-        who = 'プレイヤー「' + playerName('sansu-board-v2:players', id) + '」';
-        memo = 'クリア ' + sp.clear + ' / 162・にがて ' + sp.nigate + '・👑 ' + sp.crown;
-      } else {
-        var st = sansuStats();
-        who = 'きろく（プレイヤー まえ）'; memo = 'クリア ' + st.clear + ' / 162・にがて ' + st.nigate + '・👑 ' + st.crown + '・' + st.rounds + '回プレイ';
-      }
-    } else if (p === 'wakuwaku-park') {
-      if (k === 'wakuwaku-park:players') {
-        who = 'プレイヤー一覧（ぜんぶの アプリ）'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'wakuwaku-park:current') {
-        who = 'いまのプレイヤー（ぜんぶの アプリ）';
-        memo = '「' + playerName('wakuwaku-park:players', raw) + '」';
-      } else { who = 'きろく'; memo = ''; }
-    } else if (p === 'shiritori-robot-v3') {
-      if (k === 'shiritori-robot-v3:meta') {
-        who = '設定：プレイヤー・こえ';
-        memo = (d && Array.isArray(d.players) ? d.players.length : 0) + '人・' + (d && d.mode === 'type' ? 'タイピング' : 'カード') + '・おと' + (d && d.sound === false ? 'なし' : 'あり');
-      } else {
-        id = k.slice('shiritori-robot-v3:'.length);
-        who = 'プレイヤー「' + shiritoriPlayerName(id) + '」';
-        memo = 'スタンプ ' + keysOf(d && d.stamps).length + ' / 727・トロフィー ' + (d && Array.isArray(d.cleared) ? d.cleared.length : 0) + ' / 3';
-      }
-    } else if (p === 'hyakunin-isshu-v2') {
-      if (k === 'hyakunin-isshu-v2:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'hyakunin-isshu-v2:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        var set = {}, a1 = keysOf(d && d.cleared), a2 = keysOf(d && d.learned), j;
-        for (j = 0; j < a1.length; j++) { set[a1[j]] = 1; }
-        for (j = 0; j < a2.length; j++) { set[a2[j]] = 1; }
-        who = 'プレイヤー「' + playerName('hyakunin-isshu-v2:players', id) + '」';
-        memo = 'おぼえた ' + Object.keys(set).length + ' / 100';
-      } else { who = 'きろく'; memo = ''; }
-    } else if (p === 'todofuken-sugoroku-v2' || p === 'todofuken-puzzle-v1') {
-      if (k === 'todofuken-sugoroku-v2') {
-        who = 'プレイヤー一覧・設定';
-        memo = (d && Array.isArray(d.players) ? d.players.length : 0) + '人・おと' + (d && d.sound === false ? 'なし' : 'あり');
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        who = 'プレイヤー「' + playerName('todofuken-sugoroku-v2:players', id) + '」';
-        memo = 'めいぶつ ' + (d && Array.isArray(d.done) ? d.done.length : 0) + ' / 47';
+      if (p === 'kotoba-quiz-v2' || p === 'kotoba-gacha-v2') {
+        if (k === 'kotoba-quiz-v2:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'kotoba-quiz-v2:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          who = 'プレイヤー「' + playerName('kotoba-quiz-v2:players', id) + '」';
+          memo = 'カード ' + keysOf(d && d.owned).length + ' / 333';
+        } else if (k === 'kotoba-gacha-v2') {
+          who = '（名前とうろく まえ）';
+          memo = 'カード ' + keysOf(d && d.owned).length + ' / 333';
+        } else if (k === 'kotoba-gacha-v2-muted') {
+          who = '設定：おと';
+          memo = raw === '1' ? 'ミュート' : 'おと あり';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'sansu-board-v2') {
+        if (k === 'sansu-board-v2:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'sansu-board-v2:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          var sp = sansuPlayer(id);
+          who = 'プレイヤー「' + playerName('sansu-board-v2:players', id) + '」';
+          memo = 'クリア ' + sp.clear + ' / 162・にがて ' + sp.nigate + '・👑 ' + sp.crown;
+        } else {
+          var st = sansuStats();
+          who = 'きろく（プレイヤー まえ）';
+          memo = 'クリア ' + st.clear + ' / 162・にがて ' + st.nigate + '・👑 ' + st.crown + '・' + st.rounds + '回プレイ';
+        }
+      } else if (p === 'wakuwaku-park') {
+        if (k === 'wakuwaku-park:players') {
+          who = 'プレイヤー一覧（ぜんぶの アプリ）';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'wakuwaku-park:current') {
+          who = 'いまのプレイヤー（ぜんぶの アプリ）';
+          memo = '「' + playerName('wakuwaku-park:players', raw) + '」';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'shiritori-robot-v3') {
+        if (k === 'shiritori-robot-v3:meta') {
+          who = '設定：プレイヤー・こえ';
+          memo =
+            (d && Array.isArray(d.players) ? d.players.length : 0) + '人・' +
+            (d && d.mode === 'type' ? 'タイピング' : 'カード') + '・おと' +
+            (d && d.sound === false ? 'なし' : 'あり');
+        } else {
+          id = k.slice('shiritori-robot-v3:'.length);
+          who = 'プレイヤー「' + shiritoriPlayerName(id) + '」';
+          memo =
+            'スタンプ ' + keysOf(d && d.stamps).length + ' / 727・トロフィー ' +
+            (d && Array.isArray(d.cleared) ? d.cleared.length : 0) + ' / 3';
+        }
+      } else if (p === 'hyakunin-isshu-v2') {
+        if (k === 'hyakunin-isshu-v2:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'hyakunin-isshu-v2:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          var set = {},
+            a1 = keysOf(d && d.cleared),
+            a2 = keysOf(d && d.learned),
+            j;
+          for (j = 0; j < a1.length; j++) {
+            set[a1[j]] = 1;
+          }
+          for (j = 0; j < a2.length; j++) {
+            set[a2[j]] = 1;
+          }
+          who = 'プレイヤー「' + playerName('hyakunin-isshu-v2:players', id) + '」';
+          memo = 'おぼえた ' + Object.keys(set).length + ' / 100';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'todofuken-sugoroku-v2' || p === 'todofuken-puzzle-v1') {
+        if (k === 'todofuken-sugoroku-v2') {
+          who = 'プレイヤー一覧・設定';
+          memo = (d && Array.isArray(d.players) ? d.players.length : 0) + '人・おと' + (d && d.sound === false ? 'なし' : 'あり');
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          who = 'プレイヤー「' + playerName('todofuken-sugoroku-v2:players', id) + '」';
+          memo = 'めいぶつ ' + (d && Array.isArray(d.done) ? d.done.length : 0) + ' / 47';
+        } else {
+          who = 'きろく';
+          memo = 'みつけた ' + (d && Array.isArray(d.found) ? d.found.length : 0) + ' / 47';
+        }
+      } else if (p === 'kokki-flashcard-v2') {
+        if (k === 'kokki-flashcard-v2:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'kokki-flashcard-v2:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          who = 'プレイヤー「' + playerName('kokki-flashcard-v2:players', id) + '」';
+          memo =
+            'おみやげ ' + kokkiDone(d) + ' / 50・👑 ' + kokkiMaster(d) + '・' +
+            (d && typeof d.plays === 'number' ? d.plays : 0) + '回プレイ';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'zukei-v1') {
+        if (k === 'zukei-v1:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'zukei-v1:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k === 'zukei-v1') {
+          who = '設定：むずかしさ・おと';
+          memo =
+            (d && d.level === 'easy' ? 'やさしい' : d && d.level === 'hard' ? 'むずかしい' : 'ふつう') +
+            '・おと' + (d && d.sound === false ? 'なし' : 'あり');
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          who = 'プレイヤー「' + playerName('zukei-v1:players', id) + '」';
+          memo = '⭐ ' + (d && typeof d.stars === 'number' ? d.stars : 0) +
+            (d && typeof d.best === 'number' && d.best > 0 ? '・さいこうきろく ' + d.best + '/5' : '') +
+            '・' + (d && typeof d.plays === 'number' ? d.plays : 0) + '回プレイ';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'tashizan-v1') {
+        if (k === 'tashizan-v1:players') {
+          who = 'プレイヤー一覧';
+          memo = (Array.isArray(d) ? d.length : 0) + '人';
+        } else if (k === 'tashizan-v1:current') {
+          who = 'いまのプレイヤー';
+          memo = 'ID: ' + raw;
+        } else if (k === 'tashizan-v1') {
+          who = '設定：おと・ヒント';
+          memo = 'おと' + (d && d.sound === false ? 'なし' : 'あり') + '・ヒント' +
+            (d && d.hint === 'sak' ? 'さくらんぼ' : d && d.hint === 'soroban' ? 'そろばん' : 'りょうほう');
+        } else if (k.indexOf(':p:') > 0) {
+          id = k.slice(k.indexOf(':p:') + 3);
+          who = 'プレイヤー「' + playerName('tashizan-v1:players', id) + '」';
+          memo = 'クリア ' + tashizanDone(d) + ' / 45・👑 ' + tashizanCrowns(d) + '・⭐ ' + (Number(d && d.stars) || 0) +
+            (d && Number(d.bestTime) > 0 ? '・🚀 ' + d.bestTime + 'びょう' : '') +
+            '・' + ((d && Number(d.plays)) || 0) + '回プレイ';
+        } else {
+          who = 'きろく';
+          memo = '';
+        }
+      } else if (p === 'kokki-flashcard-v1') {
+        who = 'きろく';
+        memo = 'おぼえた ' + keysOf(d && d.learned).length + ' / 50';
       } else {
         who = 'きろく';
-        memo = 'みつけた ' + (d && Array.isArray(d.found) ? d.found.length : 0) + ' / 47';
+        memo = '';
       }
-    } else if (p === 'kokki-flashcard-v2') {
-      if (k === 'kokki-flashcard-v2:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'kokki-flashcard-v2:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        who = 'プレイヤー「' + playerName('kokki-flashcard-v2:players', id) + '」';
-        memo = 'おみやげ ' + kokkiDone(d) + ' / 50・👑 ' + kokkiMaster(d) + '・' + (d && typeof d.plays === 'number' ? d.plays : 0) + '回プレイ';
-      } else { who = 'きろく'; memo = ''; }
-    } else if (p === 'zukei-v1') {
-      if (k === 'zukei-v1:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'zukei-v1:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k === 'zukei-v1') {
-        who = '設定：むずかしさ・おと';
-        memo = (d && d.level === 'easy' ? 'やさしい' : d && d.level === 'hard' ? 'むずかしい' : 'ふつう') + '・おと' + (d && d.sound === false ? 'なし' : 'あり');
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        who = 'プレイヤー「' + playerName('zukei-v1:players', id) + '」';
-        memo = '⭐ ' + (d && typeof d.stars === 'number' ? d.stars : 0) +
-               (d && typeof d.best === 'number' && d.best > 0 ? '・さいこうきろく ' + d.best + '/5' : '') +
-               '・' + (d && typeof d.plays === 'number' ? d.plays : 0) + '回プレイ';
-      } else { who = 'きろく'; memo = ''; }
-    } else if (p === 'tashizan-v1') {
-      if (k === 'tashizan-v1:players') {
-        who = 'プレイヤー一覧'; memo = (Array.isArray(d) ? d.length : 0) + '人';
-      } else if (k === 'tashizan-v1:current') {
-        who = 'いまのプレイヤー'; memo = 'ID: ' + raw;
-      } else if (k === 'tashizan-v1') {
-        who = '設定：おと・ヒント';
-        memo = 'おと' + (d && d.sound === false ? 'なし' : 'あり') + '・ヒント' +
-          (d && d.hint === 'sak' ? 'さくらんぼ' : d && d.hint === 'soroban' ? 'そろばん' : 'りょうほう');
-      } else if (k.indexOf(':p:') > 0) {
-        id = k.slice(k.indexOf(':p:') + 3);
-        who = 'プレイヤー「' + playerName('tashizan-v1:players', id) + '」';
-        memo = 'クリア ' + tashizanDone(d) + ' / 45・👑 ' + tashizanCrowns(d) + '・⭐ ' + (Number(d && d.stars) || 0) +
-          (d && Number(d.bestTime) > 0 ? '・🚀 ' + d.bestTime + 'びょう' : '') +
-          '・' + ((d && Number(d.plays)) || 0) + '回プレイ';
-      } else { who = 'きろく'; memo = ''; }
-    } else if (p === 'kokki-flashcard-v1') {
-      who = 'きろく'; memo = 'おぼえた ' + keysOf(d && d.learned).length + ' / 50';
-    } else {
-      who = 'きろく'; memo = '';
+      return {
+        app: app,
+        who: who,
+        memo: memo
+      };
     }
-    return { app: app, who: who, memo: memo };
-  }
 
-  function shiritoriPlayerName(id) {
-    var meta = readJSON('shiritori-robot-v3:meta') || {};
-    var pl = Array.isArray(meta.players) ? meta.players : [];
-    for (var i = 0; i < pl.length; i++) { if (pl[i] && String(pl[i].id) === String(id)) { return pl[i].name; } }
-    return id;
-  }
-
-  function appRank(k) {
-    var p = prefixOf(k), order = ['kokugo', 'sansu', 'tashizan', 'shiritori', 'hyakunin', 'todofuken', 'kokki', 'zukei'];
-    var map = {
-      'wakuwaku-park': -1,
-      'kotoba-quiz-v2': 0, 'kotoba-gacha-v2': 0, 'sansu-board-v2': 1,
-      'tashizan-v1': 1.5,
-      'shiritori-robot-v3': 2, 'hyakunin-isshu-v2': 3,
-      'todofuken-sugoroku-v2': 4, 'todofuken-puzzle-v1': 4,
-      'kokki-flashcard-v2': 5, 'kokki-flashcard-v1': 5,
-      'zukei-v1': 6
-    };
-    return (p && map[p] != null) ? map[p] : order.length + 1;
-  }
-
-  function playerIndex(p, id) {
-    var listKey = (p === 'kotoba-quiz-v2') ? 'kotoba-quiz-v2:players'
-                : (p === 'hyakunin-isshu-v2') ? 'hyakunin-isshu-v2:players'
-                : (p === 'kokki-flashcard-v2') ? 'kokki-flashcard-v2:players'
-                : (p === 'tashizan-v1') ? 'tashizan-v1:players'
-                : (p === 'zukei-v1') ? 'zukei-v1:players' : null;
-    var list = [];
-    if (listKey) {
-      list = asPlayers(listKey);
-    } else if (p === 'shiritori-robot-v3') {
+    function shiritoriPlayerName(id) {
       var meta = readJSON('shiritori-robot-v3:meta') || {};
-      list = Array.isArray(meta.players) ? meta.players : [];
-    }
-    for (var i = 0; i < list.length; i++) {
-      if (list[i] && String(list[i].id) === String(id)) { return i; }
-    }
-    return 99;
-  }
-
-  function subRank(k) {
-    var p = prefixOf(k);
-    if (k === p) { return 0; }
-    if (k === p + ':players') { return 1; }
-    if (k === p + ':current') { return 2; }
-    if (k === p + ':meta') { return 3; }
-    var id;
-    if (k.indexOf(':p:') > 0) {
-      id = k.slice(k.indexOf(':p:') + 3);
-      return 10 + playerIndex(p, id);
-    }
-    if (p && k.indexOf(p + ':') === 0) {
-      id = k.slice(p.length + 1);
-      return 10 + playerIndex(p, id);
-    }
-    return 60;
-  }
-
-  function collectKeys() {
-    var keys = [];
-    try {
-      for (var i = 0; i < LS.length; i++) {
-        var k = LS.key(i);
-        if (k && prefixOf(k)) { keys.push(k); }
-      }
-    } catch (e) { keys = []; }
-    keys.sort(function (a, b) {
-      var d = appRank(a) - appRank(b);
-      if (d !== 0) { return d; }
-      var s = subRank(a) - subRank(b);
-      if (s !== 0) { return s; }
-      return a < b ? -1 : (a > b ? 1 : 0);
-    });
-    return keys;
-  }
-
-  function buildCsv() {
-    var rows = [['アプリ', 'プレイヤー/設定', '進捗メモ', '保存キー', '生データJSON']];
-    var keys = collectKeys();
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i], raw = getRaw(k);
-      if (raw == null) { continue; }
-      var d = describe(k, raw);
-      rows.push([d.app, d.who, d.memo, k, raw]);
-    }
-    var out = [];
-    for (var r = 0; r < rows.length; r++) {
-      var line = [];
-      for (var c = 0; c < rows[r].length; c++) { line.push(csvCell(rows[r][c])); }
-      out.push(line.join(','));
-    }
-    return '\uFEFF' + out.join('\r\n') + '\r\n';
-  }
-
-  function stamp() {
-    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
-  }
-
-  function downloadCsv() {
-    var csv = buildCsv();
-    var name = 'wakuwaku-gamepark-kiroku-' + stamp() + '.csv';
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.parentNode.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
-    return { name: name, csv: csv };
-  }
-
-  /* RFC4180 parser: quotes, doubled quotes, CRLF/LF, embedded newlines, BOM */
-  function parseCsv(text) {
-    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
-    var rows = [], row = [], cur = '', q = false, i = 0, ch;
-    while (i < s.length) {
-      ch = s.charAt(i);
-      if (q) {
-        if (ch === '"') {
-          if (s.charAt(i + 1) === '"') { cur += '"'; i += 2; continue; }
-          q = false; i++; continue;
+      var pl = Array.isArray(meta.players) ? meta.players : [];
+      for (var i = 0; i < pl.length; i++) {
+        if (pl[i] && String(pl[i].id) === String(id)) {
+          return pl[i].name;
         }
-        cur += ch; i++; continue;
       }
-      if (ch === '"') { q = true; i++; continue; }
-      if (ch === ',') { row.push(cur); cur = ''; i++; continue; }
-      if (ch === '\r') {
-        if (s.charAt(i + 1) === '\n') { i++; }
-        row.push(cur); cur = ''; rows.push(row); row = []; i++; continue;
+      return id;
+    }
+
+    function appRank(k) {
+      var p = prefixOf(k),
+        order = ['kokugo', 'sansu', 'tashizan', 'shiritori', 'hyakunin', 'todofuken', 'kokki', 'zukei'];
+      var map = {
+        'wakuwaku-park': -1,
+        'kotoba-quiz-v2': 0,
+        'kotoba-gacha-v2': 0,
+        'sansu-board-v2': 1,
+        'tashizan-v1': 1.5,
+        'shiritori-robot-v3': 2,
+        'hyakunin-isshu-v2': 3,
+        'todofuken-sugoroku-v2': 4,
+        'todofuken-puzzle-v1': 4,
+        'kokki-flashcard-v2': 5,
+        'kokki-flashcard-v1': 5,
+        'zukei-v1': 6
+      };
+      return (p && map[p] != null) ? map[p] : order.length + 1;
+    }
+
+    function playerIndex(p, id) {
+      var listKey = (p === 'kotoba-quiz-v2') ? 'kotoba-quiz-v2:players' :
+        (p === 'hyakunin-isshu-v2') ? 'hyakunin-isshu-v2:players' :
+        (p === 'kokki-flashcard-v2') ? 'kokki-flashcard-v2:players' :
+        (p === 'tashizan-v1') ? 'tashizan-v1:players' :
+        (p === 'zukei-v1') ? 'zukei-v1:players' : null;
+      var list = [];
+      if (listKey) {
+        list = asPlayers(listKey);
+      } else if (p === 'shiritori-robot-v3') {
+        var meta = readJSON('shiritori-robot-v3:meta') || {};
+        list = Array.isArray(meta.players) ? meta.players : [];
       }
-      if (ch === '\n') {
-        row.push(cur); cur = ''; rows.push(row); row = []; i++; continue;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && String(list[i].id) === String(id)) {
+          return i;
+        }
       }
-      cur += ch; i++;
+      return 99;
     }
-    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
-    return rows;
-  }
 
-  /* この端末の アプリは、:current（いまの プレイヤーID）と -muted（おとの 設定）を
-     JSONではない ただの 文字で 保存している。それだけは そのまま 受け入れる。 */
-  function rawIsValid(key, raw) {
-    try { JSON.parse(raw); return true; } catch (e) { /* not json */ }
-    return /:current$/.test(key) || /-muted$/.test(key);
-  }
-
-  function planImport(text) {
-    var rows = parseCsv(text);
-    if (!rows.length) { return { items: [], skipped: 0, found: 0 }; }
-    var head = rows[0] || [];
-    var ki = -1, vi = -1, r;
-    for (r = 0; r < head.length; r++) {
-      var h = String(head[r]).replace(/^\uFEFF/, '').trim();
-      if (h === '保存キー') { ki = r; }
-      if (h === '生データJSON') { vi = r; }
+    function subRank(k) {
+      var p = prefixOf(k);
+      if (k === p) {
+        return 0;
+      }
+      if (k === p + ':players') {
+        return 1;
+      }
+      if (k === p + ':current') {
+        return 2;
+      }
+      if (k === p + ':meta') {
+        return 3;
+      }
+      var id;
+      if (k.indexOf(':p:') > 0) {
+        id = k.slice(k.indexOf(':p:') + 3);
+        return 10 + playerIndex(p, id);
+      }
+      if (p && k.indexOf(p + ':') === 0) {
+        id = k.slice(p.length + 1);
+        return 10 + playerIndex(p, id);
+      }
+      return 60;
     }
-    var start = 1;
-    if (ki < 0 || vi < 0) {
-      ki = 3; vi = 4;
-      var looksHeader = /保存キー|生データ/.test(head.join(','));
-      start = looksHeader ? 1 : 0;
+
+    function collectKeys() {
+      var keys = [];
+      try {
+        for (var i = 0; i < LS.length; i++) {
+          var k = LS.key(i);
+          if (k && prefixOf(k)) {
+            keys.push(k);
+          }
+        }
+      } catch (e) {
+        keys = [];
+      }
+      keys.sort(function (a, b) {
+        var d = appRank(a) - appRank(b);
+        if (d !== 0) {
+          return d;
+        }
+        var s = subRank(a) - subRank(b);
+        if (s !== 0) {
+          return s;
+        }
+        return a < b ? -1 : (a > b ? 1 : 0);
+      });
+      return keys;
     }
-    var items = [], skipped = 0, seen = {};
-    for (r = start; r < rows.length; r++) {
-      var row = rows[r];
-      if (!row || row.length <= Math.max(ki, vi)) { if (row && row.join('') !== '') { skipped++; } continue; }
-      var key = String(row[ki] == null ? '' : row[ki]).trim();
-      var raw = row[vi] == null ? '' : String(row[vi]);
-      if (!key && raw === '') { continue; }
-      if (!key || !prefixOf(key) || raw === '') { skipped++; continue; }
-      if (!rawIsValid(key, raw)) { skipped++; continue; }
-      if (seen[key]) { skipped++; continue; }
-      seen[key] = 1;
-      items.push({ key: key, raw: raw });
+
+    function buildCsv() {
+      var rows = [
+        ['アプリ', 'プレイヤー/設定', '進捗メモ', '保存キー', '生データJSON']
+      ];
+      var keys = collectKeys();
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i],
+          raw = getRaw(k);
+        if (raw == null) {
+          continue;
+        }
+        var d = describe(k, raw);
+        rows.push([d.app, d.who, d.memo, k, raw]);
+      }
+      var out = [];
+      for (var r = 0; r < rows.length; r++) {
+        var line = [];
+        for (var c = 0; c < rows[r].length; c++) {
+          line.push(csvCell(rows[r][c]));
+        }
+        out.push(line.join(','));
+      }
+      return '\uFEFF' + out.join('\r\n') + '\r\n';
     }
-    return { items: items, skipped: skipped, found: items.length };
-  }
 
-  function applyImport(items) {
-    var n = 0;
-    for (var i = 0; i < items.length; i++) {
-      if (setRaw(items[i].key, items[i].raw)) { n++; }
+    function stamp() {
+      var d = new Date(),
+        p = function (n) {
+          return (n < 10 ? '0' : '') + n;
+        };
+      return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
     }
-    return n;
-  }
 
-  /* ---------------- panel wiring ---------------- */
-  var pm = document.getElementById('pm');
-  var msg = document.getElementById('pmMsg');
-  var confirmBox = document.getElementById('pmConfirm');
-  var confirmText = document.getElementById('pmConfirmText');
-  var pending = null;
-
-  function say(text, err) {
-    if (!msg) { return; }
-    msg.textContent = text || '';
-    msg.className = 'pm-msg' + (err ? ' err' : '');
-  }
-
-  function openPanel() {
-    renderSummary();
-    say('');
-    if (confirmBox) { confirmBox.hidden = true; }
-    pending = null;
-    pm.classList.add('open');
-    pm.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock');
-    var btn = document.getElementById('pmClose');
-    if (btn) { btn.focus(); }
-  }
-
-  function closePanel() {
-    pm.classList.remove('open');
-    pm.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lock');
-    var b = document.getElementById('pmOpen');
-    if (b) { b.focus(); }
-  }
-
-  document.getElementById('pmOpen').addEventListener('click', openPanel);
-  document.getElementById('pmClose').addEventListener('click', closePanel);
-  document.getElementById('pm').addEventListener('click', function (e) {
-    if (e.target === pm) { closePanel(); }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && pm.classList.contains('open')) { closePanel(); }
-  });
-
-  document.getElementById('pmExport').addEventListener('click', function () {
-    try {
-      var r = downloadCsv();
-      say('CSVを ほぞん しました（' + r.name + '）');
-    } catch (e) {
-      say('CSVの ほぞんに しっぱい しました', true);
+    function downloadCsv() {
+      var csv = buildCsv();
+      var name = 'wakuwaku-gamepark-kiroku-' + stamp() + '.csv';
+      var blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8'
+      });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.parentNode.removeChild(a);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 2500);
+      return {
+        name: name,
+        csv: csv
+      };
     }
-  });
 
-  var fileInput = document.getElementById('pmFile');
-  fileInput.addEventListener('change', function () {
-    var f = fileInput.files && fileInput.files[0];
-    if (!f) { return; }
-    var fr = new FileReader();
-    fr.onload = function () {
-      var plan;
-      try { plan = planImport(String(fr.result || '')); }
-      catch (e) { say('CSVを よみこめませんでした', true); fileInput.value = ''; return; }
-      if (!plan.items.length) {
-        say('よみこめる きろくが ありませんでした（' + plan.skipped + '行を スキップ）', true);
-        fileInput.value = '';
+    function parseCsv(text) {
+      var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+      var rows = [],
+        row = [],
+        cur = '',
+        q = false,
+        i = 0,
+        ch;
+      while (i < s.length) {
+        ch = s.charAt(i);
+        if (q) {
+          if (ch === '"') {
+            if (s.charAt(i + 1) === '"') {
+              cur += '"';
+              i += 2;
+              continue;
+            }
+            q = false;
+            i++;
+            continue;
+          }
+          cur += ch;
+          i++;
+          continue;
+        }
+        if (ch === '"') {
+          q = true;
+          i++;
+          continue;
+        }
+        if (ch === ',') {
+          row.push(cur);
+          cur = '';
+          i++;
+          continue;
+        }
+        if (ch === '\r') {
+          if (s.charAt(i + 1) === '\n') {
+            i++;
+          }
+          row.push(cur);
+          cur = '';
+          rows.push(row);
+          row = [];
+          i++;
+          continue;
+        }
+        if (ch === '\n') {
+          row.push(cur);
+          cur = '';
+          rows.push(row);
+          row = [];
+          i++;
+          continue;
+        }
+        cur += ch;
+        i++;
+      }
+      if (cur !== '' || row.length) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function rawIsValid(key, raw) {
+      try {
+        JSON.parse(raw);
+        return true;
+      } catch (e) {}
+      return /:current$/.test(key) || /-muted$/.test(key);
+    }
+
+    function planImport(text) {
+      var rows = parseCsv(text);
+      if (!rows.length) {
+        return {
+          items: [],
+          skipped: 0,
+          found: 0
+        };
+      }
+      var head = rows[0] || [];
+      var ki = -1,
+        vi = -1,
+        r;
+      for (r = 0; r < head.length; r++) {
+        var h = String(head[r]).replace(/^\uFEFF/, '').trim();
+        if (h === '保存キー') {
+          ki = r;
+        }
+        if (h === '生データJSON') {
+          vi = r;
+        }
+      }
+      var start = 1;
+      if (ki < 0 || vi < 0) {
+        ki = 3;
+        vi = 4;
+        var looksHeader = /保存キー|生データ/.test(head.join(','));
+        start = looksHeader ? 1 : 0;
+      }
+      var items = [],
+        skipped = 0,
+        seen = {};
+      for (r = start; r < rows.length; r++) {
+        var row = rows[r];
+        if (!row || row.length <= Math.max(ki, vi)) {
+          if (row && row.join('') !== '') {
+            skipped++;
+          }
+          continue;
+        }
+        var key = String(row[ki] == null ? '' : row[ki]).trim();
+        var raw = row[vi] == null ? '' : String(row[vi]);
+        if (!key && raw === '') {
+          continue;
+        }
+        if (!key || !prefixOf(key) || raw === '') {
+          skipped++;
+          continue;
+        }
+        if (!rawIsValid(key, raw)) {
+          skipped++;
+          continue;
+        }
+        if (seen[key]) {
+          skipped++;
+          continue;
+        }
+        seen[key] = 1;
+        items.push({
+          key: key,
+          raw: raw
+        });
+      }
+      return {
+        items: items,
+        skipped: skipped,
+        found: items.length
+      };
+    }
+
+    function applyImport(items) {
+      var n = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (setRaw(items[i].key, items[i].raw)) {
+          n++;
+        }
+      }
+      return n;
+    }
+
+    /* Parent panel */
+    var pm = document.getElementById('pm');
+    var msg = document.getElementById('pmMsg');
+    var confirmBox = document.getElementById('pmConfirm');
+    var confirmText = document.getElementById('pmConfirmText');
+    var pending = null;
+
+    function say(text, err) {
+      if (!msg) {
         return;
       }
-      pending = plan;
-      confirmText.textContent = plan.found + '件の記録が見つかりました。いまの記録に上書きして復元しますか？' +
-        (plan.skipped ? '（' + plan.skipped + '行はスキップされます）' : '');
-      confirmBox.hidden = false;
+      msg.textContent = text || '';
+      msg.className = 'pm-msg' + (err ? ' err' : '');
+    }
+
+    function openPanel() {
+      renderSummary();
       say('');
-    };
-    fr.onerror = function () { say('ファイルを よみこめませんでした', true); };
-    fr.readAsText(f, 'utf-8');
-  });
-
-  document.getElementById('pmCancelImport').addEventListener('click', function () {
-    pending = null;
-    confirmBox.hidden = true;
-    fileInput.value = '';
-    say('きゃんせる しました');
-  });
-
-  document.getElementById('pmDoImport').addEventListener('click', function () {
-    if (!pending) { return; }
-    var n = applyImport(pending.items);
-    pending = null;
-    confirmBox.hidden = true;
-    fileInput.value = '';
-    refreshShared();
-    renderSummary();
-    renderBadges();
-    say(n + '件のきろくを ふっかつ しました！');
-  });
-
-  /* ---------------- だれが あそぶ？（トップの プレイヤー） ---------------- */
-  function renderPills() {
-    var host = document.getElementById('ppPills');
-    if (!host) { return; }
-    host.innerHTML = '';
-    if (!SHARED.length) {
-      var e = document.createElement('span');
-      e.className = 'pp-empty';
-      e.textContent = 'まだ なまえが ないよ。ボタンから つくってね';
-      host.appendChild(e);
+      if (confirmBox) {
+        confirmBox.hidden = true;
+      }
+      pending = null;
+      pm.classList.add('open');
+      pm.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lock');
+      var btn = document.getElementById('pmClose');
+      if (btn) {
+        btn.focus();
+      }
     }
-    for (var i = 0; i < SHARED.length; i++) {
-      (function (p) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pp-pill' + (p.id === CUR_ID ? ' on' : '');
-        b.setAttribute('aria-pressed', p.id === CUR_ID ? 'true' : 'false');
-        b.setAttribute('data-pid', p.id);
-        var em = document.createElement('span');
-        em.className = 'em';
-        em.textContent = p.icon;
-        var nm = document.createElement('span');
-        nm.className = 'nm';
-        nm.textContent = p.name;
-        b.appendChild(em);
-        b.appendChild(nm);
-        b.addEventListener('click', function () { selectPlayer(p.id); });
-        host.appendChild(b);
-      })(SHARED[i]);
-    }
-    var add = document.getElementById('ppAdd');
-    if (add) { add.style.display = SHARED.length >= P_MAX ? 'none' : ''; }
-  }
 
-  function selectPlayer(id) {
-    if (!id) { return; }
-    CUR_ID = id;
-    setRaw(SH_C, id);
+    function closePanel() {
+      pm.classList.remove('open');
+      pm.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lock');
+      var b = document.getElementById('pmOpen');
+      if (b) {
+        b.focus();
+      }
+    }
+
+    document.getElementById('pmOpen').addEventListener('click', openPanel);
+    document.getElementById('pmClose').addEventListener('click', closePanel);
+    document.getElementById('pm').addEventListener('click', function (e) {
+      if (e.target === pm) {
+        closePanel();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pm.classList.contains('open')) {
+        closePanel();
+      }
+    });
+
+    document.getElementById('pmExport').addEventListener('click', function () {
+      try {
+        var r = downloadCsv();
+        say('CSVを ほぞん しました（' + r.name + '）');
+      } catch (e) {
+        say('CSVの ほぞんに しっぱい しました', true);
+      }
+    });
+
+    var fileInput = document.getElementById('pmFile');
+    fileInput.addEventListener('change', function () {
+      var f = fileInput.files && fileInput.files[0];
+      if (!f) {
+        return;
+      }
+      var fr = new FileReader();
+      fr.onload = function () {
+        var plan;
+        try {
+          plan = planImport(String(fr.result || ''));
+        } catch (e) {
+          say('CSVを よみこめませんでした', true);
+          fileInput.value = '';
+          return;
+        }
+        if (!plan.items.length) {
+          say('よみこめる きろくが ありませんでした（' + plan.skipped + '行を スキップ）', true);
+          fileInput.value = '';
+          return;
+        }
+        pending = plan;
+        confirmText.textContent = plan.found + '件の記録が見つかりました。いまの記録に上書きして復元しますか？' +
+          (plan.skipped ? '（' + plan.skipped + '行はスキップされます）' : '');
+        confirmBox.hidden = false;
+        say('');
+      };
+      fr.onerror = function () {
+        say('ファイルを よみこめませんでした', true);
+      };
+      fr.readAsText(f, 'utf-8');
+    });
+
+    document.getElementById('pmCancelImport').addEventListener('click', function () {
+      pending = null;
+      confirmBox.hidden = true;
+      fileInput.value = '';
+      say('きゃんせる しました');
+    });
+
+    document.getElementById('pmDoImport').addEventListener('click', function () {
+      if (!pending) {
+        return;
+      }
+      var n = applyImport(pending.items);
+      pending = null;
+      confirmBox.hidden = true;
+      fileInput.value = '';
+      refreshShared();
+      renderSummary();
+      renderBadges();
+      say(n + '件のきろくを ふっかつ しました！');
+    });
+
+    /* Player picker */
+    function renderPills() {
+      var host = document.getElementById('ppPills');
+      if (!host) {
+        return;
+      }
+      host.innerHTML = '';
+      if (!SHARED.length) {
+        var e = document.createElement('span');
+        e.className = 'pp-empty';
+        e.textContent = 'まだ なまえが ないよ。ボタンから つくってね';
+        host.appendChild(e);
+      }
+      for (var i = 0; i < SHARED.length; i++) {
+        (function (p) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pp-pill' + (p.id === CUR_ID ? ' on' : '');
+          b.setAttribute('aria-pressed', p.id === CUR_ID ? 'true' : 'false');
+          b.setAttribute('data-pid', p.id);
+          var em = document.createElement('span');
+          em.className = 'em';
+          em.textContent = p.icon;
+          var nm = document.createElement('span');
+          nm.className = 'nm';
+          nm.textContent = p.name;
+          b.appendChild(em);
+          b.appendChild(nm);
+          b.addEventListener('click', function () {
+            selectPlayer(p.id);
+          });
+          host.appendChild(b);
+        })(SHARED[i]);
+      }
+      var add = document.getElementById('ppAdd');
+      if (add) {
+        add.style.display = SHARED.length >= P_MAX ? 'none' : '';
+      }
+    }
+
+    function selectPlayer(id) {
+      if (!id) {
+        return;
+      }
+      CUR_ID = id;
+      setRaw(SH_C, id);
+      renderPills();
+      renderBadges();
+      renderSummary();
+    }
+
+    function paintPIcons() {
+      var host = document.getElementById('ppIcs');
+      if (!host) {
+        return;
+      }
+      host.innerHTML = '';
+      for (var i = 0; i < P_ICONS.length; i++) {
+        (function (ic) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = ic;
+          b.className = (ic === pickedIcon ? 'on' : '');
+          b.setAttribute('aria-label', 'えらぶ えもじ');
+          b.addEventListener('click', function () {
+            pickedIcon = ic;
+            paintPIcons();
+          });
+          host.appendChild(b);
+        })(P_ICONS[i]);
+      }
+    }
+
+    function pErr(text) {
+      var e = document.getElementById('ppErr');
+      if (e) {
+        e.textContent = text || '';
+      }
+    }
+
+    function openAdd() {
+      var modal = document.getElementById('ppModal');
+      var input = document.getElementById('ppName');
+      if (!modal) {
+        return;
+      }
+      if (!SHARED.length) {
+        pickedIcon = P_ICONS[0];
+      }
+      paintPIcons();
+      pErr('');
+      if (input && !SHARED.length) {
+        input.value = '';
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lock');
+      var t = document.getElementById('ppTitle');
+      if (t) {
+        t.textContent = SHARED.length ? 'なまえを ついか' : 'なまえを おしえてね';
+      }
+      setTimeout(function () {
+        try {
+          if (input) {
+            input.focus();
+          }
+        } catch (e) {}
+      }, 60);
+    }
+
+    function closeAdd() {
+      var modal = document.getElementById('ppModal');
+      if (!modal) {
+        return;
+      }
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      var pmOpen = document.getElementById('pm');
+      if (!pmOpen || !pmOpen.classList.contains('open')) {
+        document.body.classList.remove('lock');
+      }
+    }
+
+    function saveAdd() {
+      var input = document.getElementById('ppName');
+      var name = nrmName((input && input.value) || '').slice(0, 10);
+      if (!name) {
+        pErr('なまえを ひらがなで いれてね');
+        return;
+      }
+      if (SHARED.length >= P_MAX) {
+        pErr('なまえは ' + P_MAX + 'にんまで だよ');
+        return;
+      }
+      if (byNameP(SHARED, name)) {
+        pErr('おなじ なまえが あるよ');
+        return;
+      }
+      var p = {
+        id: newPid(),
+        name: name,
+        icon: pickedIcon
+      };
+      SHARED.push(p);
+      writeShared(SHARED);
+      if (input) {
+        input.value = '';
+      }
+      pErr('');
+      closeAdd();
+      selectPlayer(p.id);
+    }
+
+    (function wirePlayers() {
+      var add = document.getElementById('ppAdd');
+      var save = document.getElementById('ppSave');
+      var cancel = document.getElementById('ppCancel');
+      var modal = document.getElementById('ppModal');
+      var input = document.getElementById('ppName');
+      if (add) {
+        add.addEventListener('click', openAdd);
+      }
+      if (save) {
+        save.addEventListener('click', saveAdd);
+      }
+      if (cancel) {
+        cancel.addEventListener('click', function () {
+          pErr('');
+          closeAdd();
+        });
+      }
+      if (modal) {
+        modal.addEventListener('click', function (ev) {
+          if (ev.target === modal) {
+            pErr('');
+            closeAdd();
+          }
+        });
+      }
+      if (input) {
+        input.addEventListener('keydown', function (ev) {
+          if (ev && ev.key === 'Enter') {
+            saveAdd();
+          }
+        });
+      }
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && modal && modal.classList.contains('open')) {
+          pErr('');
+          closeAdd();
+        }
+      });
+    })();
+
+    /* Init */
+    initShared();
     renderPills();
     renderBadges();
-    renderSummary();
-  }
-
-  function paintPIcons() {
-    var host = document.getElementById('ppIcs');
-    if (!host) { return; }
-    host.innerHTML = '';
-    for (var i = 0; i < P_ICONS.length; i++) {
-      (function (ic) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = ic;
-        b.className = (ic === pickedIcon ? 'on' : '');
-        b.setAttribute('aria-label', 'えらぶ えもじ');
-        b.addEventListener('click', function () { pickedIcon = ic; paintPIcons(); });
-        host.appendChild(b);
-      })(P_ICONS[i]);
-    }
-  }
-
-  function pErr(text) {
-    var e = document.getElementById('ppErr');
-    if (e) { e.textContent = text || ''; }
-  }
-
-  function openAdd() {
-    var modal = document.getElementById('ppModal');
-    var input = document.getElementById('ppName');
-    if (!modal) { return; }
-    if (!SHARED.length) { pickedIcon = P_ICONS[0]; }
-    paintPIcons();
-    pErr('');
-    if (input && !SHARED.length) { input.value = ''; }
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lock');
-    var t = document.getElementById('ppTitle');
-    if (t) { t.textContent = SHARED.length ? 'なまえを ついか' : 'なまえを おしえてね'; }
-    setTimeout(function () { try { if (input) { input.focus(); } } catch (e) {} }, 60);
-  }
-
-  function closeAdd() {
-    var modal = document.getElementById('ppModal');
-    if (!modal) { return; }
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    var pmOpen = document.getElementById('pm');
-    if (!pmOpen || !pmOpen.classList.contains('open')) { document.body.classList.remove('lock'); }
-  }
-
-  function saveAdd() {
-    var input = document.getElementById('ppName');
-    var name = nrmName((input && input.value) || '').slice(0, 10);
-    if (!name) { pErr('なまえを ひらがなで いれてね'); return; }
-    if (SHARED.length >= P_MAX) { pErr('なまえは ' + P_MAX + 'にんまで だよ'); return; }
-    if (byNameP(SHARED, name)) { pErr('おなじ なまえが あるよ'); return; }
-    var p = { id: newPid(), name: name, icon: pickedIcon };
-    SHARED.push(p);
-    writeShared(SHARED);
-    if (input) { input.value = ''; }
-    pErr('');
-    closeAdd();
-    selectPlayer(p.id);
-  }
-
-  (function wirePlayers() {
-    var add = document.getElementById('ppAdd');
-    var save = document.getElementById('ppSave');
-    var cancel = document.getElementById('ppCancel');
-    var modal = document.getElementById('ppModal');
-    var input = document.getElementById('ppName');
-    if (add) { add.addEventListener('click', openAdd); }
-    if (save) { save.addEventListener('click', saveAdd); }
-    if (cancel) { cancel.addEventListener('click', function () { pErr(''); closeAdd(); }); }
-    if (modal) {
-      modal.addEventListener('click', function (ev) { if (ev.target === modal) { pErr(''); closeAdd(); } });
-    }
-    if (input) {
-      input.addEventListener('keydown', function (ev) { if (ev && ev.key === 'Enter') { saveAdd(); } });
-    }
-    document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && modal && modal.classList.contains('open')) { pErr(''); closeAdd(); }
+    window.addEventListener('storage', refreshShared);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        refreshShared();
+      }
     });
+    window.addEventListener('focus', refreshShared);
+
+    if (!SHARED.length) {
+      setTimeout(openAdd, 400);
+    }
+
+    /* Test hook */
+    window.__gp = {
+      collect: collect,
+      buildCsv: buildCsv,
+      parseCsv: parseCsv,
+      planImport: planImport,
+      applyImport: applyImport,
+      renderBadges: renderBadges,
+      renderSummary: renderSummary,
+      describe: describe,
+      collectKeys: collectKeys,
+      downloadCsv: downloadCsv,
+      prefixes: PREFIXES.slice(),
+      players: function () {
+        return SHARED.slice();
+      },
+      currentId: function () {
+        return CUR_ID;
+      },
+      currentName: function () {
+        var p = curPlayer();
+        return p ? p.name : '';
+      },
+      selectPlayer: selectPlayer,
+      addPlayer: function (name, icon) {
+        var n = nrmName(name).slice(0, 10);
+        if (!n || byNameP(SHARED, n) || SHARED.length >= P_MAX) {
+          return null;
+        }
+        var p = {
+          id: newPid(),
+          name: n,
+          icon: icon || P_ICONS[0]
+        };
+        SHARED.push(p);
+        writeShared(SHARED);
+        selectPlayer(p.id);
+        return p;
+      },
+      initShared: function () {
+        initShared();
+        renderPills();
+        renderBadges();
+      },
+      renderPills: renderPills,
+      sameName: sameName
+    };
   })();
-
-  /* keep badges fresh */
-  initShared();
-  renderPills();
-  renderBadges();
-  window.addEventListener('storage', refreshShared);
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { refreshShared(); }
-  });
-  window.addEventListener('focus', refreshShared);
-
-  if (!SHARED.length) { setTimeout(openAdd, 400); }
-
-  /* test hook */
-  window.__gp = {
-    collect: collect, buildCsv: buildCsv, parseCsv: parseCsv,
-    planImport: planImport, applyImport: applyImport, renderBadges: renderBadges,
-    renderSummary: renderSummary, describe: describe, collectKeys: collectKeys,
-    downloadCsv: downloadCsv, prefixes: PREFIXES.slice(),
-    players: function () { return SHARED.slice(); },
-    currentId: function () { return CUR_ID; },
-    currentName: function () { var p = curPlayer(); return p ? p.name : ''; },
-    selectPlayer: selectPlayer,
-    addPlayer: function (name, icon) {
-      var n = nrmName(name).slice(0, 10);
-      if (!n || byNameP(SHARED, n) || SHARED.length >= P_MAX) { return null; }
-      var p = { id: newPid(), name: n, icon: icon || P_ICONS[0] };
-      SHARED.push(p); writeShared(SHARED); selectPlayer(p.id); return p;
-    },
-    initShared: function () { initShared(); renderPills(); renderBadges(); },
-    renderPills: renderPills,
-    sameName: sameName
-  };
-})();
-</script>
-<!-- parent-panel:end -->
-
+  </script>
 </body>
 </html>
