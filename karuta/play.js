@@ -21,7 +21,7 @@ function save(){
 }
 function switchPlayer(n){
  if(n===user.num||!user.players[n])return;
- user.num=n;
+ stopTakeSound();user.num=n;
  try{KarutaPark.select(player())}catch{local=false}
  st=KarutaPark.read(player());
  begin();parent()
@@ -52,6 +52,42 @@ const ico=n=>'<i>'+pixel(n)+'</i>';
 const btn=(a,title,style='',icon='')=>'<button class="btn '+style+'" data-act="'+a+'">'+(icon?ico(icon):'')+title+'</button>';
 const opts=(name,items,active)=>'<div class="row">'+items.map(([v,l])=>'<button class="choice '+(active==v?'sel':'')+'" aria-pressed="'+(active==v)+'" data-act="'+name+':'+v+'">'+l+'</button>').join('')+'</div>';
 function toast(s){let b=$('#notice');clearTimeout(banner);b.textContent=s;b.hidden=false;banner=setTimeout(()=>b.hidden=true,3000)}
+// Keep the card tap independent of stop(), which also runs when the poem starts.
+// Use a separate Web Audio channel on touch devices. The small WAV is also
+// preloaded as an audio element for first taps and browsers without Web Audio.
+const takeSound=$('#take-sound');
+let tapContext,tapBuffer,tapSource,tapLoading=false;
+function primeTakeSound(){
+ if(!st.sound)return;
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine||!window.fetch)return;
+ try{
+  if(!tapContext)tapContext=new AudioEngine({latencyHint:'interactive'});
+  if(tapContext.state!=='running')tapContext.resume().catch(()=>{});
+  if(tapBuffer||tapLoading)return;
+  tapLoading=true;
+  fetch(takeSound.src).then(r=>r.arrayBuffer()).then(bytes=>tapContext.decodeAudioData(bytes))
+    .then(buffer=>{tapBuffer=buffer}).catch(()=>{}).finally(()=>{tapLoading=false});
+ }catch{tapLoading=false}
+}
+function stopTakeSound(){
+ if(tapSource){try{tapSource.stop()}catch{}tapSource=null}
+ takeSound.pause()
+}
+function playTakeSound(){
+ stopTakeSound();
+ try{
+  if(tapBuffer&&tapContext.state==='running'){
+   tapSource=tapContext.createBufferSource();tapSource.buffer=tapBuffer;
+   tapSource.connect(tapContext.destination);tapSource.start();return
+  }
+ }catch{}
+ try{takeSound.currentTime=0;takeSound.play()?.catch(()=>{})}catch{}
+}
+addEventListener('pointerdown',primeTakeSound,{passive:true});
+addEventListener('pointerup',primeTakeSound,{passive:true});
+addEventListener('keydown',primeTakeSound);
+addEventListener('pagehide',stopTakeSound);
 function soundIcon(){$('#volume').innerHTML=ico(st.sound?'volume':'off');$('#volume').setAttribute('aria-label',st.sound?'おとを けす':'おとを だす')}
 function stop(){aKey++;voice.onplaying=voice.onended=voice.onerror=null;voice.pause();clearTimeout(readTimer)}
 function speak(n,part='voice',start,fail){
@@ -217,7 +253,7 @@ function take(n,el){
  if(!g.ready||g.locked||!['look','listen'].includes(g.phase))return;
  if(!soundInputOpen()){g.repeat=true;say('ちょっと きいてみよう','こえが したら とってね',true);return}
  if(n!==g.n){g.wrong=true;hint();return}
- g.locked=true;stop();log();Garden.bounce();el.classList.add('win');
+ g.locked=true;stop();if(st.sound)playTakeSound();log();Garden.bounce();el.classList.add('win');
  let was=g.phase;
  if(was==='look'&&g.mode==='lesson')return teach(n);
  $$('.board .fuda').forEach(b=>b.disabled=true);let p=poems[n];say(g.wrong||g.help?'みつかったね！':'とれた！',was==='look'?'みぎうえは「'+mark(n,g.board)+'」だね':'「'+p.key+'」で「'+anchor(n)+'」');
@@ -401,7 +437,7 @@ document.addEventListener('click',e=>{
  case 'print':printCards();break;
  case 'parent':parent();break;
  case 'sound':
- st.sound=!st.sound;stop();save();soundIcon();
+ st.sound=!st.sound;stop();if(!st.sound)stopTakeSound();else primeTakeSound();save();soundIcon();
  if(g.phase==='listen'&&g.played&&!g.locked){g.repeat=true;read()}
  else if(g.phase==='listen'&&!g.locked)readyToRead()
  else if(st.sound&&g.phase==='teach')speak(g.n);
