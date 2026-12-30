@@ -5,70 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0D1528">
+  <meta name="theme-color" content="#C8372D">
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="わくわく ゲームパーク。こくご、さんすう、たしざんくく、しりとり、ひゃくにんいっしゅ、にほんちず、こっき、つみき＆てんかいずの 8つの ゲームが あるよ。">
   <meta name="apple-mobile-web-app-title" content="わくわくゲームパーク">
   <title>🎉 わくわく ゲームパーク</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231B2D5E'/%3E%3Cstop offset='1' stop-color='%230C1630'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M50 16c3 12 7 20 12 26 6 5 14 8 22 8-8 0-16 3-22 8-5 6-9 14-12 26-3-12-7-20-12-26-6-5-14-8-22-8 8 0 16-3 22-8 5-6 9-14 12-26z' fill='%2345E0FF'/%3E%3C/svg%3E">
   <style>
+    /* Mochiy Pop One (kana only). Copyright 2020 The Mochiypop Project Authors, SIL Open Font License 1.1
+       https://github.com/fontdasu/Mochiypop */
+    @font-face {
+      font-family: "Mochiy Park";
+      font-display: block;
+      src: url(data:font/woff2;base64,d09GMgABAAAAAEjUAA8AAAAAjmQAAEh4AAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgAIMAEQgKgoUogdtkATYCJAOGbAuDOAAEIAWBfAcgFyQYgzgb6XazItg4AAAlW5AoygepDPzfkh7D0dsQdZeCbDADQrEyUekIxGmFSRVDhMx0IprDs1S7tknMtTLX4+qzl+YnqI/eanIbzQ06R2jsk9wBfpv9E0RKoqQlBAURRRAJRYmWKAWjc8bsqVNnzM2l261ud6u6u8XtolbX/f+/6n9K5vTXRbGMJQqUgO4/gmwsZ2+rmFU9gSOwdSQ8CgtoRIWl+ApVVeGqavv2j8B2MN5Edjd+9YLISur/AWTORzqzq5M+eaD+ixKwBJydCSDoed3KrYDNkol1PiIdwUr6ITcNVm59goe2SELEGq0pFT+pGC+i02pqrV/gG/CLajH8v7+b+l+v/mSpOfWeyWZ0SVOCddOAAILJ73+uTGxiDwFU3wvIkgWSZbtrjyiLx7iMM/MLsv7XrhpkCk39R9hQo3csihl/v8yS/jd7fTtaXV3NOoQAI5dhSIAb2QB1v/97uv/r/hrp90ie7hmtdT0bZy5J2jiac2kUW2F1czkH5JAzOkCcI7MJtNlBwwPUCRADakbM4MHlNndxE3A2lmURkORWwWHvVzVGm7zV+HLbSIM3dIxG5X2GYBEDvSVAGABAYIgWtrXjCAAw4QAA+JfN2MJceni+HA8EAHooIQCQ5T86YWekkWAohoE6wq6uofnI6Ae02FWvpU4Bwu+CDcRp7vOnyvtFNrClB77nqZHCo0Om2JsnHBGbiFgSFQO/nBmQpENyoEyFbVYldcmKOz72978hAhwSS3d2/nAJ3TUNk7RL1mUpV2lYUpA0JKue9clsPdi1rg1/vvSZt912vva/fw8PAK/9Xlvm/7jVwsb9FZR4jVDzSBdpNk8yf2YBAGiYC/wtixNLSEAknliCJIlsrF5RqUqNanVqNajXqEmzFq3atYnRoVOX+15zT49ufXoN6Ddk0LBtNuxGccVl11x1w3VPedozbrrlkdvu4HnWXc954KHXveFNb3neS8KE1X+1apTv0nwg7JN9pOPP05kvLQAN0kXJgCRQrvHLJMgPIAUeq4BrAuULP6q4VECOM3A3EAau+JzC1zbW1OHjbL9VFaTkCCdW4j5EQr8INR349mRQHJzLRj0zC3PTg9e2qka1Dq8z1kHnTqztsMMrdlgb1Dai5MBHBeSMvXbwCJy/f0HQUcyYWOrWuphJl5vjyM2Lst+SrkSj6oclHXMVo46Uq6sn5kj4KSZZD36vp7p6DQ8NiAWxBKsBECogVjoJ6GQggECUSsCOwJEP4DHACEDkbAQ4ewAu2RyQjSKg3121WJSptR1CCvmRsZsaBViGC7oLVy5qpi+EVTJ90i0XM8syecGm9fVO13equziJsc/T7bCVSzGwLZqayp7893I9/5ef9qBZzq8n3Vav3UfbMYa6dU134nTcSQ/7vSP4KbMEx7N1uKYf6WuHmKHXm9TCv7LCBaMy5WxtpogiSlb3ljKw2adJt1nc5p1uli4yZJ15lMEyI0GgWlGT3LZ/lzIuDYfd+mToqlaUTDmwjVvNywBrA0N38VXkVWQd6AUxmZXd2P6qdOrmmD98Gj4EF2IxBsHI2bbD2JsKiNUqAyhUKmpJJ8cMJpDZQ+sNP3N22DcWIZev30/yKJA1LlDLJiBMX+Nb/mcKEmFfCNB8FxaaUsiAnUWS+8dcHpH2i6QaGOUK5LKq556JSrnq/ZxLhryQVD1YeWhS1pkOqFvIVqjoySRSLPuvf+GhTT5dgTJiGDAM6tmB541byE1WbZfa3oa0kCXsCHZWIHW1wG3OUaUSLNqaRJnvnkNJHkzxJbarq8B1ZZUFhIlJIS4HeQN5dyeNuuk0t2ZRU3srvjcH1MOSTkypcoZyKEa26+nJZiHySA7hxjQGiKvOTnEZemE3bLwtpOwZpvlIuK6oqfGliWjKyJS5s8pVs/E2mfyNBKqkmc13yFvOSmwI+TzUYI4ZZaWiB1anjDSBJpqnDPMusRWDKRnhvmIGo68TtsgAcXbJsyaPSQsmXOJ+RuiglOCJTJHpnJZDdpLEKQ8H4Qq6vc6iTCwrYBb6D1AeiOeSlrx/PiSMSGFcNk3s59T5JINsJjComvk86k/n1cxZ1phI15nhnOR3P4D+Vwcstgb/3t6FbbJvwN1Vle18JuZ/iKnJNGDuBKp2/vYDSBTmAgPmSIgIhqwbWSD7EE+ZwcgkMk4bhauT++xjClMyFXT5uCGpkEsBhHD1FoHpD/Smgx9LBqjs3Xo+NZduMM7+KBYl2tzzw4Bi8R61rQLVG4bvbTvBlF+U2evymQMLkfAGVHl9kb+WsOx5nWNwVqGcYkkDk4zEOf0DGD95tKpW8kwI7xhFFChhavRZ8Aq3PPysNIllfl1lLz0otrQ8woIBpDWmKqkzCRi0smoVIFbqsAxsfDN+H8h91BY024XebQ8go7bwN5dr5XFA7O2yb5bcYB1Xagm5KQe56IHQYZ2boB7fewG8idRjXA4RUmG6SBarZOSw6uufMHOgQIjXaB4TVGPtiq1ZWv8cQ9abLqxZDGMLfKogBacgoo3FI59xdtTj7fzTWPx+U4MfdwtZnC+VD8FzUeswY+0FvwN2t6luF2YwYL2DZlYtkFK+uEWb5zDDYsoGrgYhs7d2tj9XPPR4p+38YYeRE0qFwk55WeJmYHVfqZ4KN84iNxZoUULsqi9hA02inlPHKS9iD3QmhpZi6z7aCyAcCzsgUoFtdXeDIcpWhBAvWyDbilGcUIcQqWn5eGN1AJ4TaVOYTKxKp8KF6nCsNUVTt8rP+a8wFoHh1U/ZTImMVpAjP5h9xqaiZ8tnFbm3TjKpZ0+khyhwTrdqNCvqfDJl3sOnx9wuLf1uiX11l4gF9NKCCg2yDDKZmhZdtTSPCFbU8YkyLepwC+MhShfNTWxXT37u/Q1b3NcrWoMp/vTJYZ08/+rlmr3WlkzqphbqZfOf0Dy2Q5ta3hkLqTBz+bpQ0vFvGZdf5HfibZ6Vh9YueoFMVO0QTNTDQe/Ataggp1QMzuavzyVDwLGkDPVnc/tfmu1h6GfT6UiUfeFb7fipTClV+N08kvopk9ePS0NFgzYfYAAplpHbapg1zx7CVmMkvZ1Ms9RIqiUtxbIOAbrjisZpWX4+XdV/abaPod9rUUtid6pGrNRC56sPLzrGA3uWlBgXHm+r8YalnRqCpBvZQtRHpzm181hFVWa2f5Uuavf9Imig8rOZtO6+FDwKl8GoxZPgU9H1fx6KcblIwPYVUcQKObNbBu34aQ/b71VOuNx24qiZj4kXPKqQ6NQMUPDzFqUbXZZqIuCAZVHjX9pxQ/hL5nvzbGx0dLEHnUmJPaM0pinFOOYiArpHtcGcBjUxS88Y2NiD/g1K0R6g84LuqP8/aWHyUjJdneZBxDsPkapJjs0F2WTnlLR0DelVUyVi47PNQDXdjEt5qo82sjet133H1kfOcZ/yGckUbnPHWrUaqVb7nCQNcDU+i9QKc0BN1ZKzxICayMlShxuolcAjFv6Txl16gt2WFbnx3u+iMoRu4v+mzrewH3qjRs7VFggv2P/iEft4vv9myAKaWAAq/0q9JfrMoJKA6tg7QyvEaB77LlY+hlAYFXAfJ3PM6QohiuHUZ6QnYpibXjEaKOlmC1jw9ZYC9U/vQmXEP3MlR0MRKKYRUMyvWJNrKTCa+pTqreUt1kRPqWNgjunMOBUVyC+A2gN1OSAGeNdUiREMJ6QNsQ8eSkfXbdpXPI8Xet484n/m6z+2LIpcn109uX+hJXG4jKCsM5Fe2pOAwCSAeJUm2RCTuU7UK1gtcPO4/nfwuwOENanPbEclqdK5kJJf5ac/P37Yn11ku+jvuLEgIgaPI8PAFjbAKfYi8JrSKO8TLshLrazYtM5q8h76u1qVHsWoh7VbOAYWtTiwRrEfrnt4ZvhCEqiuqrfA/sVgpXhlMbEp7ilfFj/nYNwb5bwpX8OC0Er3PQ+b1GkHjJTKWR7EXYxkHknQrluCvS10Ok5WexlTefGwwYCz9ht+BFTblGtCS1Mek077FveW+nuEmy2oA9NzyPfpr02VoFUyADmIT5H9Im0/1DV9QmoxbAnpqc24HejViActjhv+deDovQWU8U9Yde5msnMNEcaao/wMeLNZLz5u1rY4swQHIki0+I/xKCwqOMuIJewaNYNcsKZ8rbQCaluopZqKiXd9IrTo2BGW7Th6o5H9mXJNFxGBP6xmhoYUa7O7gaNZtSiw+jnzJXvQu89ll5r3TjeGoeBk7zPntdFXOFOGBC4yNm661KSyY2GvzC3WDkGdvsoc2kz93I8Cvow/r8bRjjuXxtvYwyAOMYOUH7hzo+SFAEUqipafbMY0vikueltRJVirWNUky0zKPI00uAlmPH59Sy5MSxIPcPo59vpM8kVECRkRbaEQ/K7Z+QsHipHN/DLJ0NZnPFs5eaFrwvY8irAuOteytSWv+Tke3yPOulbCvimFLMLKnryLzNkMx1sYQNc2SFg5N5MaCZiyJrFb17OvrtvnzDQOw14Tu0UbZ0657fOIutH57MOrYSbG1J4uI3ewvWmW9+SuCZy8u3U7x8OrayvPwhVsHPkDVa9IQBfGXr3klkZyDjKMicuEW5jmmsqwUBhHcRgiexjWkWH5c6h9IraVjuHugjLuRPdr5IywkqEwuX0KKlEHZh6CRpuqbqvoFLCz5AICQ8Dn86/rdbsmt99EUsTlNxIhghNtOeH+xbTVKi/IUO5hssPIrU6dZbixTbk5IBiw0p+vTyIRFsWuFOGVDXyfq0q/AbYJWFB6sQS89T54CNy8Mq4pB0ycZaWk+zpTmPLGLL9CjIOazVsAvUbp9Yzn/icX4QQVc0wfQhnas/Y3Dk/34M7ZpzAV5B2XckaWtRCb4jtsimtLZt4hvueaowWxUVmb4XA2eLD79yGqBa0BU8rNRxAshfHqwhRXknpSj9k0iTq6Z+JjWD6rmZjhoAbVvdhF7z77YX8/RJPOAU9bOcIppcVhUn7C4foBG5jpo601+4IlJaR3REt0MZaYrHB5SVSjtHSaEBAPBSNKijMQcMG90Y1Y1uRVB96zECUlMrMciU4+lDoKpSJVysPSpXkIdeRUs5FNlazJJ1Gg6GYxcrAJ1BCzKzVNKoafRX1UJ2sLf2+VY017BlYZvAm0x1kTvFw4fSNlX7zCdvAFYzuFwvOvNoLoWjLnxt3RmvIcbOXBgl5R73rw4zGQwE46U878cISFnxreRg17/FkmFTvAtE39jaB4Xukak+Vu30fnoCkCXIAxTqtif+wrpWPwkUDokSuPGeFPUHVYTbdzL4ypWNJYQU1JHsyMAfk4cc2XQ9f7inFIm85kRzZl+15VWF6aveWFDWKPLKE2wqD2JpRmQaWxvsUyh/HTA352Wfz9j6AbaWBRUeSc2qNShZpSrdzxtjuzfo2S4Lk+Cjm8LKIXwtwMELe8UW4BIAfBSIhm/acF4WtkMz0HaIsdT7uaQoVPrKzdSZw7QMPVU8Y88mBZ7iNvcUR9kHn2wApmfEfDXWyd9hpC5PDz9denqNxEPfkXdb8GthBkh+CbAm5mGDu6dNa92mlMnoT11trR0hYE36xjNTSQ3ib3CVP0XD4jAdsqYGGbsiCeVDDj7BWj237kFISsNAfns85Oxg4jN/D3xhYI06rPeCwvO7CxqUnkEa9m5AT+iGVga4uyIUN5iT9fxCrVQLeQKCa61Uw3+ioK5GAcVDiQuD0Nii24zuLDUFfbAgl/YdJ6AyJxqFqFzskApWTe/0CFl9xSkjFIC2jCE1ja1JJFpbFSqA0l4D0vS8dH4JKtLs0MSASiszE/gat2LNhsClA1axJl+z4EFhFmczZ8TsQYxFwEoKJm80A3yNaOWQ+T0CYcoW2v0is2NNPNEms2eEtHZ/mjt7/G2+h2weIQStkZ2jWf1c7ICYaBaE6WY1VIpMynq57qPHRV3aE4TWD2aoyEPhIH7bWabLX9tEXJHkugYgp5pBHM8BX90bBqTuerGpMysaguSVwuFUn2xTi7lkMj5VfVNyy7UEAtyZC79//pgRlmF5vM3M/44QLh9PvmnXMz5BdpMqxWHou9T9ZZSCrOROPQUvIsXCNuZwuVvN8CwfjDg450lzQuVmUtJUI7Ao2Ly4H8BgeVfJ8fhozbgfIoNtIbu3beC4KdwYja05Z/skQZRWwi2AkvLIxwge5MGkrlAabLyjD/nwSUt4eon/nkkJpJGcCLbKZs1YuBJ+6sk98PCnLOXkizKxLzNimmIzp4N0ikGKOn746Xy1ck3BEIihlLOIhB13Q2ohjLsWnM9QjarNH6I4ye7qIgt3d3o0vT9fj5f6dlTeTvFmtsWHuuFRTkkVLl9IQAZUBvpZ8T1qRWcqlWe3Zf278qL7oP9iYCmOucvadpZdFGj0fKpnpPVN91Hf9T2pfpnteQeS2+wyzzv0ZMb8tjVfm8vm2QR1kva35xF0yNmcOtstdn5JF0x/8J46EuqgR0Ei/hK3yEKI96XzGqYbOWOPaoBu6xAtsaXj+hSgJagev3WoEgGflLQYBwlgzckwcveZX0RFuEwtTxboK7H+H/6NxwB/yi2T5i+mVbHD+t2xj8Dq2VvBKu5Y5T2OiZA5h8TbqF73fXr5xUBdYdwR7Nxj3i0SQBZuE0i8Z9ycZpnwF1XKifr261cKjPmgR7lD+buomKssJwpp62qi5SUagkn3abziWq3QW/c+AQB4NKPBV9pjnZ1Rl9UqL9wdI1dGRW5rITKU+Vh8+mFVle8vv2EQFT4j/o5v6JFaoRk8QNHSyfKbjP2t/UzxPCrqHzU+3nUuhacEtmf6LdaMgQ+JM8DwT78vc/96iPFzaymyoHi7011L1WGawlnb+2N7lLfef2f21C53e+y+i6otuXd3RJbI2Iyi4wpYAh3/um8X1iXhP1MRqCfQenveOIvCUSzTcW0aUTpKGVF3pd9HQNzUyuPYAvNeKRhHMjibHI8uB+Qs1E6wSqHaYPdg1EoeXHRTBy6XRHSGgEL06vNhcnPBMVHx5hw3kIy4zkis8rENUqoww95G508RKhnv3g+rLmVbyBnV/mRM2Gv+XF1vNfxrJZMingt7Ag4ezOCG6y5UAjp5gMj6sGmZmbf6Sdr9G2QtZaL4FvV8pPsYFjKV15SDyjTWlONiC7IwkPssuaR8UKm+pk5OzMTLFSCd2tdqmZV2XIQlHfeFjaNZMEPVtXkmJgZylqXdSI1tMy9JhHRPWalKoZHlVEELaYq3UXURU+TinSFrCPebgq5RnM/s9OOcuQXTrHYXuce1Z7e8ENoG2bp5o2bUt5FrLRzYMSBdyryJroF4ZjyWsr2pIjtrNkieCwOs7aWWxcHlk/kfHif1W3K2ymJI+HRyU4Xgs8StjbR5TwnAVyoyYbwP0wZjL8phzb2ceUzyvKkXn25UOmlCEMTq5F4gtvz2/DrSP7lIORNsUSPs952HYuYkn2Ls6GezyGy5mHITbOW4PJvlThyaS1l0+6TL0PjdhR4II87uwS5tRbLxpNi/Sb7hDRdSpXVZjiSOhdNkSgnasYomUOI2RPfG28E0HaCHDIf7TOfKrJdV+AI8pqDyTyN9HxQxwRyh+cLfu4AI/Qr5lL56ncAsqVUmZydqhqOmXvfGQN8a6GPLmlJ2M/OfeQo0hmydFa7kKJ5kXCrLp0fK23Hp3NNBmzHiZfYXnjrKnFQUUVOUmUS8iKF5tlSqEvaDLG/i7o2vnWj+Sc0Q0aWsfrX6ku0X6XGcUeI6m84h9YvLzIC/eAzluJX9tjXXT3wzx3DUWrAZ4yn2Al3axRNX/Y0ZPW/dxl08EnyUgdfQata2EkN4BrYHeSuKMnEEW8mq3i8MS45AcU96rpbxw+A8g2Img4EbgLOgGdgg0m50Coj7WwbrHcB4/3duhVIceIbkUvCWXJAzQ7jJTSSWgn4q88z3NFVEGskJJn6GhYA88j2J9DEnnooCCtpR4d57cIktRTGuCKu+9cXenN7VJKn6KvsHIyo8DdGZutXiD272wKpbmCMp0hmCbNJ1QlJBHyJVm+hExzKDktb+9hmyivcXzZApxwBxaS23xPlO+7+Yo3KY+eoHfG8xi8u79f+MrJNNGUu/Q7xNwci6VZ6Moe41UoMvJ3NzXuSHvehcCNnCXftdOt0R/KslQpAQ2fHjJ5+2XAIXeOd1Xf31Cb8uV5Mn1c/6v5LnrbZ6DwmxcZrtve32KmzrAT9hWicx/wzZ5VoNHp6Db7ekW7/eWpp6unrQnvw1S+PrOnR7Di6U5/vLJ5KPWjLR46l+/RpsgUXnvieCiU0uJKFZCCh9//X1wxvAA4bTuEtsEWIGug2bB6BgIErtuf19Lepi5pq0uMXc4Kt/CwQFnYAvgY9DRQnrUa5Z1v0mwt1M2ltHNi40VpPX6Zo2bw2Yrsdqne2p1sKbebLYe2HfKaAK6+EX2avRvZiLEEjuCBXkf9mnHANU8ICAJYdoZHnci57WRI0ThOGMgW4e8NH9GmMq2xqpoqu3fh6UpBJUEUGkm1lBtd+uINHd1XbdHISkLGlhjAOyerDs+hpqXyYqqVXfqezKbe8Sw0/WAYpDLy3wRf9qOmYUd+LUCeE0Pa2MfBRYh62zP+/ZJYPKUF2gb/GJR3JKMqrbEprg2N/hsgkA7DLZhR7BRurHsLTKX/WB9eGRZLuAeHHmYLyMYViAmSGaHLTLYjub4+vaHbU+6aX3JUFZ0KyG1NPWUdLR6/26Y2aLSpTx8BSpwl03bbjtIS8bqzuzivXJsnYtr3+qmD7mDxgSxNCycnyi1PyTWUuueWHOkrbBNFl7HKaJ7UGBJpBrb8V6DHdkj1vb5PO6baltj8++7XYBAwme6HFMKf72a2VuxjzbIWMEuZjL0IEvhSNaIqQkT7rEMTz+Q0K3YaN81rmYNAiRNnBQfxnvgUR3qGZ+Q/PZpScxzHZdBVx5kdNSKjsTz208y9Vty4Zuxo06UaqyLJrclI9jolAYoFmqmWcgbcsmyuPjtVx2cTtht6qNffYRBT//2Lx9fcaPpnKEnpB1DfwrMNFK08vsDmEDdm2fMSQviYZm/c2OiGJbMzD5FGw89vMRBexh6cja9FlP8/8Qdxo+/43pNFmdnVIaC3u5SOt4nPSG9IL4u3+MMXypn/COckJ6VXJJeEh4GU46C59m6wRuQIOxM2S93J1o6BgFQFdGPxNLgUAOZBh6MO4EABoM2ARglindPA/Y2o/DBxfN5HgDNsFlQdsR8ENoLOA8W5wFEQYCJTVv/qJhvgSBPWUITOwjN2zzJIjDWa50no7jO32IFC6BDaUF6OuB3pR5IPQNd1YrL3PCoXEZ9J4pkGUiQhdBXfwOEdo3XF9OKVKVUEb1pyW1E0rhoHUKY3w1AIUjrVbU+x40+0/HKXa52/lA9N4PvDbaj3aeTPynf68MJSBS86y6r9+P1BtCmtG5Wcw8xoc1UHRiqjOoKLlT1JCLDjf2JorDBHKIoRiWIAmD95E8qLaIFMQKZBA0koCmwvGBDRfOE3EXfA5xLjzAJBpSDOEi9MBookCToleADaDS8vwhWHlYNcAI4J6MGw6+GpESsOKggK8IKUdCj+ZihGzgA8QEFYLshOArLBnEhQcVgXMJTOgFDJIaAOqAaAPLunpMb7c2+AtU8+Y2r0N1UY/e53OqpMzzp8wHzXsN8QMnzQXpP6XKq3u9JcaA+bnnIhgLEMZZVI60rVaryFcZLUgIDAwak0wdJkRfj/Y7QsdU3x9izLVQruxjJdK9PJZ2r7NoPVkdtvwohMjANbF3svbbEo7rbUaXKJUuk4/RfOyEmfbyI3z7w8lkP6mRiJfOHkj5bu6LdznZLc6kZcGxRD3YtAC7nUW0AWDDhcDGtSLLZB6xVemP8YkkyxsrKSMEhVGEGxij7CcdMpxyvo/xV2qusQAa5ErxTH2f+yizPrhyBMihraM1UPf5ptJKAv0neQjmLPwXLHgUkRYbq7LvI2wXZxgdNKCIHdRCNgB58Nn75lB+sBfFE1xECyyqER8fQFOCfGSWkoVHbrk9lVhgL9lCtRbSM72Mkqlxzn0C1Xdu+wFDSWN4QM5glt2uoeQdVnXgTqqQRU9paPnXsBx/9ftI0Tn8aIqssDyULAvX34kS+CCAJjYJpj/t0ISscM39aHj4zgW5iMYHTt9qDZPPTGcNZAep4sJhvAalVd/vxmucXgTGRniVOUzeXoiwRp+e+pMBAOkHhx+BTubOrj9f978qNzxAUSrbIR5v36L+AIQVOhc7Wp1mJPEs+FZe+PAvdy31ecNJXFss15pKziY/HZdXmDi0ZtmseQm/Flbd/2nDSf3pheBVz3ZRQ7zWPiragzgG+ZFFZGPxM/LXPRcWaOYXfuAdvaH+n/lhnVLsVoWQvbLjMrD+OA/6SNd/joc47akDo/PtEsNMv6ooaFfSquZ6lzMfNQggdmjRpXhey7hgaUI/yH5AE9rDo1rdjmtm3vaVgMAV+FBhoNxI70oFli4bCYctUsd1Itt03+57QuiJbmClqNk0/V9QOEihC6sNyr1zRV5HVbgLnEuklfV7CtqDLPYePzIxB4aBX+sLCEm7Sux03HaCODvIL2nYIZpo2hLwnjMu3BxDRGUvOfN92ffYGJO5uB4COQQ0hU4vSjrsK+daIuwSY00xgyrZipjyayyAQD3Z8QkFvkwDuW8qGrxZZCh9/27Q/TMSAQJIAZ57oYCXOuerodQ7cWjvPV7MGXWkmzxdQ3fi1tB4fH/5yE4MBhEIjlh52TofaufRM/XSTzRuAxKGQKBFVl5BkT9gJjlOippwYJxgh1h2oRKzluOiPnenGgYF3pjdI+obXL3RBqOIcffRjDK1WQK8IWVYUFCXXSZF6VM/+7wXKUUZ5kF4vSTVXCH+CIjugapSc/0aD28BBRRrbJNjlXV0EWqO+24ZHDdBwj7k2yLsIVB4Pp3eoEI3BzlLmNXonr4OfxJtDx87ozceyw+1F2gymnPqnJfj3TA4GuZFIPkEgeUEey3RkTEhrcQ7aY7qKszfjo6INW1gM4ti2hKKAyZbqkPKdAnd7Uku0iRlEgeRg6XxiXEOsOppiMwF/MAzRSpfxFZnGfnpQas1T2XBF9uiihXb8ay/Nxi1chT87N1RTfL68basjPMR6yiMC1BigP9QyvTf1NLqbwVHtje9G/72x9oQhQ6V9dj/q7+esLR3wK7it6gf+7lNhI2df72rLETO9C8a/JH7z10j2TbL+l1D2SW3gK6E2ijRc00cbJZjjx1zzUQY4upo+zj5uL/mJqPVID8yF2IVNQ2uGwbTTJGNwGi8uuqIIkxIMiJg48iVW5IKd3fVpb91FJ6WtO+Dp5hHm9b/Bq8lR+Um1z3aBtiWNinwXUbS8eGa7aNIIy5uRn3iX8rE+HRxXBlnRq7XkwfPYlnixdy01s1sZduOjFgsnk9/5f6pKJpHnNhC23NdstTM0ufcyrKTNU6ApUpMZZLWfY3mEr0D0XSaN89XDT8YyxnGYFc5naWeWYlx+OCXPnTx06BQOm9mx2rY7XD11/CNoGDBzjzzo3YnywHpx/9lBkPzpYVwv8m+5zRmhJujAv7mjZSlA70JiVFGiNGbfH8G0RC8zEp9gO5qstFVG38d51KsZAeLyggvEsxwOouS+ukf9ueufCRe8la++ru9xZudWlpxCSK6SnoA72usgzSKOttx50j0Lv41L/hjnwF+1uJ30UpVPUwI9h92vRA6j0ppsiS5y2qyT+NXFx1VFlWU8xYk4UqVDoCunqjHHKQNzngFr/3uQnlws7D5VKjmhrNoYyfu94Dtz0LtyDX3Q/H7/84E5MA4rlIjk2SCsMD3WrGZKUAILs0SezLSBvnKVktLyt2WTuvZBcZoctkgYok9S6iAv2iW6+dcL1Z7q+ULNN4AUBKu57E59eKuw8VCI5oqvZaMr4quMu+CPx8J3Wz+W5I4pAmWDEVm+Dmzb2KRKLNGeYK3JrajAYJxV74vSZEuejFd8BW1V5YDTFpv6XlTXy381vP3s0wz9EJSZ6N5MPaMExO6yEE8zzhJzwlrDmdfDCJ0VIpK4hohOz4EINRTI0J0qoIaVDNVJe/Md0tj0q3y72lvwcFKkyyqSq7FTs8tVADlvLnDoWEcGOzg2/QNhifnqfeycqef3NFieRHwJUn7y0FvV389sXLvguWRuMlGkbZ49ZT/tA0GlLe+LJgDakRZRtt7JTTf+xI+wkr2SVkmYQblpn9TruMXz+UB26DkaBlzSvg/LhuXJvAhOXDKyf+TGGXwLjC0D2hEW4DNyYAYN2wFpwsGAGD6b7VM9ezD2ckBdH2VeZeIydK8pH+mN1ztjRMjoJPuUgAMoHV5pTEcmUOT+/FWRmNBmvxRemik2IftnQ2GcaPtOz1L8DCkUnYoq0HdQ8W8ocUCRpGxakZKXE/+8hULO34ONriduv95l2VC71TA3t2FFRHFzvbndeebyVO8jtZcERc32Mx8xVlg9JiU3SRrSJBCzn/ueXTN2I32DOqq+r3Gws2AD0VpTPBn2SgXZOWJu3u6Z4PZVASh6CQAxKB/FXSD6QPvnJ8xVa1J3fJ3gTDHzDPxDdQO3nLMSuEixGzCxnnl5B3fExLWtsiwbGrdgjGBCEBLULFteF1iGj7MKDvP2MRZ5GvmusgNtEq0HzYSgtcW8JAOfno/MpXpZv4YAHqekjNsfkip71j8a2x09R9TB8C5me2tE8sm/SvssPf21X5vbMa1Dwy9/Mp6gQdz/R5ojcBszBC/FVt+nGjzeB7/Zc14ePQzTSIJiAXo5ogCi1IxGvv4e31S34WGUkacmUztJsSZVVF+Vu02ah27tveaKyY63J73BinzaR4gjnnZR8hQ5QLd0tf9v+VYC3gGHeyzlgnnolcvD8ywc3YWCimrta7x0xWUoC5VlrcUtpxmjjpjn6pOaqML/6kKVwZxMTQMnbBwLUfr+xWqHMUlvS+9ndyT0ZO9d3yDZiHIXbdZae7K6DtwD1oU8b/N1O/FTE89OjP5SDkCfTGvKlzempSaPN24olRvDXosvx6LV7R1nXKbfRefZfQJOLrfEdlspCTW2q6F0nr4hYBn3S+v3emnP+6pOnvsWundg9sLo1PffkQ/YQ8LNIUB5ZyQloZKWWnJb5oHKfxWrT3WzvSKpI16r0gwHBeZ2Lwj061RozmNSrLtOrrfxoQe3/thP0w9EtidWxhw5PCSdxgPqTzxOE6aD5z+AumEIQM/w/R4/lTSe28XtkuxgOsvZ1zgyzmr7RG5f/3KL42eWXjUIYrgQ6LUFA2AH43WiX6mjynh2Kj1QfjFAc9ZnFBrtT8kyzuTxFnq+0mys75Cb6Ug3Jz1qM9jCGC0VVOXUVbc+kGRfbWdYGL2/iOfJNLn78b8GXzOQfgBEBWUc8GiojPsM+HLsuZJew3q7PJx0nmB//9zn7wpBonm6k3DaAd/toyu3E/pg6Fvc2JaWF0JBY4P6rrDW6zriNnkHQY4G5TElQqHSkYiRSe7/XQRpu5hU4rIqTOud3xJCsS8FAGc9x+gXmsGP9a+ytJ2yE3pB1Z60uyv7D3df9feEafrl5UpYldtRreE1Y3Ru+uCcv5gYbjERyMGUjWnfNyUtWQuz13aJPyElK23l5ceerUXnHd+BvotlBBexSJG29HXhLFII0A9oFw7BbkRBwDqYY0GillvgjT7bw+s9/S2A+5zxUB6sHa7WpixZX3/zjR5gRgZmPnnvDMTBAm/2lyRbUlstUgeTU1LImTYCqQ2RgWZhomG7mEV91qMhfBGqrNYFaY558hlnATSn4pOA7miC2CXhLtlT2YVmRsiMTKG+YLiFisI3qmwlZ93P8ZcnJGX6ToMMsiR4yjjY27TXWTr5Q3vzUtEUxVzVQHhWjpEQ+3f0u18SYVWLRTxTav5fRG4B4lalIpDBS7CwOw67WFwq1wmwczN/kiJiiPkFcZo+THRH9lBN7eBs4aw8cJvVDjq4854oQgwYR7cy5ouzhgu6z2cu8F7ejXbhTheXYm7T9/6yxaZTFyE13LvYg89F+FJDDiglFMieXMXEzgBr0pO5PiHA7WclqqbeWBLsFwrXueNctFPTWvqTgmMKQh2MoUbXrlWDLaBQXNeyCdOSinKOzFufCnVqO0bTuoMd15i5pKF/SZ9Ow2kVlsfo+ztP2xNvG5TNV2gahVPS8gBvrevxpWSGrUCqOy3GoFM2t//lczl+MyqJVJfXZukQl3UeluualRHa/umQDUOtfXTPGD9149LDkrHf6n1tuI2s1TUY3iKn6pi6tCKYEQn7A6REKej59g2Hz2DEqioNCUwbFQX+4AH+5BtqP32uM54kF2bQU0nYec7cOkyf9mUDrjOf70YX8lYxSlNhcwrjx89NYHk/Pqa+glk6UWjOayrwIXVn0sHBkZEqlFZRy68nlOqmkeW+MkNBIa4wKeJbEIOoQfhBIOftSyqUfPlrff782Yj9NYZ+4CH6hD44KdgsE6wJhj0DQK9CVwe3BeDTqv0msjeTqspfyd+S2uAzR0brUzBxVqSjnxengJaFPXWEp9wcKpFJxoaw4lN/k77I0K/LpgEJacmTf9s1UUP7c4ca1as3Q13celRL7wOqSPwELpgWCqThsvyA0yvIXPkHjUSh85fuPBlAch3FhDgX6Of+yxpa5atoK6rFsH2ovSt+xCtqOSdgWYQzPelxyux5FRs/2taNHYel8LWgMOtdpDA839KaUa+FG9Nhj7/HiwGYGNGiYDPb2nflObTfxtAgS4tfl6hitxGIoapMYaaOkOLADvBCmj8J9wEwB5cEQ0ijR70lAmv7RUb91fufDsG2nC6boPxQbuEdqDTLcK7r0Lo7gbRTeVcdGHkDkqdYJtHgWKaSzaS0nO1fo7I7ym42q2OgZJdZL5P628973uGXX6+oMQ9/WjHs1PmQebkjTFaQmBcRcjs2a2RHnxwHRjCAoS+oBjYJHf3TmlILzekOQI8QblBld5AGCH7L90iZxYvSMYpsdETnJKwYrknBWuxk8hPodO/3bCNIcbqYWsGf6lMb+wg2/93m0117Qwh+5iB1iqQu7sUSLNx74EQO7W5XGsStzCyf2eUuROCg48flZPNdNqZQsUcqoSYnZZL0qrtKFBX4ORp0xETq/WcZHl02J0p6ouKOZzVcQfMaNzKEihVa3E22tC1ECvnG83zxV5+m9JZbHsLjlR3Qoewp1Fvgf5tkb+9pFqSqHJrYyTcBoy+w3sRsggVlxJjGH3M2wIhA6SBZ5iwWzo0yt/KEzg7255/J967kznmJRhyLLWGxj1jkPv1zVHL+kKqJVchJLT76c0oV3tDn5aDLp+fj35RV+FrsMKH4PNn3fDf0CxAu3m7aXIMIhIwOteG3E49Tcr9dYg3hraYq6FEKCTI18whOXg7j6cCPgQ+3heriTJccFedhXZCYDPTavvV/QPOaMVTeEgiMpeaUj1qxtGE+7GRINbGVZXLuzTrNDr/TfME2E6Vgokp7VtbBIx/gEfQbyEGe6IDyLgcRGrGPoYEcaEsHxYR0iqUerE1borDYJMjRoZPzLx3AzcxkREc2Egkv7UIdx5rITIcZ9lse+5duToAVO5r6b0avZQbMcflM7kFZDopZkT9KeZlcARZR1qYoUGRY+j4YSBTgQmG5C6fjxhlQlP3vz13V/+yWDjkfvTgjLwdr3L0XOvJlX9CW/tPSO3AG8a1vRdy4en/xTOn+g5i2qPUeFL4pwe9SmUvESqKpDdJjhZdRRerC9pDkGmIGwoSy1UdbaHXZRANg74wDd2LsT0bYv6FstMglHfFU96W7MR9c3T59ORPpWgnq5wK+0ekrNke+h6oH/Zc9l/J2q+PFY4vbrr0Ro3HPXn5Y52G2Auy5ulqKj5EXVoGpQEzQwNJyGMDbpbPkYzWfbbU/0RUBzx4y2/kCOabLH6UbAO8J2VbDr6+dlbrlMZngZZwSK1Yl5dHtqgk+RZW8ezfCRtAif8CG35XDUc6S8/VEBqEhgh74JXrT4ocLMUDbMklzCOt5j8Tc0129vSg2HeCQ1DnWAvPIu41sJ2hpfIYJAgAcc3pdDwE6/plSi9KdqNEUNcjMSCdNzH6OHVon78JauaZ2DBZokWyK4ospS7bqsf2dlzbLHtsYS+v+9E5quRKmiXSWwsGRSYg9wdUDaimmgBOmzGdMDPnIFoQIhJGFWSnDHnq8ev9oYkyNh8GVueaZ4gD2bpc+YwSALOVspe3meBY3IJ+ibSapPHKRqlPX0kColN1OXVl/pG1MBVP9kS33awD75pZIMXN+fe0Six3Y8e4jf91D0XpwTVyyjwSoIvW+sMAla/LJKcxuBrhZoDv5gFwM/aDa3Sn3YP2YdQk2KKfZxvIUDtmECXqW4VxvtiOSrx1muWOl6FWdGmptw920MPpZ5W7wglyxoG9m99BassLDBlKFIsL0/Awabe9OzWl0IHV4bZxTvmpAwrkT9ehYKs6jIzwPIxCpkI1h3U2Faqmt+q2W70aYgBQ1YI6qMvLKaQ8xPg2fX7MKvoSfAfsMRiSWtPD0xZZFiYslQnejOVMH3fNwcHnXs7nc8mVcoaaqOi8iD+usi6ASkYDtb63WdCstHnUe5gK9TlOM4JwG35aKNRqUUtCRJDUwh0UNNIjuR7VwXT7o3n7nDUmSseh+J4tB9mDJ6Fe/zhM3+lDvCHE1JtFIri08wmmQtUGU1y5chyVX7SqbP+YDfhVcx7WBdgvDPHtdLsmJ7x59Q6Gv5mEDk7h+Ksfe0qNyJnTR8ANl8akRp0raKcwKSDiuLXKXqLevPkk6XBeS13cldstR4k4kjdEyXaWwIZCX+NsEDqOw0WMXZwMFm65jAmVHaikE5bIjbyDmyE1lgRpqbJqn/gfteLYlNyeo0GbodVEJ2UqW/8uvh/EJl3ZJF/mqKqtb+ewQ0hD3wDzDOiy3iVqUgPbM9zphgQtXSf1Gxv5qZPOEtMWbZLbPS8f8R2GZUBrG1c5vOY/EjEW0QQRtdrhz+T3X0IElT4JYkxkwuQcDqYqHakZKS4LNrc5MKWLVXG059+OMQTV+ZZs0v2uE6l3mJRvngf8qZ6LPxdR+g30YAYe8g4a+h0e8Bv6RJKhEFdFtKvE/DxBnlTss9jCMBDpuwYb+ijg2URdUMRel+2stIxmZDj0Gtsbqwg4SJW0r/M8giBB4veqhnXlB2U1VL56uIg6y7K8X0y7zZUOSGamHrI0ZcdVKxpR/XF2tgRx43kXuZg2jg7L/r8cxLOO2kicFK0sfIsym2J5TtuJ2SPGL+9sBbvPwUr1OW6swrJzmIWQmOH9jWLMUqrXVf/Ab/QNIl+SXlkU0gyjXa7hXWDshmMjTzB9gLoCwrO88i1EaRP9NBos3H6eflOXzz3k8mBJsxh0nOjBZ8MEHqTJOIQxanJ9MiysveHgFxK453bwIZ9t66a7kFyS1q1a5Vpk61rEv2EDHRqepZ8qLIEK2ddzdwR5lTeG3EyXiBI1NvSjn4hSIb0tD9FPDEM10NR/KKOqu3V88WjFsP1w9oyaOmr/aguiGTJjNk1H8Spgrv1Fki5qezDTumgLCJhor24pKB2pmySedSebu+XiE5gFwpGEN490Il4ApFN9xjSK2vB5rYz6MWDByRchPsITe4CdVssIuNDIMeh4O5NEHCfR8lwQvXsvnaVHXStHtH6XBl5cuLtT5lZ5erSVyQiCB+OIpPGSXu4OnI1JEQ8MRHJ1G96Uw5bwlsS3jMsUIVUGI34ZhEGhU0yuMZYX3QpOS4Vn27p9bvM42XBJSNXRk1FAsceZybdojjpuetAOaEyP0GzGPoXCAW5BFYIMMFNsgYDhG1/6ktwjm4z9ASYYLt6yyHKJkf2SN6DQngXFFlxCWGIQq71cj4P3Os5CksMIqK3FVB2xvG18rApSlHatBW4tLfE9hdMKOiBPILdEmHqCAQpeF5Uk6YPikAWabiMeshyj1KU2ATDVyOqBk/XZPfWFNe56iC3KDriHHresJRyoXIXIAIsXI3YdoIF70M7IBHbX5hhY2EWcNWLRZgiHUMAJvDT5ckoVeq2xoba4uAXyOL+yI8hoDb7fvMC1kg/8ubc28nLSGsYWnmJaiqGO8Gv0laftEQTgbaUjVAXdQeQA1e8FLIX7V2tVQBKcR9PHxB5tf87v8Xcp5UL1lYe2ROrEJQJTrBf5tpgt9nHtnoWkgnj/KHRA2mNStZ1E1uhueQE/+wIQW0itusovQ7iU8A6raXVo30occfPWyJH6PD/uL7xdTUf28VG1krDhmwbRdmj/QkugxBCeKDuYi9lDTmSsEmJYgIQR34QxgIK8JWUwo/h9BRQKtI9eOIEjgxmxbMRqyQv8HvEo2QzIghSU3phv6Echs1qzbyOhZQPviwl+h+9cZPDyuo3tT/we8TUfcX/m2uOZB0tOaXfpomszHeENDx+TOes8PP5hUd8JkN9fNZE0ktJCeKXGEiCRpwHby0KGY3oHpwN1n52wSt/qmjMe6QST4+CHraSl/+KyDThMdytr+9htADT/62qDkZ2yztkrdKizPWNXEia4EVu4J3bqzHsY++XIKTQQcCb4wezBKP19ljO+bsp+EhD2gPxUDmcEoAVdkbkz+/3fTY4e3aU4aeU8OZemrn28Rjf8x++J0HM/f/MYneC3XRJMPEoqithPjtb0ZrVtHrzF/ZxzJnow8Tg8W9UcZUepFVi91JW2D2v3AkSiiEwSq+wAKqsmsptR33v+U+LWJ7+KPIKtnv9dhAGvZ738NvMuGlFhcuO3EPPRD1tSuiJnJfFNgNbTHDlyMtYfGonFNbkaQSSN5NHzQVv98Ad4ORA84HbVt6xWhNqbvvC8ycMWwWqYXJ4SVSQM2911MB3qe+uktipm3th+8E3m576MynoBH2hsiVjwet3wmAt0CXZ9x2duqivi61MO2da0X4In4xMzVx97HS6GJ+O6kwXtfVN1U775oUqd0dpeS2Hdp3CUJaHrs5s7OwsTfeynu6smakpSjTHqETWSlDr2G/iz0nalwOyNZbh9uKqmQeCpHNEg1Rd8RqCZwD/ZwvJI2qXIpGqfNt6jy65KUdBtd0fYpxbPpNr+/cPKA+9Obkzy80rR4e05409JxqydSVuz0ovp0Fu06xCGn1ULwhj7JYxSO+/RmScezvbLpYh26aPxGGDSJz3bgVRgeWKbQTP05IkFblNR2drvrcx8aS2PS9nB5uuCVNFeE5+JxCNkAYTpzkna6UvygCVL6HE2GfN9rO7nMfsHdf3nS91xGOJ8mi2b65IZR7C83G3oslL2tfiSw4loavsr5X8ajnsnNbtCmjUuP5aTH4kc6rzPsHUC29WEEWJHuUofL7C8w+uhBlusy2xwquGZ7B5n6difMYj68TK2wPyl5sP52hBX7irQpghtjF1B26Ps2q/GzX5SFqmrmVZ3RmqBUHK6/MP5WTPZd3pax7usshLkrAO4fGDBQbVxurj9HxivDMYIK4idjGJQjaAJX0tbWusB2n/nAZ+D7OofE+aT8e/8PHDSRTSkp2jCr1YNWVOfAlhHHWWs/ag4gAOd/GLDx/MPYCLR9yNd581UPZkV6tmrmwmnkwaZNmAu/3oCLIvGWNi1xkBLoi/4Pb90IVshVeUfNiRe6KO99ZuD/Slg0+HrXORtuJZARfu1pvuz9ggNljkIDwJMW4mrzAqibUQHSxhJW65uz50/7zcdegZY8nwifzaacjfjU50QFiITUYtiSODQj3wYqAdX0Ca55mnxXn0ELYXKvw9FRZgalrzrAcvQHx7I+PaMr6Zufb+0AKlBXrI/vnOBXPMcdMQAOA8taN6Ukyzx71YacpMy1h8uEEFfoAT1Y3DcnWtc7n/2WH2VSeNbE3sD/xCCLni4+ztbOl/0WPFMGP/zZUAWxlEzf0xCvE0sLT+PvU3aVHCHn5J4kxW4G1RcLmPL6iGfQGPUAR7OlgMKMXgkcR9sjoA7Bm5FlMR+HWsRpApX9trYc0uAOG3WJrFerjbbGHI7O2u/ko/JfF22KYDnyX3gEdN3uhJyOP4lamj2MPEmcjPLm0c66DRZ8UzJXsCO2y6al4aS78GMIByPFbubQ7CdsZxnnFrSxNr6b9kyHBtr3ztw1OWB3sLt2GpW5YCW9Gd8JghcyqEyhKNbTkvkpTC+mAH/6iBZIh/phaDpz/N9gqrCcOosegGboWmA1+rLcSqnRvoRbJB94DnczCXMaV5Z/HbLH0ZNiTxVyAPVF9BwfcSipZLmQczjYkU/2OG3OhBpvhkUFvbWeROvi2acKGqCRGccxIOiG+FJ0jKUBl8cRGRWb+lbzSx1oNb3SM09udp6zqCzXAjKhoNp9x1rU3u8tt0GAIycxa7ChtinM/Zo8e18+Y+YzsbNzkW2n5lF+VfDv0q9L4tLIBV3r5jNGGty7tTmlxw6kyRNXto8hNeKuaFOYQbJgBsKJvvEJ2dmPpRs3rtMYD8Shf1uWWK3MnDu8AkgEovc700HHTeVC5Yt0fOhm4a79Hr/jDctqqqre/I74fWXiCAytI+sjxPyBljJYd92Hsq0ZRF8zIWkmXnZ365xY4BomyYzl3WwfINtaNG9e0zqDxKDQO3Y2xS9y+B0hv+i+SJzcNxt2jRsxx2mmsfYu9SShv0xK3Ys6SAjAsLOwkiG87SToaa6BgmV5myBWTVXxPG9Tyn6zSPFQAqkPnChZ7/OtYyzn/1H9vaQ2s1ayU1v/jlhRtezsV0oKp1uk4xgHOHkaRYdHfBPf1CwMVmrW5ymlpCyfuGD9hNvJW/KBIfTSfdSPhEtkjq4rM4cscmZL45Yozx28AqqWnqXYMnafsPcnaNJvzJN/0gpNM3TYNzyawax7KpTlvxjtf0Yr+TlxNAeRLgx0NGK8e2UcClC9l9MM7ZDY8hroUQ7dFoGFboTUUF/21Nb/9zLvXdy8gfwbqbF693D72CphOz21oXEzx91cuOZqyqxyeXVq5XPGGPu3tn+cuA8lLO8va8TZvzUjj7ujfCISCtrzm7NQ/twHJLVxPD1vDd/C3XwwDMHjuO/2if2idtcA5LaOG9kNfCjEEPYB/Eblfj3gcVxgBy0E7D+P+hDv94D3hmtiwfez4qIwpsBmM4WyLDmfXRfcdqSjwFtN6ynM1WrPOrP5MVnJyR+BdkU3uVbgWhvKiksxSr9gNKPWfryQSBpj3XyzcCE7++lLhk4cMbKpBRTxc1+62ovzD9alqg5SFwYc4iEWgaqtPUEQ2f3elJ63p5zbuoHK7mq2vO8f/r1S+Bxoz+QX+Wl+t5avyLkmO/EOePyfdx9FjmW+lSLfh5zhzwl81h2tiX095lVqQXI7wc6XGNElSq6+7pmXw6/ZqQLoEnF6RH44/EG2KiNnjgBxlHBGuy7+7ce3oHvuWzhZlne1mf19amBHznJN9UXUt6QmeBcneb4Wdj7mVdDXNxQZiWJ7IiGB2yERhDOguNXzqHjqVmllcccW8l99IFMUzT6XucrCceP0aj+Kre81aPZ9bkmAzj2S86QWuGXvH69LOb1hz3aYdk8qRsqf72y1pCVbTXopnTU7L9l5Q5L4ymH2+ZudyT/AZW/HFk8D/vcyyg7kXeHnfffJTYK7bIdD/RCmp20gNkvK+G5I+K+vFRvr9wQwWpz173ZUzU4g1FfFthLgExPWMl1v5OnpsceHl0vVngF99w+5h606mbYC+4Br58ccPXiS4dPPSTKz1YnncRlxRJELnMqfR6CXWbTrLcE5yWlaMFkuiwkVCajY9PNqRtezqMQJVNNg+yxTU4XSDZ2OL38vABcg8HVOe1Ero4uYoDnUIb3BtXBfUQf4v36rIz7gqyvmilpCFOHhok34RVew/ggTOR0KXVtuh2rSzDIqbWRwryuYXYEoZt2W7QqwDHEN3fyjHLF5g6SAe7G7E6ocjUauRHuMMAjgDou/B6UCc2udIRQRzbB7xOrlCb4TgtwwQQ/FVUoAghRq+MuLSFSPYSfq/zP0DrDfIvqphhslGG6vyYj8h7ztOT0oKYa/h3PyHwJfRlIUzS2znBsaFJkctcpbkOgh27YjauoDRYySfylTiOnRzVDp9qZp2lmjw15KvRzVm61HXiGN7aFSqETkfmW4AkvV+dQNhG3oclh5rAG1hD9wxggTpo9BhTDNxFl9ubBtZzdfmWEzmORLxewI9aQixELXI0ZIZBzz0W/xnCdm+dSfSGJLLtL3Nw3N9QGToaLC1fvLLtP91RovSz0SCIojVjPvGV/vunnPj3fhrpSQ4+Bh8CvcWwQdovAaEd7CwrkqXKvshJoCpA7cpalBvwosei8hBTkIPeYRCkOcRhrptj+vA4z8fcCXolY/RL+cy+NQTZAqPUcp8RXMDaE+05ihEBegWlRd7lXYN4z5GJxTQL6MeM0VH6P4bE1XM2J6xu9xlUjxpTF8rWtNOcoAjpCO4eeRByBGHKMyFOwYiUb46yW8e2d5Rb0m4wSk830E5pMetorPSmqEQCuV3s+GQ2MIFXIjjcNf6ICxDAuLXcHfHpDrEwKyO5iZc8LJiYVsIG1DFfjrG5hrlu/K9cuFy8PjM6WL3rqqavJEDxmFyCC/ScuWJrcRe7qEQJnAFMPXD9tTqw9VSGjGevBGZzqfS2AI34IPg8J3g1izwErqfsMHaGJwhbaCd4HBvhHYdqQGZWioiJhDrxoJweXg4oDemI7SwTvI/pE3UNrIZRowoTTtBEIWXQ2oiirO2IYBnaeh9XeGsYbZEHiH2cjPT5kmzrMHYrRLaEqMlMg8UPz3SUx4wnOl8Ym3Tnzk31KDZuSQylpPuEguAjmck2oF6La+t99FIdapZy7fy68n82ykPVg1vyeKwWYQaaXd+95yscqgjbJuvsa5hoAhQtd1ZS6EP3bjzqOWcb/q/t15f/PHwvrjxzuvqP/3Ef+Tkxzoe9Tf+jiOW77wDoD2X7DluX2Zf5yfto98Bf9mU+XJ5vkIpzx8/RqnMkz9GqZDnL1UMsK+ztvls1nv/4ypQ9CfnlHOeeARzCupzTkIV+Cee64kwu45CD6CnCcBbcdKsFGGeihflk9rcSSqyH4jZXUsuJM383UT+PYQ2hhYw0khTgy5ciiQNg2dH2TFnFeE+QZCxqzr53fi4IM0lkzm5h+igs6ysNP+nr4wLPPqKOEuq+b5nUquurZpJm/wzDXNDcu9vBg9L/eVTEvUdLD36H0AduUzFuoWbUVkw9jJngg12U2GEmELYjhiGlm7vh44PNJw7crKjYrx3UqqPd0KhjILE66+/7lotz20IrWXYFO6HwHQsd2RqgGWIKEEZ2laQvkizLxgWHbm4VwtiMkYLnyoztVdmS11zVWTKxTbK/yo26McqPfhDGPM8+SvMgv2GvPdjRduUc39C03/EQL10iY2ySC4xC9UmamTq5Ilt8f/8w/b/tMk9NH4TwO4YrO6QERvZNbwQalb/ckwJMRdqIXAiq9n8IzSnZD9vBxB+ZELZwS6IrxCXxLt+m1d+B8G1UBoyh7E6HHO3gZQNhRbqT9RNGGMHyk4U12mnYNYhSAmbkw08+C5Kh9ttoHOIuxFJOJCLvExTdfblhUTcXsts64JbO1mYY6sdUVQTTOiUbPks10CCm/DaybWz06MHH+xyxdjvNBX/FlpQnZznGYVY4L5AG3Sq1phaAQFfnDQ+Jr49gwdDtgbgdTjcNUbG0gf0tiMG5G+ZE7j9W86Z+PS16K+u3/gpNRvN58+3DaN5pbt7zBzyfdbvs22sAXmv/8eZH3Dh9hBbkYDya5L37XJzvYH6TBhq76/5lyVln7admqAPrVaACKBFX5o63Q+KESpjToW31wAtgOfiqrO56mO5N8Vq65EcysRYqa1SkMlnx2fNdhP9E8izLT/8YDxMegOGBH9lvOTL48x0/yBkncr/5qGDIcCyT/hd8yNAholgP+HYxgv57qwc5Kor81BvvzdVIKaOPAfEJ4kwe0SVf3TLXoPlQ+ryl2P5n4SMAAzlLnH5jqZ8r50AwIoJlHid1OcA8Ksk/KeKc5ORasf1xrCCko4vy7gFD65Ch5c6UllzSIZp0MASSGEAYqAbkqBfca8NmzFs2IwGw2nMGUwDbxgMpZEFMtU1qBRn9EEUZKsEPIhNKlzbqLbMtsi2WghCMvBBAygoABoMQDFcAR+sQgPQ1WA4GAUK6CAeeNACKliBAKyBBcaUA0vRBiPdcBkso89AGbVGniEyDEahIQOdmvUrsTM+Ugl2quA2TCfpQ9vBtkYgGMi2HMXWBcWgBwpUQjVcgDY4C1a1xAMbqls3mFUnBgu0xIYUkOY05VP4oVctOuiAoeQJLMhSnfXBq62BJ+ddfSDswPXR+ZVFir+3pQUOx8TtZ4ZhODYQBO0Ow+9Myt66rFa1mrPKJiW5DtkCUaiUTqQs92Ut2vNYSfZYtpmsw3jllqFOJ8uaeNimnUmAaJlsiYRqSW2xWm2oZZ3KJPJzN2uUpEo2zYUVStHQ2cA4p2WycHyOrUO6s8NKPpLVNKhBqTZgF6/x35GqD+sW9t8k+KvWD33DpiLmRSdD+0gpfahliUnzeVXSeWTIZGKEKpJsUYCdEwylMrlIjcOoiAONdy3ba+oiGdQdaLcIfY4IKR5JqlRqGHUiMaBIyvOKYTiwqSBuc0IEo2EhRDFdlAIYVR4ZlW5JuSGdxpZRJMPyRZ8z4gQ/mBhMLqmYNy/bq0TeFOsDFFoaadLJfEtNwMjpUzL3idyyPaJluI8NSw5BpDSMNB5dUw1Ohyu/XlOLKEE4UZCUlNy+wpC9+uBTkFkUBOflI5AojwBOFRKJ687aJAFF1yWRgUamt/UFDGgJIhO9EKshheK4lYuKhpJb4mKOlJjUOT/588gnfhFAQo6iAgUAAAA=) format("woff2");
+    }
+
     /* === Tokens === */
     :root {
-      /* Base colors */
-      --bg-top: #0D1528;
-      --bg-mid: #162447;
-      --bg-bottom: #0F1A30;
-      --ink: #F3F8FF;
-      --ink-soft: #C3D1EC;
-      --ink-mute: #8FA3C6;
-      --line: rgba(255, 255, 255, .12);
-      --line-strong: rgba(255, 255, 255, .22);
-      --cyan: #45E0FF;
-      --cyan-rgb: 69, 224, 255;
-      --shadow: rgba(2, 6, 18, .45);
+      --vh: 1vh;
+      --paper: #FBF0D6;
+      --box: #FFFDF6;
+      --ink: #1F3F66;
+      --ink-soft: #5F5A50;
+      --red: #C8372D;
+      --mustard: #E9A72B;
+      --edge: #CDB98C;
+      --line: #E6D8B8;
+      --round: "Mochiy Park", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      --plain: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-      /* Game accents (RGB triplets) */
-      --ac-kokugo: 255, 111, 165;
-      --ac-sansu: 90, 150, 255;
-      --ac-tashizan: 255, 145, 79;
-      --ac-shiritori: 76, 224, 143;
-      --ac-hyakunin: 255, 209, 92;
-      --ac-todofuken: 47, 195, 232;
-      --ac-kokki: 170, 140, 255;
-      --ac-zukei: 138, 228, 255;
+      /* One-screen sizes: signs and gaps shrink first, names last */
+      --awn: clamp(9px, calc(var(--vh) * 2.4), 30px);
+      --logo-h: clamp(28px, calc(var(--vh) * 5.6), 66px);
+      --pill-h: clamp(32px, calc(var(--vh) * 5.4), 46px);
+      --gap: clamp(5px, calc(var(--vh) * 1.05), 14px);
+      --fs-name: clamp(14px, min(4.5vw, calc(var(--vh) * 2.9)), 30px);
+      --fs-small: clamp(10.5px, min(2.9vw, calc(var(--vh) * 1.75)), 16px);
+      --fs-pill: clamp(14px, calc(var(--vh) * 2.3), 19px);
+    }
 
-      /* Radius */
-      --r-card: clamp(16px, 2.4vw, 26px);
-      --r-panel: 20px;
-      --r-box: 24px;
-      --r-pill: 999px;
-
-      /* Type scale (fluid, one-screen layout) */
-      --fs-logo: clamp(17px, 3.6vh, 40px);
-      --fs-sub: clamp(9.5px, 1.6vh, 15px);
-      --fs-q: clamp(9.5px, 1.7vh, 14px);
-      --fs-add: clamp(9px, 1.6vh, 13px);
-      --fs-pill: clamp(9.5px, 1.7vh, 14px);
-      --fs-name: clamp(12px, 2.6vh, 28px);
-      --fs-desc: clamp(8px, 1.55vh, 14px);
-      --fs-ptxt: clamp(7.5px, 1.35vh, 13px);
-      --fs-note: clamp(8.5px, 1.45vh, 13px);
-      --fs-parent: clamp(8.5px, 1.4vh, 12.5px);
-      --fs-ico: clamp(17px, 3.7vh, 46px);
-
-      /* Sizes */
-      --ico-size: clamp(32px, 6.6vh, 84px);
-      --pbar-h: clamp(4px, 1.1vh, 8px);
-      --pill-h: clamp(28px, 4.6vh, 38px);
-      --add-h: clamp(26px, 4.2vh, 34px);
-      --parent-h: clamp(26px, 4vh, 34px);
-
-      /* Spacing */
-      --gap-wrap: clamp(4px, .9vh, 10px);
-      --gap-card: clamp(6px, 1vh, 14px);
-      --pad-card-y: clamp(4px, .7vh, 14px);
-      --pad-card-x: clamp(6px, 1.4vw, 16px);
-      --pad-panel: clamp(4px, 1.1vh, 9px) 10px clamp(5px, 1.2vh, 10px);
+    @supports (height: 1dvh) {
+      :root { --vh: 1dvh; }
     }
 
     /* === Base === */
@@ -80,189 +57,119 @@
     }
 
     html {
-      height: 100%;
-      overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      background: var(--paper);
     }
 
-    html,
-    body {
-      height: 100%;
-    }
-
-    body {
-      margin: 0;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      padding:
-        calc(4px + env(safe-area-inset-top))
-        calc(10px + env(safe-area-inset-right))
-        calc(6px + env(safe-area-inset-bottom))
-        calc(10px + env(safe-area-inset-left));
-      color: var(--ink);
-      font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      background-color: var(--bg-top);
-      background-image:
-        radial-gradient(60% 42% at 12% -4%, rgba(56, 132, 255, .30), rgba(56, 132, 255, 0) 70%),
-        radial-gradient(55% 38% at 100% 4%, rgba(44, 210, 255, .20), rgba(44, 210, 255, 0) 70%),
-        radial-gradient(70% 46% at 50% 108%, rgba(104, 86, 255, .22), rgba(104, 86, 255, 0) 70%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
-      background-attachment: fixed;
-    }
-
-    /* Subtle dot grid */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(150, 196, 255, .16) 1px, transparent 1.4px);
-      background-size: 22px 22px;
-      opacity: .55;
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, .6) 100%);
-      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 70%, rgba(0, 0, 0, .6) 100%);
-    }
-
+    html:has(body.lock),
     body.lock {
       overflow: hidden;
     }
 
-    /* === Layout === */
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      height: 100%;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: var(--gap-wrap);
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--plain);
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* === Header === */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* === Layout: everything on one screen === */
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      width: 100%;
+      height: calc(var(--vh) * 100);
+      padding:
+        0
+        calc(8px + env(safe-area-inset-right))
+        calc(5px + env(safe-area-inset-bottom))
+        calc(8px + env(safe-area-inset-left));
+    }
+
+    .top,
     header {
-      text-align: center;
-      padding: 0 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--gap);
+      min-width: 0;
+    }
+
+    .pp {
+      max-width: 100%;
+    }
+
+    .awning {
+      flex: 0 0 auto;
+      height: calc(var(--awn) + env(safe-area-inset-top));
+      margin: 0 calc(-8px - env(safe-area-inset-right)) 0 calc(-8px - env(safe-area-inset-left));
+      background: linear-gradient(90deg, var(--red) 50%, #FFFDF6 50%) center top / 72px 100%;
+      border-top: 3px solid #9E2A21;
+      box-shadow: 0 2px 0 rgba(120, 80, 30, .22);
     }
 
     .logo {
-      margin: 0;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: .14em;
-      flex-wrap: nowrap;
-      white-space: nowrap;
-      font-size: var(--fs-logo);
-      font-weight: 900;
-      letter-spacing: .03em;
-      line-height: 1.15;
+      height: var(--logo-h);
+      margin: 0;
+      padding: calc(var(--logo-h) * .17) calc(var(--logo-h) * .42);
+      border-radius: 6px;
+      background: #7A4E2C;
+      box-shadow: inset 0 -3px 0 #5A3820;
+      max-width: 100%;
     }
 
-    .logo .party {
-      display: inline-block;
-      font-size: 1.05em;
-      transform-origin: 50% 90%;
-      animation: wiggle 2.6s ease-in-out infinite;
-      filter: drop-shadow(0 2px 8px rgba(69, 224, 255, .35));
-    }
-
-    .logo-txt {
-      color: #F5FAFF;
-      text-shadow: 0 2px 0 rgba(6, 14, 32, .7), 0 0 18px rgba(69, 224, 255, .35);
-    }
-
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-      .logo-txt {
-        background: linear-gradient(180deg, #FFFFFF 28%, #A9EEFF 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-shadow: none;
-        filter: drop-shadow(0 0 14px rgba(69, 224, 255, .38));
-      }
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-8deg); }
-      50% { transform: rotate(8deg); }
+    .logo svg {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 9.5;
     }
 
     .sub {
-      margin: .3em 0 0;
-      font-size: var(--fs-sub);
-      font-weight: 800;
-      letter-spacing: .06em;
-      color: var(--ink-soft);
+      display: none;
+      margin: 0;
+      font-family: var(--round);
+      font-size: clamp(14px, calc(var(--vh) * 1.9), 20px);
+      line-height: 1.2;
     }
 
     /* === Player picker === */
     .pp {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(3px, .7vh, 6px);
-      padding: var(--pad-panel);
-      border-radius: var(--r-panel);
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .04));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 10px 24px rgba(2, 6, 18, .30);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-
-    .pp-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
+      min-width: 0;
+      font-family: var(--round);
     }
 
     .pp-q {
-      font-size: var(--fs-q);
-      font-weight: 900;
-      letter-spacing: .03em;
-      color: #9FE8FF;
-      white-space: nowrap;
-    }
-
-    .pp-add {
       flex: 0 0 auto;
-      min-height: var(--add-h);
-      padding: 5px 12px;
-      border-radius: var(--r-pill);
-      border: 1px solid rgba(var(--cyan-rgb), .55);
-      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .30), rgba(var(--cyan-rgb), .12));
-      color: #E6FBFF;
-      font-family: inherit;
-      font-size: var(--fs-add);
-      font-weight: 900;
-      letter-spacing: .02em;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 3px 0 rgba(12, 86, 116, .9), 0 0 14px rgba(var(--cyan-rgb), .18);
-      transition: transform .1s ease, box-shadow .1s ease;
-    }
-
-    .pp-add:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(12, 86, 116, .9);
+      font-size: var(--fs-pill);
     }
 
     .pp-pills {
       display: flex;
       gap: 6px;
+      min-width: 0;
       overflow-x: auto;
-      padding: 2px 1px 3px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -271,315 +178,356 @@
       display: none;
     }
 
-    .pp-pill {
+    .pp-pill,
+    .pp-add {
       flex: 0 0 auto;
+      height: var(--pill-h);
+      border-radius: 7px;
+      border: 2px solid var(--red);
+      background: var(--box);
+      color: var(--ink);
+      font-family: var(--round);
+      font-size: var(--fs-pill);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .pp-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      max-width: 172px;
-      min-height: var(--pill-h);
-      padding: 4px 13px;
-      border-radius: var(--r-pill);
-      border: 1.5px solid var(--line-strong);
-      background: rgba(255, 255, 255, .05);
-      color: #C6D4EE;
-      font-family: inherit;
-      font-size: var(--fs-pill);
-      font-weight: 900;
-      cursor: pointer;
-      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, color .15s ease;
-    }
-
-    .pp-pill .em {
-      font-size: 1.1em;
-      line-height: 1;
+      max-width: 170px;
+      padding: 0 11px;
     }
 
     .pp-pill .nm {
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.3;
     }
 
     .pp-pill.on {
-      border-color: var(--cyan);
-      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .34), rgba(var(--cyan-rgb), .12));
-      color: #F2FDFF;
-      box-shadow:
-        0 0 0 3px rgba(var(--cyan-rgb), .14),
-        0 3px 0 rgba(14, 104, 138, .95),
-        0 0 18px rgba(var(--cyan-rgb), .32);
+      background: var(--red);
+      color: #FFF;
     }
 
-    .pp-pill:active {
-      transform: translateY(1px);
+    .pp-add {
+      min-width: 44px;
+      padding: 0 10px;
+      border-style: dashed;
+      background: transparent;
+      color: var(--red);
+    }
+
+    .pp-long {
+      display: none;
     }
 
     .pp-empty {
-      font-size: clamp(10.5px, 2.7vw, 13px);
-      font-weight: 800;
-      color: var(--ink-mute);
+      font-size: 12.5px;
+      line-height: 1.35;
+      word-break: keep-all;
     }
 
-    /* === Game grid === */
+    .pp:has(.pp-empty) .pp-q {
+      display: none;
+    }
+
+    .pp:has(.pp-empty) .pp-long {
+      display: inline;
+    }
+
+    /* === Boxes === */
     .grid {
+      flex: 1 0 auto;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: minmax(0, 1fr);
-      gap: var(--gap-card);
-      flex: 1 1 auto;
-      min-height: 0;
+      grid-auto-rows: minmax(88px, 1fr);
+      gap: var(--gap) 8px;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    /* === Game card === */
     .card {
-      --ac: var(--ac-kokugo);
       position: relative;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(1px, .35vh, 6px);
+      min-width: 0;
       min-height: 0;
-      height: 100%;
-      padding: var(--pad-card-y) var(--pad-card-x);
+      padding: 4px 4px 0;
+      border-radius: 9px;
+      background: var(--box);
+      box-shadow: 0 3px 0 var(--edge);
+      color: var(--ink);
       text-align: center;
       text-decoration: none;
-      color: var(--ink);
-      border-radius: var(--r-card);
-      border: 1px solid rgba(var(--ac), .42);
-      background:
-        radial-gradient(120% 78% at 50% 0%, rgba(var(--ac), .24), rgba(var(--ac), 0) 64%),
-        linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025)),
-        rgba(16, 26, 52, .72);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .18),
-        0 4px 0 rgba(var(--ac), .34),
-        0 12px 22px var(--shadow);
-      transition: transform .13s cubic-bezier(.2, .9, .3, 1.4), box-shadow .13s ease;
+      transition: transform .12s ease, box-shadow .12s ease;
+      touch-action: manipulation;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      left: 14%;
-      right: 14%;
-      top: 0;
-      height: 2px;
-      border-radius: 0 0 2px 2px;
-      background: linear-gradient(90deg, rgba(var(--ac), 0), rgb(var(--ac)), rgba(var(--ac), 0));
-      pointer-events: none;
-    }
-
-    .card:active {
-      transform: translateY(4px) scale(.985);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .18),
-        0 1px 0 rgba(var(--ac), .34),
-        0 4px 10px var(--shadow);
-    }
-
-    @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, .18),
-          0 6px 0 rgba(var(--ac), .40),
-          0 16px 26px var(--shadow),
-          0 0 22px rgba(var(--ac), .20);
-      }
-    }
-
-    .card:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    .ico {
+    .art {
       position: relative;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      width: var(--ico-size);
-      height: var(--ico-size);
-      border-radius: 50%;
-      font-size: var(--fs-ico);
-      line-height: 1;
-      background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .30), rgba(var(--ac), .22) 58%, rgba(var(--ac), .10));
-      border: 1px solid rgba(var(--ac), .6);
-      box-shadow: 0 0 0 3px rgba(var(--ac), .14), inset 0 -3px 6px rgba(0, 0, 0, .25);
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 6px 6px 0 0;
     }
 
-    .ico::after {
-      content: "";
+    .art svg {
       position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      box-shadow: 0 0 14px 2px rgba(var(--ac), .45);
-      opacity: .55;
-      animation: pulse 3.2s ease-in-out infinite;
-      pointer-events: none;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: .35; }
-      50% { opacity: .9; }
+    .verb {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 3px 7px 4px;
+      border-radius: 0 0 6px 0;
+      background: var(--rb);
+      color: #FFF;
+      font-family: var(--round);
+      font-size: var(--fs-small);
+      line-height: 1.1;
     }
-
-    .card:nth-child(2) .ico::after { animation-delay: .3s; }
-    .card:nth-child(3) .ico::after { animation-delay: .6s; }
-    .card:nth-child(4) .ico::after { animation-delay: .15s; }
-    .card:nth-child(5) .ico::after { animation-delay: .45s; }
-    .card:nth-child(6) .ico::after { animation-delay: .75s; }
-    .card:nth-child(7) .ico::after { animation-delay: .25s; }
-    .card:nth-child(8) .ico::after { animation-delay: .55s; }
 
     .name {
+      flex: 0 0 auto;
+      padding: .18em 0 .26em;
+      background: var(--rb);
+      color: #FFF;
+      font-family: var(--round);
       font-size: var(--fs-name);
-      font-weight: 900;
-      letter-spacing: .01em;
-      line-height: 1.15;
-      color: #F7FBFF;
-      text-shadow: 0 1px 0 rgba(4, 10, 24, .6);
-      text-wrap: balance;
-    }
-
-    .w {
-      display: inline-block;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
-    .desc {
-      font-size: var(--fs-desc);
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: .01em;
-      color: var(--ink-soft);
-      text-wrap: balance;
+    .dk .verb,
+    .dk .name {
+      color: var(--ink);
     }
 
     .prog {
+      flex: 0 0 auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      width: 100%;
-      margin-top: 1px;
+      justify-content: center;
+      gap: 6px;
+      height: calc(var(--fs-small) * 1.6);
+      padding: 0 5px;
+    }
+
+    .ptxt {
+      flex: 0 0 auto;
+      font-family: var(--round);
+      font-size: var(--fs-small);
+      line-height: 1;
+      white-space: nowrap;
     }
 
     .pbar {
-      width: 100%;
-      max-width: 150px;
-      height: var(--pbar-h);
-      border-radius: var(--r-pill);
-      background: rgba(255, 255, 255, .14);
+      flex: 1 1 auto;
+      height: 6px;
+      border-radius: 3px;
+      background: #EFE2CB;
       overflow: hidden;
     }
 
     .pbar i {
       display: block;
-      height: 100%;
       width: 0;
-      border-radius: var(--r-pill);
-      background: linear-gradient(90deg, rgba(var(--ac), .80), rgb(var(--ac)));
-      box-shadow: 0 0 8px rgba(var(--ac), .8);
+      height: 100%;
+      border-radius: 3px;
+      background: var(--mustard);
       transition: width .5s ease;
     }
 
-    .ptxt {
-      font-size: var(--fs-ptxt);
-      font-weight: 900;
-      letter-spacing: .02em;
-      line-height: 1.15;
-      color: #B9C9E6;
-      white-space: nowrap;
+    .prog:has(i[style*="width: 0%"]) .pbar {
+      display: none;
     }
 
-    /* Card accents */
-    .c-kokugo { --ac: var(--ac-kokugo); }
-    .c-sansu { --ac: var(--ac-sansu); }
-    .c-tashizan { --ac: var(--ac-tashizan); }
-    .c-shiritori { --ac: var(--ac-shiritori); }
-    .c-hyakunin { --ac: var(--ac-hyakunin); }
-    .c-todofuken { --ac: var(--ac-todofuken); }
-    .c-kokki { --ac: var(--ac-kokki); }
-    .c-zukei { --ac: var(--ac-zukei); }
+    .prog:has(i[style*="width: 0%"]) .ptxt {
+      color: var(--red);
+    }
+
+    /* === Touch: the box sinks, the toy jumps out === */
+    .jump,
+    .mv {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    .m-swing { transform-origin: 50% 10%; }
+
+    .card:active,
+    .card.go {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--edge);
+    }
+
+    .card.go {
+      z-index: 2;
+    }
+
+    .card.go .art {
+      overflow: visible;
+    }
+
+    .card.go .jump { animation: jump .36s cubic-bezier(.2, .9, .3, 1.3) both; }
+    .card.hi .m-wig { animation: wig .7s ease-in-out; }
+    .card.hi .m-hop { animation: hop .7s ease-in-out; }
+    .card.hi .m-swing { animation: swing .9s ease-in-out; }
+    .card.hi .m-nod { animation: nod .8s ease-in-out; }
+    .card.hi .m-lift { animation: lift .8s ease-in-out; }
+    .card.hi .m-wave { animation: wave .8s ease-in-out; }
+
+    @keyframes jump {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06, .9); }
+      100% { transform: translateY(-7px) scale(1.16); }
+    }
+    @keyframes wig {
+      25% { transform: rotate(9deg); }
+      50% { transform: rotate(-9deg); }
+      75% { transform: rotate(6deg); }
+    }
+    @keyframes hop {
+      30% { transform: translateY(-13px) rotate(-7deg); }
+      60% { transform: translateY(0); }
+      78% { transform: translateY(-4px); }
+    }
+    @keyframes swing {
+      25% { transform: rotate(6deg); }
+      50% { transform: rotate(-6deg); }
+      75% { transform: rotate(3deg); }
+    }
+    @keyframes nod {
+      25% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+    }
+    @keyframes lift {
+      40% { transform: translateY(-9px) scale(1.06); }
+    }
+    @keyframes wave {
+      25% { transform: skewX(5deg); }
+      50% { transform: skewX(-5deg); }
+      75% { transform: skewX(3deg); }
+    }
 
     /* === Footer === */
     footer {
-      flex: 0 0 auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: clamp(2px, .6vh, 6px);
-      padding: 0 2px;
-      text-align: center;
+      justify-content: center;
+      gap: 4px 14px;
+      flex-wrap: wrap;
+      padding-top: 2px;
     }
 
     .home-note {
-      display: inline-flex;
-      align-items: center;
-      gap: .4em;
+      display: none;
       margin: 0;
-      padding: .3em .85em;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .05);
       color: var(--ink-soft);
-      font-size: var(--fs-note);
-      font-weight: 800;
-      letter-spacing: .02em;
-      line-height: 1.25;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
     .parent-open {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .35em;
-      min-height: var(--parent-h);
-      padding: .4em 1em;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, .06);
-      color: var(--ink-soft);
-      font-family: inherit;
-      font-size: var(--fs-parent);
-      font-weight: 800;
-      letter-spacing: .02em;
+      min-height: 32px;
+      padding: 4px 14px;
+      border-radius: 7px;
+      border: 1.5px solid var(--ink);
+      background: var(--box);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
       line-height: 1.2;
-      cursor: pointer;
-      transition: border-color .15s ease, background .15s ease, color .15s ease;
     }
 
-    .parent-open:hover {
-      border-color: rgba(var(--cyan-rgb), .55);
-      color: #DFF9FF;
+    /* === Taller screens: bring back the call and the note === */
+    @media (min-height: 740px) {
+      .sub { display: block; }
+      .home-note { display: block; }
+      .awning { border-top-width: 5px; }
     }
 
-    .parent-open:active {
-      transform: translateY(1px);
+    /* === Tablet === */
+    @media (min-width: 641px) and (min-height: 600px) {
+      :root {
+        --fs-name: clamp(18px, calc(var(--vh) * 2.4), 27px);
+        --fs-small: clamp(12px, calc(var(--vh) * 1.5), 16px);
+      }
+
+      .wrap {
+        padding-left: calc(20px + env(safe-area-inset-left));
+        padding-right: calc(20px + env(safe-area-inset-right));
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+
+      .awning {
+        margin-left: calc(-20px - env(safe-area-inset-left));
+        margin-right: calc(-20px - env(safe-area-inset-right));
+      }
+
+      .grid { column-gap: 16px; }
+      .card { padding: 6px 6px 0; border-radius: 12px; box-shadow: 0 4px 0 var(--edge); }
+      .parent-open { min-height: 40px; font-size: 14px; }
+      .home-note { font-size: 14px; }
+    }
+
+    /* === Wide screens: four boxes in a row === */
+    @media (orientation: landscape) and (min-width: 560px) {
+      :root {
+        --fs-name: clamp(14px, min(2.15vw, calc(var(--vh) * 4.6)), 30px);
+        --fs-small: clamp(10.5px, min(1.5vw, calc(var(--vh) * 2.6)), 16px);
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 1240px;
+      }
+    }
+
+    /* === Phone on its side: sign and names share one line === */
+    @media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+      .top {
+        flex-direction: row;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      header { flex: 0 0 auto; }
+      .logo { height: 34px; padding: 6px 12px; }
+      .logo svg { width: 209px; }
+      footer { padding-top: 0; }
+      .parent-open { min-height: 28px; }
     }
 
     /* === Player modal === */
-    .pp-modal {
+    .pp-modal,
+    .pm {
       position: fixed;
       inset: 0;
-      z-index: 70;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(4, 10, 24, .62);
-      -webkit-backdrop-filter: blur(5px);
-      backdrop-filter: blur(5px);
+      padding: 14px;
+      background: rgba(60, 38, 18, .55);
     }
 
-    .pp-modal.open {
+    .pp-modal { z-index: 70; }
+    .pm { z-index: 60; }
+
+    .pp-modal.open,
+    .pm.open {
       display: flex;
     }
 
@@ -591,24 +539,23 @@
       overflow: auto;
       padding: 20px 16px 16px;
       text-align: center;
-      color: var(--ink);
-      border-radius: var(--r-box);
-      border: 1px solid rgba(var(--cyan-rgb), .28);
-      background: linear-gradient(180deg, #17254A, #0D1730);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .10);
+      border-radius: 12px;
+      border: 4px solid var(--red);
+      background: var(--box);
     }
 
     .pp-box h2 {
-      margin: 0 0 4px;
-      font-size: clamp(15px, 4.2vw, 19px);
-      color: #F3FAFF;
+      margin: 0 0 6px;
+      font-family: var(--round);
+      font-weight: 400;
+      font-size: 20px;
     }
 
     .pp-box .lead {
       margin: 0 0 12px;
-      font-size: clamp(10.5px, 2.8vw, 12.5px);
-      font-weight: 800;
-      line-height: 1.5;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.6;
       color: var(--ink-soft);
     }
 
@@ -616,58 +563,50 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin: 0 auto 12px;
+      max-width: 232px;
     }
 
     .pp-ics button {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid var(--line-strong);
-      background: rgba(255, 255, 255, .06);
-      font-size: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: var(--paper);
+      font-size: 25px;
       line-height: 1;
-      font-family: inherit;
-      cursor: pointer;
     }
 
     .pp-ics button.on {
-      border-color: var(--cyan);
-      background: rgba(var(--cyan-rgb), .18);
-      box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), .16), 0 0 14px rgba(var(--cyan-rgb), .35);
+      border: 3px solid var(--red);
+      background: #FFF;
     }
 
     .pp-input {
       width: 100%;
-      min-height: 46px;
-      padding: 11px 14px;
-      border-radius: 16px;
-      border: 1.5px solid var(--line-strong);
-      background: rgba(255, 255, 255, .07);
+      min-height: 50px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: #FFF;
       color: var(--ink);
       font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
       text-align: center;
     }
 
     .pp-input::placeholder {
-      color: #7E92B6;
-    }
-
-    .pp-input:focus {
-      outline: 2px solid rgba(var(--cyan-rgb), .65);
-      outline-offset: 1px;
-      border-color: var(--cyan);
+      color: #8A8474;
     }
 
     .pp-err {
       margin: 6px 0 0;
-      min-height: 1.2em;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #FF93A8;
+      min-height: 1.3em;
+      font-size: 13px;
+      font-weight: 700;
+      color: #B3261E;
     }
 
     .pp-btns {
@@ -678,60 +617,41 @@
 
     .pp-btns button {
       flex: 1;
-      min-height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, .06);
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 14px;
-      color: #CFE0FA;
-      cursor: pointer;
+      min-height: 50px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: var(--box);
+      color: var(--ink);
+      font-family: var(--round);
+      font-size: 16px;
     }
 
     .pp-btns button.save {
-      border-color: rgba(var(--cyan-rgb), .7);
-      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .38), rgba(26, 168, 214, .38));
-      color: #F2FDFF;
-      box-shadow: 0 3px 0 rgba(10, 92, 122, .95);
+      border-color: var(--red);
+      background: var(--red);
+      color: #FFF;
     }
 
-    .pp-btns button.save:active {
+    .pp-btns button:active,
+    .pm-btn:active,
+    .pm-x:active,
+    .pp-pill:active,
+    .pp-add:active,
+    .parent-open:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 rgba(10, 92, 122, .95);
     }
 
     /* === Parent panel === */
-    .pm {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      background: rgba(4, 10, 24, .62);
-      -webkit-backdrop-filter: blur(5px);
-      backdrop-filter: blur(5px);
-    }
-
-    .pm.open {
-      display: flex;
-    }
-
     .pm-card {
-      position: relative;
       width: 100%;
       max-width: 540px;
       max-height: 90vh;
       max-height: 90svh;
       display: flex;
       flex-direction: column;
-      border-radius: var(--r-box);
-      border: 1px solid rgba(var(--cyan-rgb), .24);
-      background: linear-gradient(180deg, #17254A, #0D1730);
-      color: var(--ink);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .10);
+      border-radius: 12px;
+      border: 3px solid var(--ink);
+      background: var(--box);
       font-size: 13px;
       line-height: 1.55;
     }
@@ -741,31 +661,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 14px 16px 10px;
+      padding: 12px 16px 10px;
       border-bottom: 1px solid var(--line);
     }
 
     .pm-head h2 {
       margin: 0;
       font-size: 16px;
-      letter-spacing: .02em;
-      color: #F3FAFF;
     }
 
     .pm-x {
       flex: 0 0 auto;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, .06);
-      color: #CFE0FA;
-      border-radius: var(--r-pill);
+      min-height: 40px;
       padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--box);
+      color: var(--ink);
       font: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .pm-x:active {
-      transform: translateY(1px);
+      font-weight: 700;
     }
 
     .pm-body {
@@ -776,12 +690,12 @@
 
     .pm-lead {
       margin: 0 0 10px;
-      color: var(--ink-mute);
+      color: var(--ink-soft);
       font-size: 12px;
     }
 
     .pm-app {
-      border-top: 1px dashed var(--line);
+      border-top: 1px dashed var(--edge);
       padding: 10px 0 8px;
     }
 
@@ -797,19 +711,15 @@
       flex-wrap: wrap;
       margin: 0 0 6px;
       font-size: 13.5px;
-      font-weight: 800;
-      color: #E8F1FF;
+      font-weight: 700;
     }
 
     .pm-app h3 .pm-tot {
       margin-left: auto;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #9FE8FF;
-      background: rgba(var(--cyan-rgb), .12);
-      border: 1px solid rgba(var(--cyan-rgb), .22);
-      border-radius: var(--r-pill);
       padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--paper);
+      font-size: 11.5px;
       white-space: nowrap;
     }
 
@@ -828,20 +738,18 @@
     }
 
     .pm-ul li b {
-      font-weight: 800;
-      color: #E8F1FF;
       white-space: nowrap;
     }
 
     .pm-ul li span {
       margin-left: auto;
-      color: #A5B6D6;
+      color: var(--ink-soft);
       text-align: right;
     }
 
     .pm-empty {
       margin: 2px 0;
-      color: #7E92B4;
+      color: var(--ink-soft);
       font-size: 12px;
     }
 
@@ -859,12 +767,12 @@
     .pm-btn {
       flex: 1 1 46%;
       min-height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, .06);
-      color: #CFE0FA;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      background: var(--box);
+      color: var(--ink);
       font: inherit;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px;
       display: inline-flex;
       align-items: center;
@@ -874,14 +782,8 @@
     }
 
     .pm-btn.primary {
-      border-color: rgba(var(--cyan-rgb), .7);
-      background: linear-gradient(180deg, rgba(var(--cyan-rgb), .38), rgba(26, 168, 214, .38));
-      color: #F2FDFF;
-      box-shadow: 0 3px 0 rgba(10, 92, 122, .95);
-    }
-
-    .pm-btn:active {
-      transform: translateY(1px);
+      background: var(--ink);
+      color: #FFF;
     }
 
     .pm-msg {
@@ -889,21 +791,20 @@
       min-height: 1.4em;
       font-size: 12.5px;
       font-weight: 700;
-      color: #6FE3B0;
+      color: #23694E;
     }
 
     .pm-msg.err {
-      color: #FF93A8;
+      color: #B3261E;
     }
 
     .pm-confirm {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(255, 196, 77, .10);
-      border: 1px solid rgba(255, 196, 77, .35);
+      border-radius: 8px;
+      background: #FDF1CF;
+      border: 1.5px solid var(--mustard);
       font-size: 12.5px;
-      color: #FFE3A6;
     }
 
     .pm-confirm p {
@@ -917,195 +818,7 @@
     .pm-warn {
       margin: 8px 0 0;
       font-size: 11.5px;
-      color: #8798B8;
-    }
-
-    /* === Responsive: compact height (non-phone) === */
-    @media (max-height: 700px) and (min-width: 641px) {
-      :root {
-        --fs-logo: clamp(17px, 3.4vh, 26px);
-        --fs-q: 10px;
-      }
-
-      .sub,
-      .home-note {
-        display: none;
-      }
-
-      .pp {
-        padding: 3px 8px 4px;
-      }
-
-      .parent-open {
-        min-height: 26px;
-        padding: .3em .8em;
-      }
-    }
-
-    /* === Responsive: landscape tablet === */
-    @media (orientation: landscape) and (min-width: 900px) {
-      :root {
-        --fs-logo: clamp(22px, 4vh, 34px);
-        --fs-sub: clamp(10px, 1.7vh, 14px);
-        --fs-ico: clamp(21px, 4.4vh, 46px);
-        --fs-name: clamp(14px, 2.9vh, 24px);
-        --fs-desc: clamp(9.5px, 1.8vh, 13px);
-        --fs-ptxt: clamp(8.5px, 1.5vh, 12px);
-        --ico-size: clamp(40px, 8vh, 84px);
-      }
-
-      .wrap {
-        max-width: 1000px;
-      }
-
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    /* === Responsive: phone portrait (scroll) === */
-    @media (max-width: 640px) {
-      :root {
-        --fs-logo: clamp(20px, 6.8vw, 38px);
-        --fs-sub: clamp(11px, 3vw, 15px);
-        --fs-q: clamp(11.5px, 3.1vw, 14px);
-        --fs-add: clamp(11px, 2.9vw, 13px);
-        --fs-pill: clamp(11.5px, 3vw, 14px);
-        --fs-name: clamp(13.5px, 4vw, 19px);
-        --fs-desc: clamp(9.5px, 2.65vw, 12.5px);
-        --fs-ptxt: clamp(9px, 2.45vw, 11.5px);
-        --fs-note: clamp(10px, 2.75vw, 12.5px);
-        --fs-parent: clamp(10px, 2.75vw, 12.5px);
-        --fs-ico: clamp(23px, 6.4vw, 32px);
-        --ico-size: clamp(44px, 12.2vw, 62px);
-        --pbar-h: 5px;
-        --pill-h: 34px;
-        --add-h: 34px;
-        --parent-h: 34px;
-        --gap-card: 10px;
-        --pad-card-y: 14px;
-        --pad-card-x: 7px;
-        --r-card: 20px;
-      }
-
-      html {
-        height: auto;
-      }
-
-      html,
-      body {
-        height: auto;
-      }
-
-      html:has(body.lock) {
-        overflow: hidden;
-      }
-
-      body {
-        min-height: 100vh;
-        min-height: 100dvh;
-        overflow-x: hidden;
-        overflow-y: auto;
-        padding:
-          calc(8px + env(safe-area-inset-top))
-          calc(12px + env(safe-area-inset-right))
-          calc(18px + env(safe-area-inset-bottom))
-          calc(12px + env(safe-area-inset-left));
-        background-attachment: scroll;
-      }
-
-      .wrap {
-        height: auto;
-        max-width: 520px;
-        justify-content: flex-start;
-        gap: 12px;
-        padding: 2px 0 4px;
-      }
-
-      header {
-        padding-top: 2px;
-      }
-
-      .pp {
-        padding: 8px 10px 10px;
-        gap: 6px;
-      }
-
-      .pp-pill {
-        max-width: 160px;
-        padding: 5px 13px;
-      }
-
-      .grid {
-        flex: 0 0 auto;
-        grid-auto-rows: auto;
-      }
-
-      .card {
-        height: auto;
-        min-height: 0;
-        overflow: visible;
-        gap: 5px;
-        padding: var(--pad-card-y) var(--pad-card-x) 12px;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, .18),
-          0 4px 0 rgba(var(--ac), .34),
-          0 10px 18px var(--shadow);
-      }
-
-      .card:active {
-        transform: translateY(4px) scale(.985);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, .18),
-          0 1px 0 rgba(var(--ac), .34),
-          0 4px 8px var(--shadow);
-      }
-
-      .prog {
-        margin-top: 2px;
-      }
-
-      footer {
-        gap: 8px;
-        padding: 2px 0 0;
-      }
-
-      .home-note {
-        padding: 6px 12px;
-      }
-
-      .parent-open {
-        padding: 6px 14px;
-      }
-    }
-
-    /* === Responsive: tiny phone === */
-    @media (max-width: 344px) {
-      :root {
-        --fs-logo: 19px;
-        --fs-name: 12.5px;
-        --fs-desc: 9px;
-        --fs-ptxt: 8.5px;
-        --fs-ico: 20px;
-        --ico-size: 38px;
-        --gap-card: 8px;
-        --pad-card-x: 4px;
-      }
-
-      body {
-        padding-left: 8px;
-        padding-right: 8px;
-      }
-
-      .card {
-        border-radius: 16px;
-        padding: 12px 4px 10px;
-        gap: 4px;
-      }
-
-      .home-note {
-        display: none;
-      }
+      color: var(--ink-soft);
     }
 
     /* === Motion === */
@@ -1121,100 +834,116 @@
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1 class="logo">
-        <span class="party" aria-hidden="true">🎉</span>
-        <span class="logo-txt">わくわく ゲームパーク</span>
-      </h1>
-      <p class="sub">すきな ゲームを タップしてね！</p>
-    </header>
+    <div class="awning" aria-hidden="true"></div>
 
-    <section class="pp" id="pp" aria-label="だれが あそぶ？">
-      <div class="pp-head">
-        <span class="pp-q"><span aria-hidden="true">👧</span> だれが あそぶ？</span>
-        <button class="pp-add" id="ppAdd" type="button">＋ なまえを ついか</button>
-      </div>
-      <div class="pp-pills" id="ppPills"></div>
-    </section>
+    <div class="top">
+      <header>
+        <h1 class="logo"><svg viewBox="0 0 400 42" role="img" aria-label="わくわく ゲームパーク"><path d="M39.4 21.74Q39.4 26.38 37.5 29.28Q35.6 32.18 31.5 33.58Q27.4 34.98 20.72 34.98Q20.28 32.42 19.56 30.16Q18.84 27.9 18.04 26.46Q18.12 31.06 18.28 35.7H8.6Q8.52 33.66 8.44 29.42L4.08 34.5Q2.44 28.66 -0.24 25.02L8.56 17.9V17.86H3.08V8.86H8.84L9 5.02H19.08Q18.76 8.02 18.64 9.3Q21.8 7.58 25.76 7.58Q29.88 7.58 32.96 9.32Q36.04 11.06 37.72 14.26Q39.4 17.46 39.4 21.74ZM29.08 21.66Q29.08 18.54 27.88 17.06Q26.68 15.58 24.12 15.58Q20.96 15.58 18.16 18.22Q18.04 22.18 18.04 26.22Q22.92 26.22 25.2 25.88Q27.48 25.54 28.28 24.6Q29.08 23.66 29.08 21.66ZM44.76 22.58Q42.52 21.1 42.52 19.74Q42.52 18.74 43.8 17.78L45.2 16.82Q56.96 8.94 63.08 3.7Q67 4.66 70.02 5.3Q73.04 5.94 76.4 6.38Q68.08 11.94 56.64 18.98Q56.32 19.18 56.32 19.38Q56.32 19.62 56.72 19.86Q66.4 25.38 76.16 31.58Q73.64 32.5 71.5 33.62Q69.36 34.74 66.36 36.5L65.56 36.98Q63.04 34.98 55.78 30Q48.52 25.02 44.76 22.58ZM119.4 21.74Q119.4 26.38 117.5 29.28Q115.6 32.18 111.5 33.58Q107.4 34.98 100.72 34.98Q100.28 32.42 99.56 30.16Q98.84 27.9 98.04 26.46Q98.12 31.06 98.28 35.7H88.6Q88.52 33.66 88.44 29.42L84.08 34.5Q82.44 28.66 79.76 25.02L88.56 17.9V17.86H83.08V8.86H88.84L89 5.02H99.08Q98.76 8.02 98.64 9.3Q101.8 7.58 105.76 7.58Q109.88 7.58 112.96 9.32Q116.04 11.06 117.72 14.26Q119.4 17.46 119.4 21.74ZM109.08 21.66Q109.08 18.54 107.88 17.06Q106.68 15.58 104.12 15.58Q100.96 15.58 98.16 18.22Q98.04 22.18 98.04 26.22Q102.92 26.22 105.2 25.88Q107.48 25.54 108.28 24.6Q109.08 23.66 109.08 21.66ZM124.76 22.58Q122.52 21.1 122.52 19.74Q122.52 18.74 123.8 17.78L125.2 16.82Q136.96 8.94 143.08 3.7Q147 4.66 150.02 5.3Q153.04 5.94 156.4 6.38Q148.08 11.94 136.64 18.98Q136.32 19.18 136.32 19.38Q136.32 19.62 136.72 19.86Q146.4 25.38 156.16 31.58Q153.64 32.5 151.5 33.62Q149.36 34.74 146.36 36.5L145.56 36.98Q143.04 34.98 135.78 30Q128.52 25.02 124.76 22.58ZM195.28 6.34Q194.56 3.94 192.96 1.1L196.2 0.26Q197.72 2.66 198.56 5.46ZM191 7.46Q190.28 5.06 188.68 2.22L191.92 1.38Q193.4 3.7 194.32 6.58ZM199.8 7.98Q199 13.06 199 16.98H196.72Q195.8 21.06 193.84 24.46Q191.88 27.86 189 30.18Q186.72 32.06 183.84 33.22Q180.96 34.38 176.66 35.08Q172.36 35.78 165.72 36.14Q164.44 32.54 163.36 30.3Q162.28 28.06 160.92 26.26Q162.64 26.34 165.6 26.34Q163.44 22.94 159.64 19.66Q163.76 17.3 165.92 13.66Q168.08 10.02 168.52 4.78H179.76Q179.48 6.38 179.16 7.98ZM185.88 16.98H175.88L175.28 18.02Q172.76 22.42 168.6 26.3Q173.16 26.14 175.98 25.44Q178.8 24.74 180.76 23.42Q182.44 22.26 183.82 20.6Q185.2 18.94 185.88 16.98ZM237.56 25.46H202.88V16.1H237.56ZM270.12 35.7Q269.76 34.22 269.48 33.26Q262.56 34.42 255.84 35Q249.12 35.58 241.96 35.82L241.88 34.98Q241.56 31.94 241.26 29.9Q240.96 27.86 240.32 25.94H244.2Q248.2 15.3 250.6 4.94L261.52 6.5Q260.6 9.06 259.94 11.02Q259.28 12.98 258.84 14.3Q256.56 21.18 254.92 25.66Q261.6 25.3 266.56 24.54Q264.56 19.78 261.64 14.62L271.2 11.54Q274.36 17.34 276.44 22.26Q278.52 27.18 279.92 32.3Q277.36 32.94 275.12 33.74Q272.88 34.54 270.12 35.7ZM320.04 30.94 309.52 35.34Q308.6 32.26 308.48 31.9Q306.12 23.94 304.36 18.72Q302.6 13.5 299.76 6.82L308.4 6.46Q308.28 5.98 308.28 5.42Q308.28 4.02 308.98 2.8Q309.68 1.58 310.9 0.88Q312.12 0.18 313.52 0.18Q314.92 0.18 316.14 0.88Q317.36 1.58 318.06 2.8Q318.76 4.02 318.76 5.42Q318.76 6.86 318.06 8.08Q317.36 9.3 316.14 10Q314.92 10.7 313.52 10.7Q312.8 10.7 312.28 10.54Q314.76 16.46 316.42 20.78Q318.08 25.1 320.04 30.94ZM310.64 5.42Q310.64 6.62 311.48 7.48Q312.32 8.34 313.52 8.34Q314.72 8.34 315.56 7.48Q316.4 6.62 316.4 5.42Q316.4 4.26 315.56 3.4Q314.72 2.54 313.52 2.54Q312.32 2.54 311.48 3.4Q310.64 4.26 310.64 5.42ZM287.48 7.34 298.24 6.9Q297.84 15.74 295.54 22.42Q293.24 29.1 288.52 35.5Q285.84 33.42 283.64 32.06Q281.44 30.7 278.36 29.46Q283.08 25.22 285.24 19.9Q287.4 14.58 287.48 7.34ZM357.56 25.46H322.88V16.1H357.56ZM394.84 7.34 399.6 15.78Q397 21.62 393.66 25.54Q390.32 29.46 384.88 31.98Q382.52 33.06 377.94 34.1Q373.36 35.14 367.44 35.74Q365.76 30.62 361.68 25.98Q364.24 25.9 365.52 25.82Q361.92 22.06 359.08 20.1Q367.4 15.02 368.24 4.78H378.68Q378.52 5.66 378.12 7.34ZM387.16 16.42H375.2Q372.64 22.26 369.28 25.58Q372.92 25.26 375.62 24.66Q378.32 24.06 380.36 23.02Q382.6 21.94 384.22 20.34Q385.84 18.74 387.16 16.42Z" fill="#FFF3D2"/></svg></h1>
+        <p class="sub">ひとつ えらんで あけてみよう</p>
+      </header>
+
+      <section class="pp" id="pp" aria-label="だれが あそぶ？">
+        <span class="pp-q">だれ？</span>
+        <div class="pp-pills" id="ppPills"></div>
+        <button class="pp-add" id="ppAdd" type="button" aria-label="なまえを ついか">＋<span class="pp-long"> なまえを ついか</span></button>
+      </section>
+    </div>
 
     <main class="grid">
-      <a class="card c-kokugo" href="kokugo.html" aria-label="こくご クイズで あそぶ">
-        <span class="ico" aria-hidden="true">📚</span>
-        <span class="name"><span class="w">こくご</span> <span class="w">クイズ</span></span>
-        <span class="desc"><span class="w">3もん</span> <span class="w">クリアで</span> <span class="w">ガチャ！</span></span>
+      <a class="card c-kokugo" style="--rb:#C8372D" href="kokugo.html" aria-label="こくご クイズで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="200" rx="0" fill="#EDB548"/><path d="M160 100L420 100L417 141ZM160 100L407 180L392 218ZM160 100L370 253L344 284ZM160 100L313 310L278 332ZM160 100L240 347L201 357ZM160 100L160 360L119 357ZM160 100L80 347L42 332ZM160 100L7 310L-24 284ZM160 100L-50 253L-72 218ZM160 100L-87 180L-97 141ZM160 100L-100 100L-97 59ZM160 100L-87 20L-72 -18ZM160 100L-50 -53L-24 -84ZM160 100L7 -110L42 -132ZM160 100L80 -147L119 -157ZM160 100L160 -160L201 -157ZM160 100L240 -147L278 -132ZM160 100L313 -110L344 -84ZM160 100L370 -53L392 -18ZM160 100L407 20L417 59Z" fill="#F2C262" /></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#C8372D" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><rect x="16" y="112" width="86" height="16" rx="3" fill="#2E6E8E"/><rect x="20" y="115" width="82" height="10" rx="2" fill="#FFF7E6"/><rect x="16" y="112" width="12" height="16" rx="3" fill="#24566F"/><rect x="22" y="97" width="78" height="15" rx="3" fill="#F2B33D"/><rect x="26" y="100" width="74" height="9" rx="2" fill="#FFF7E6"/><rect x="22" y="97" width="12" height="15" rx="3" fill="#C98A1C"/><g transform="translate(29 19) scale(1)"><rect x="0" y="0" width="62" height="78" rx="5" fill="#D9452F"/><rect x="0" y="0" width="9" height="78" rx="4" fill="#A93220"/><rect x="17" y="12" width="37" height="40" rx="4" fill="#FFF4DC"/><path d="M40.58 45.08Q39.65 45.29 38.77 44.89Q37.89 44.49 37.64 43.56Q37.39 42.66 37.89 41.85Q38.38 41.05 39.28 40.8Q41.67 40.09 42.78 38.81Q43.9 37.54 43.9 35.47Q43.9 34.01 43.08 32.89Q42.26 31.78 40.61 31.19Q40.12 33.39 39.17 35.37Q38.23 37.36 36.96 39Q37.02 39.09 37.08 39.19Q37.14 39.28 37.17 39.37Q37.7 40.15 37.53 41.09Q37.36 42.04 36.55 42.57Q35.87 43 35.07 42.91Q34.26 42.81 33.7 42.26Q32.28 43.31 30.76 43.9Q29.24 44.49 27.69 44.49Q25.3 44.49 23.81 43.19Q22.32 41.88 22.32 38.91Q22.32 36.58 23.32 34.57Q24.31 32.55 26.03 30.97Q27.75 29.39 29.89 28.34Q29.89 26.94 29.98 25.45Q27.41 25.61 25.24 25.55Q24.34 25.55 23.72 24.85Q23.1 24.15 23.13 23.25Q23.19 22.32 23.88 21.72Q24.56 21.11 25.46 21.14Q26.63 21.18 27.89 21.15Q29.14 21.11 30.45 21.08Q30.54 20.52 30.65 19.98Q30.76 19.44 30.88 18.88Q31.07 17.95 31.84 17.43Q32.62 16.9 33.55 17.11Q34.51 17.3 35 18.11Q35.5 18.91 35.28 19.84Q35.25 20.06 35.21 20.28Q35.16 20.49 35.1 20.74Q36.27 20.62 37.38 20.48Q38.48 20.34 39.44 20.21Q40.34 20.06 41.1 20.57Q41.86 21.08 42.01 21.98Q42.16 22.88 41.64 23.66Q41.11 24.43 40.21 24.55Q37.58 24.93 34.41 25.18Q34.38 25.61 34.35 26.03Q34.32 26.45 34.29 26.88Q35.75 26.6 37.24 26.6Q40.89 26.6 43.36 27.73Q45.82 28.86 47.08 30.86Q48.33 32.86 48.33 35.47Q48.33 39.16 46.47 41.67Q44.61 44.18 40.58 45.08ZM28.12 40.21Q28.93 40.21 29.86 39.75Q30.79 39.28 31.72 38.47Q31.22 37.2 30.87 35.78Q30.51 34.35 30.26 32.83Q28.62 33.98 27.66 35.56Q26.7 37.14 26.7 38.78Q26.73 39.65 27.04 39.93Q27.35 40.21 28.12 40.21ZM34.94 34.32Q35.9 32.62 36.4 30.72Q35.87 30.76 35.36 30.83Q34.85 30.91 34.35 31.03Q34.45 31.9 34.59 32.71Q34.73 33.51 34.94 34.32Z" fill="#D9452F"/><rect x="24" y="61" width="23" height="4" rx="2" fill="#FFD9A0"/></g><g class="mv m-wig"><g transform="translate(136 41) rotate(13)"><rect x="-5.5" y="0" width="11" height="74" rx="0" fill="#F2B33D"/><rect x="-1.8" y="0" width="3.6" height="74" rx="0" fill="#FFD67A"/><path d="M-5.5 74L0 88L5.5 74Z" fill="#F9DDB2" /><path d="M-1.9 83.2L0 88L1.9 83.2Z" fill="#2B2A33" /><rect x="-5.5" y="-13" width="11" height="9" rx="3" fill="#EF8D8D"/><rect x="-5.5" y="-5" width="11" height="6" rx="0" fill="#C9CED6"/></g></g></g></g></svg>
+          <span class="verb">よむ</span>
+        </span>
+        <span class="name">こくご クイズ</span>
         <span class="prog" data-app="kokugo" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-sansu" href="sansu.html" aria-label="さんすう ボードで あそぶ">
-        <span class="ico" aria-hidden="true">🔢</span>
-        <span class="name"><span class="w">さんすう</span> <span class="w">ボード</span></span>
-        <span class="desc"><span class="w">あなを</span> <span class="w">うめて</span> <span class="w">👑 ゲット！</span></span>
+      <a class="card c-sansu" style="--rb:#C8372D" href="sansu.html" aria-label="さんすう ボードで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p-sansu" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h18v18H0zM18 18h18v18H18z" fill="#325A88"/></pattern></defs><rect x="0" y="0" width="320" height="200" rx="0" fill="#2B527F"/><rect x="0" y="0" width="320" height="200" rx="0" fill="url(#p-sansu)"/></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#C8372D" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><rect x="24" y="16" width="112" height="112" rx="12" fill="#C98B4B"/><rect x="30" y="22" width="100" height="100" rx="8" fill="#A56C33"/><rect x="33" y="27" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="33" y="25" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M50.27 30.94Q50.77 30.94 51.15 31.31Q51.52 31.69 51.52 32.19V45.75Q51.52 46.25 51.15 46.63Q50.77 47 50.27 47H48.15Q47.65 47 47.27 46.63Q46.9 46.25 46.9 45.75V35.78H46.88L43.75 37.94Q43.42 38.16 43.07 37.97Q42.72 37.78 42.72 37.39V35.05Q42.72 33.8 43.75 33.1L45.87 31.64Q46.88 30.94 48.15 30.94Z" fill="#D9452F"/><rect x="65" y="27" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="65" y="25" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M84.58 43.48Q85.08 43.48 85.46 43.85Q85.83 44.23 85.83 44.73V45.75Q85.83 46.25 85.46 46.63Q85.08 47 84.58 47H75.64Q75.14 47 74.76 46.63Q74.39 46.25 74.39 45.75V44.73Q74.39 43.5 75.38 42.73Q79.01 39.96 80.11 38.63Q81.21 37.3 81.21 36Q81.21 34.35 79.34 34.35Q78.02 34.35 75.91 35.1Q75.47 35.25 75.09 35Q74.72 34.75 74.72 34.31V32.85Q74.72 32.28 75.05 31.83Q75.38 31.38 75.91 31.25Q78.06 30.72 80 30.72Q82.75 30.72 84.23 32.01Q85.72 33.29 85.72 35.56Q85.72 37.36 84.59 38.99Q83.45 40.62 80.13 43.41Q80.11 43.44 80.11 43.46Q80.11 43.48 80.13 43.48Z" fill="#2F62B5"/><rect x="97" y="27" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="97" y="25" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M113.54 37.54Q115.34 37.54 116.48 38.74Q117.61 39.94 117.61 41.94Q117.61 44.51 116.03 45.87Q114.44 47.22 111.45 47.22Q109.56 47.22 107.62 46.78Q107.07 46.67 106.73 46.22Q106.39 45.77 106.39 45.2V43.96Q106.39 43.5 106.76 43.25Q107.14 43 107.58 43.13Q109.51 43.74 111.01 43.74Q112.13 43.74 112.73 43.29Q113.32 42.84 113.32 42.05Q113.32 41.13 112.6 40.77Q111.89 40.42 109.73 40.4Q109.23 40.4 108.85 40.03Q108.48 39.65 108.48 39.15V38.79Q108.48 37.54 109.45 36.75L112.2 34.53Q112.22 34.5 112.22 34.48Q112.22 34.46 112.2 34.46H107.53Q107.03 34.46 106.65 34.09Q106.28 33.71 106.28 33.21V32.19Q106.28 31.69 106.65 31.31Q107.03 30.94 107.53 30.94H116.14Q116.64 30.94 117.02 31.31Q117.39 31.69 117.39 32.19V33.21Q117.39 34.48 116.4 35.21L113.34 37.47Q113.32 37.5 113.32 37.52Q113.32 37.54 113.34 37.54Z" fill="#2E8B62"/><rect x="33" y="59" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="33" y="57" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M48 72.53V68.02Q48 68 47.98 68Q47.93 68 47.93 68.02L44.72 72.66L44.7 72.69V72.71Q44.7 72.73 44.72 72.73H47.8Q48 72.73 48 72.53ZM53.13 72.73Q53.63 72.73 54.01 73.1Q54.38 73.48 54.38 73.98V74.89Q54.38 75.39 54.01 75.77Q53.63 76.14 53.13 76.14H52.36Q52.18 76.14 52.18 76.34V77.75Q52.18 78.25 51.81 78.63Q51.43 79 50.93 79H49.25Q48.75 79 48.37 78.63Q48 78.25 48 77.75V76.34Q48 76.14 47.8 76.14H42.21Q41.71 76.14 41.33 75.77Q40.96 75.39 40.96 74.89V73.98Q40.96 72.75 41.69 71.72L47.27 63.95Q48 62.94 49.25 62.94H50.93Q51.43 62.94 51.81 63.31Q52.18 63.69 52.18 64.19V72.53Q52.18 72.73 52.36 72.73Z" fill="#D9452F"/><rect x="65" y="57" width="30" height="30" rx="6" fill="#7E4F22"/><rect x="97" y="59" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="97" y="57" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M112 76.14Q113.03 76.14 113.62 75.49Q114.2 74.84 114.2 73.61Q114.2 71.08 112 71.08Q110.97 71.08 110.38 71.74Q109.8 72.4 109.8 73.61Q109.8 74.8 110.41 75.47Q111.01 76.14 112 76.14ZM112.88 68.22Q115.56 68.22 116.97 69.56Q118.38 70.9 118.38 73.5Q118.38 76.18 116.69 77.7Q114.99 79.22 112 79.22Q108.99 79.22 107.3 77.38Q105.62 75.55 105.62 71.96Q105.62 67.36 107.53 65.04Q109.45 62.72 112.99 62.72Q114.2 62.72 115.45 62.92Q115.98 63.01 116.31 63.44Q116.64 63.86 116.64 64.41V65.21Q116.64 65.65 116.28 65.92Q115.92 66.2 115.48 66.09Q114.29 65.8 113.21 65.8Q110.22 65.8 109.78 68.95Q109.78 68.99 109.8 68.99H109.84Q111.1 68.22 112.88 68.22Z" fill="#2E8B62"/><rect x="33" y="91" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="33" y="89" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M52.58 94.94Q53.08 94.94 53.46 95.31Q53.83 95.69 53.83 96.19V97.21Q53.83 98.44 53.21 99.54Q50.62 104.05 48.53 109.83Q48.33 110.36 47.87 110.68Q47.41 111 46.86 111H44.63Q44.19 111 43.93 110.63Q43.67 110.25 43.84 109.83Q46.28 103.85 49.63 98.61Q49.65 98.59 49.65 98.5Q49.65 98.46 49.58 98.46H43.42Q42.92 98.46 42.54 98.09Q42.17 97.71 42.17 97.21V96.19Q42.17 95.69 42.54 95.31Q42.92 94.94 43.42 94.94Z" fill="#D9452F"/><rect x="65" y="91" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="65" y="89" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M82.31 106.38Q82.31 105.65 81.85 105.25Q81.39 104.84 79.67 104.22Q79.47 104.16 79.32 104.25Q78.35 104.8 78.02 105.26Q77.69 105.72 77.69 106.38Q77.69 107.15 78.36 107.7Q79.03 108.25 80 108.25Q80.97 108.25 81.64 107.7Q82.31 107.15 82.31 106.38ZM78.02 99.34Q78.02 99.93 78.44 100.35Q78.86 100.77 80.04 101.21Q80.18 101.28 80.37 101.19Q81.32 100.73 81.65 100.32Q81.98 99.91 81.98 99.34Q81.98 98.64 81.43 98.16Q80.88 97.69 80 97.69Q79.12 97.69 78.57 98.16Q78.02 98.64 78.02 99.34ZM83.48 102.4Q86.6 103.78 86.6 106.6Q86.6 108.71 84.86 109.97Q83.12 111.22 80 111.22Q76.88 111.22 75.14 109.97Q73.4 108.71 73.4 106.6Q73.4 105.48 74.06 104.6Q74.72 103.72 76.33 102.9Q76.35 102.9 76.35 102.88Q76.35 102.84 76.33 102.84Q73.84 101.3 73.84 98.9Q73.84 97.1 75.48 95.91Q77.12 94.72 80 94.72Q82.88 94.72 84.52 95.91Q86.16 97.1 86.16 98.9Q86.16 100.86 83.45 102.33Q83.43 102.33 83.43 102.35Q83.43 102.4 83.48 102.4Z" fill="#2F62B5"/><rect x="97" y="91" width="30" height="30" rx="6" fill="#D9BD8C"/><rect x="97" y="89" width="30" height="28" rx="6" fill="#FFF4DC"/><path d="M114.2 100.11Q114.2 99.05 113.59 98.43Q112.99 97.8 112 97.8Q110.97 97.8 110.38 98.42Q109.8 99.03 109.8 100.11Q109.8 102.86 112 102.86Q114.2 102.86 114.2 100.11ZM112 94.72Q115.01 94.72 116.7 96.52Q118.38 98.33 118.38 101.76Q118.38 111.22 111.01 111.22Q109.89 111.22 108.35 111Q107.82 110.91 107.48 110.49Q107.14 110.08 107.14 109.53V108.73Q107.14 108.27 107.5 108Q107.86 107.72 108.33 107.83Q109.6 108.14 110.79 108.14Q114.02 108.14 114.22 104.99Q114.22 104.95 114.2 104.95H114.16Q112.9 105.72 111.12 105.72Q105.62 105.72 105.62 100.22Q105.62 97.69 107.31 96.2Q109.01 94.72 112 94.72Z" fill="#2E8B62"/><path d="M60 17L56 -1L69 7L80 -7L91 7L104 -1L100 17Z" fill="#FFC93C" stroke="#FFC93C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="9" r="3.4" fill="#D9452F"/><g class="mv m-hop"><g transform="translate(127 98) rotate(12) scale(.86)"><rect x="0" y="3" width="34" height="32" rx="7" fill="#C98A1C"/><rect x="0" y="0" width="34" height="32" rx="7" fill="#FFC93C"/><path d="M17.75 12.5Q20.62 12.5 22.19 14Q23.75 15.5 23.75 18.25Q23.75 21.5 21.77 23.12Q19.8 24.75 15.75 24.75Q14.12 24.75 12.25 24.43Q11.65 24.32 11.26 23.82Q10.88 23.32 10.88 22.7V21.43Q10.88 20.9 11.3 20.56Q11.72 20.23 12.25 20.35Q14.2 20.8 15.5 20.8Q18.88 20.8 18.88 18.25Q18.88 16.25 16.75 16.25Q16.5 16.25 16.15 16.35Q15.9 16.42 15.36 16.65Q14.82 16.88 14.4 17Q13.98 17.12 13.57 17.12H12.18Q11.6 17.12 11.2 16.7Q10.8 16.27 10.82 15.7L11.18 7.68Q11.2 7.07 11.64 6.66Q12.07 6.25 12.68 6.25H21.45Q22.02 6.25 22.45 6.67Q22.88 7.1 22.88 7.68V8.82Q22.88 9.4 22.45 9.82Q22.02 10.25 21.45 10.25H15.98Q15.75 10.25 15.75 10.45L15.62 12.85Q15.62 12.88 15.65 12.88H15.7Q16.8 12.5 17.75 12.5Z" fill="#2B2A33"/></g></g></g></g></svg>
+          <span class="verb">うめる</span>
+        </span>
+        <span class="name">さんすう ボード</span>
         <span class="prog" data-app="sansu" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-tashizan" href="tashizan.html" aria-label="たしざん くくで あそぶ">
-        <span class="ico" aria-hidden="true">🧮</span>
-        <span class="name"><span class="w">たしざん</span> <span class="w">くく</span></span>
-        <span class="desc"><span class="w">10を</span> <span class="w">こえて</span> <span class="w">🍒 さくらんぼ！</span></span>
+      <a class="card c-tashizan" style="--rb:#C8372D" href="tashizan.html" aria-label="たしざん くくで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p-tashizan" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.6" fill="#4B9074"/><circle cx="13.5" cy="13.5" r="2.6" fill="#4B9074"/></pattern></defs><rect x="0" y="0" width="320" height="200" rx="0" fill="#3C8467"/><rect x="0" y="0" width="320" height="200" rx="0" fill="url(#p-tashizan)"/></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#C8372D" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><g class="mv m-swing"><path d="M80 22Q64 50 50 74M80 22Q100 48 110 78" fill="none" stroke="#4D7A3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 23Q104 -4 134 13Q112 36 82 23Z" fill="#69A851" /><path d="M88 21Q108 10 126 14" fill="none" stroke="#4D7A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="98" r="30" fill="#D6263C"/><path d="M29 90Q32 78 42 76" fill="none" stroke="#F58C97" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M55.7 105.08Q56.55 105.08 57.18 105.71Q57.8 106.34 57.8 107.19V108.89Q57.8 109.74 57.18 110.37Q56.55 111 55.7 111H40.67Q39.82 111 39.19 110.37Q38.56 109.74 38.56 108.89V107.19Q38.56 105.12 40.23 103.82Q46.34 99.16 48.19 96.92Q50.03 94.68 50.03 92.5Q50.03 89.72 46.89 89.72Q44.67 89.72 41.12 90.98Q40.38 91.24 39.75 90.82Q39.12 90.39 39.12 89.65V87.21Q39.12 86.25 39.67 85.49Q40.23 84.73 41.12 84.51Q44.74 83.62 48 83.62Q52.62 83.62 55.12 85.78Q57.62 87.95 57.62 91.76Q57.62 94.79 55.71 97.53Q53.81 100.27 48.22 104.97Q48.19 105.01 48.19 105.04Q48.19 105.08 48.22 105.08Z" fill="#FFF4DC"/><circle cx="112" cy="99" r="29" fill="#D6263C"/><path d="M93 91Q96 79 106 77" fill="none" stroke="#F58C97" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M114.59 96.09Q117.62 96.09 119.53 98.11Q121.43 100.12 121.43 103.49Q121.43 107.82 118.77 110.09Q116.11 112.37 111.07 112.37Q107.89 112.37 104.64 111.63Q103.71 111.44 103.14 110.69Q102.56 109.93 102.56 108.97V106.89Q102.56 106.12 103.19 105.69Q103.82 105.27 104.56 105.49Q107.82 106.52 110.33 106.52Q112.22 106.52 113.22 105.77Q114.22 105.01 114.22 103.67Q114.22 102.12 113.02 101.53Q111.81 100.94 108.19 100.9Q107.34 100.9 106.71 100.27Q106.08 99.64 106.08 98.79V98.2Q106.08 96.09 107.71 94.76L112.33 91.02Q112.37 90.98 112.37 90.95Q112.37 90.91 112.33 90.91H104.49Q103.64 90.91 103.01 90.28Q102.38 89.65 102.38 88.8V87.1Q102.38 86.25 103.01 85.62Q103.64 84.99 104.49 84.99H118.96Q119.81 84.99 120.44 85.62Q121.06 86.25 121.06 87.1V88.8Q121.06 90.95 119.4 92.17L114.26 95.98Q114.22 96.02 114.22 96.05Q114.22 96.09 114.26 96.09Z" fill="#FFF4DC"/><circle cx="80" cy="21" r="17" fill="#FFF4DC"/><path d="M80.72 17.98Q83.48 17.98 84.98 19.42Q86.48 20.86 86.48 23.5Q86.48 26.62 84.58 28.18Q82.69 29.74 78.8 29.74Q77.24 29.74 75.44 29.43Q74.86 29.33 74.49 28.85Q74.12 28.37 74.12 27.77V26.55Q74.12 26.04 74.53 25.72Q74.94 25.4 75.44 25.52Q77.31 25.95 78.56 25.95Q81.8 25.95 81.8 23.5Q81.8 21.58 79.76 21.58Q79.52 21.58 79.18 21.68Q78.94 21.75 78.43 21.96Q77.91 22.18 77.5 22.3Q77.1 22.42 76.71 22.42H75.37Q74.82 22.42 74.43 22.01Q74.05 21.6 74.07 21.05L74.41 13.35Q74.43 12.77 74.85 12.38Q75.27 11.98 75.85 11.98H84.27Q84.82 11.98 85.23 12.39Q85.64 12.8 85.64 13.35V14.45Q85.64 15 85.23 15.41Q84.82 15.82 84.27 15.82H79.02Q78.8 15.82 78.8 16.01L78.68 18.32Q78.68 18.34 78.7 18.34H78.75Q79.81 17.98 80.72 17.98Z" fill="#D6263C"/></g></g></g></svg>
+          <span class="verb">たす</span>
+        </span>
+        <span class="name">たしざん くく</span>
         <span class="prog" data-app="tashizan" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-shiritori" href="shiritori.html" aria-label="しりとり ロボで あそぶ">
-        <span class="ico" aria-hidden="true">🤖</span>
-        <span class="name"><span class="w">しりとり</span> <span class="w">ロボ</span></span>
-        <span class="desc"><span class="w">かわいい</span> <span class="w">ロボと</span> <span class="w">ことばバトル！</span></span>
+      <a class="card c-shiritori" style="--rb:#1F3F66" href="shiritori.html" aria-label="しりとり ロボで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="200" rx="0" fill="#CF473D"/><path d="M160 100L420 100L417 141ZM160 100L407 180L392 218ZM160 100L370 253L344 284ZM160 100L313 310L278 332ZM160 100L240 347L201 357ZM160 100L160 360L119 357ZM160 100L80 347L42 332ZM160 100L7 310L-24 284ZM160 100L-50 253L-72 218ZM160 100L-87 180L-97 141ZM160 100L-100 100L-97 59ZM160 100L-87 20L-72 -18ZM160 100L-50 -53L-24 -84ZM160 100L7 -110L42 -132ZM160 100L80 -147L119 -157ZM160 100L160 -160L201 -157ZM160 100L240 -147L278 -132ZM160 100L313 -110L344 -84ZM160 100L370 -53L392 -18ZM160 100L407 20L417 59Z" fill="#D65A50" /></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#1F3F66" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><g class="mv m-nod"><rect x="33" y="116" width="20" height="12" rx="4" fill="#3F5E78"/><rect x="67" y="116" width="20" height="12" rx="4" fill="#3F5E78"/><rect x="26" y="82" width="68" height="38" rx="10" fill="#6FB7C9"/><rect x="12" y="86" width="14" height="26" rx="7" fill="#3F5E78"/><rect x="94" y="86" width="14" height="26" rx="7" fill="#3F5E78"/><circle cx="60" cy="101" r="8.5" fill="#FFC93C"/><circle cx="42" cy="101" r="3.4" fill="#D9452F"/><circle cx="78" cy="101" r="3.4" fill="#FFF4DC"/><rect x="57" y="18" width="6" height="16" rx="0" fill="#3F5E78"/><circle cx="60" cy="16" r="7" fill="#D9452F"/><rect x="18" y="30" width="84" height="52" rx="16" fill="#A9DDE4"/><rect x="27" y="39" width="66" height="33" rx="11" fill="#23374A"/><circle cx="46" cy="54" r="6" fill="#FFF4DC"/><circle cx="74" cy="54" r="6" fill="#FFF4DC"/><path d="M54 62Q60 67 66 62" fill="none" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 44L94 50L108 54Z" fill="#FFF" /><rect x="102" y="10" width="50" height="46" rx="14" fill="#FFF"/><path d="M125.5 45.92Q124.79 45.25 124.73 44.26Q124.66 43.26 125.34 42.56Q127.9 39.81 129.21 36.24Q130.52 32.67 130.52 28.48Q130.52 26.11 129.74 25.15Q128.95 24.19 127.64 24.19Q126.39 24.19 125.43 25.02Q124.47 25.86 124.02 27.78Q123.58 29.7 123.83 32.93Q123.93 33.89 123.35 34.62Q122.78 35.36 121.82 35.46Q120.86 35.55 120.15 34.98Q119.45 34.4 119.32 33.47Q119.06 31.68 119 29.63Q118.94 27.58 118.98 25.6Q119.03 23.62 119.16 21.94Q119.29 20.26 119.42 19.2Q119.54 18.21 120.28 17.6Q121.02 16.99 122.01 17.12Q123 17.25 123.58 17.95Q124.15 18.66 123.99 19.78Q123.96 20.1 123.85 20.86Q123.74 21.63 123.67 22.18Q124.02 21.44 124.68 20.82Q125.34 20.19 126.17 19.81Q127 19.42 127.83 19.42Q131.64 19.42 133.42 21.81Q135.19 24.19 135.19 28.48Q135.19 33.54 133.62 38.08Q132.06 42.62 128.92 45.79Q128.22 46.5 127.22 46.54Q126.23 46.59 125.5 45.92Z" fill="#2E8B62"/></g></g></g></svg>
+          <span class="verb">つなぐ</span>
+        </span>
+        <span class="name">しりとり ロボ</span>
         <span class="prog" data-app="shiritori" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-hyakunin" href="hyakunin.html?v=karuta1" aria-label="かるたびよりで ひゃくにんいっしゅを あそぶ">
-        <span class="ico" aria-hidden="true">🎋</span>
-        <span class="name"><span class="w">かるたびより</span></span>
-        <span class="desc"><span class="w">きいて</span> <span class="w">とろう！</span> <span class="w">ひゃくにんいっしゅ</span></span>
+      <a class="card c-hyakunin" style="--rb:#2F7A5C" href="hyakunin.html?v=karuta1" aria-label="かるたびよりで ひゃくにんいっしゅを あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p-hyakunin" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h11v22H0z" fill="#F2C0BD"/></pattern></defs><rect x="0" y="0" width="320" height="200" rx="0" fill="#EFB6B3"/><rect x="0" y="0" width="320" height="200" rx="0" fill="url(#p-hyakunin)"/></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#2F7A5C" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><ellipse cx="80" cy="122" rx="66" ry="6" fill="#000" opacity=".12"/><g transform="translate(24 44) rotate(-15 27 78)"><rect x="0" y="0" width="54" height="78" rx="5" fill="#1F6B52"/><rect x="4.5" y="4.5" width="45" height="69" rx="2" fill="#FFFAEC"/><path d="M38.26 18.28Q37.41 18.28 36.71 17.93Q36.01 17.59 35.6 16.84Q35.19 16.09 35.19 14.88Q35.19 13.97 35.53 13Q35.87 12.02 36.54 11.16Q36.19 11.21 35.84 11.29Q35.48 11.36 35.15 11.42Q34.86 11.47 34.63 11.31Q34.4 11.16 34.34 10.88Q34.3 10.59 34.46 10.36Q34.62 10.13 34.89 10.09Q35.3 10.03 35.82 9.96Q36.34 9.89 36.88 9.84Q37.41 9.79 37.85 9.77Q38.08 9.75 38.26 9.88Q38.44 10 38.52 10.2Q38.59 10.4 38.52 10.63Q38.45 10.86 38.25 11.02Q37.7 11.47 37.31 12.11Q36.92 12.76 36.72 13.46Q36.52 14.17 36.52 14.81Q36.52 15.93 36.99 16.41Q37.46 16.88 38.26 16.88Q39.32 16.88 39.89 16.05Q40.46 15.22 40.45 13.37Q40.45 12.76 40.39 12Q40.32 11.25 40.16 10.48Q40.1 10.21 40.25 9.99Q40.4 9.77 40.66 9.7Q40.92 9.63 41.16 9.75Q41.39 9.88 41.48 10.13Q41.75 10.85 42.34 11.45Q42.93 12.05 43.66 12.42Q43.92 12.55 44.01 12.82Q44.09 13.09 43.97 13.34Q43.84 13.6 43.57 13.68Q43.3 13.77 43.05 13.65Q42.69 13.47 42.33 13.17Q41.97 12.87 41.69 12.55Q41.73 12.8 41.74 13.06Q41.75 13.32 41.75 13.55Q41.75 15.91 40.81 17.09Q39.87 18.28 38.26 18.28Z" fill="#4A4338"/><path d="M41.86 30.93Q40.01 31.19 38.64 30.99Q37.27 30.78 36.53 30.11Q35.79 29.43 35.79 28.27Q35.79 27.25 36.3 26.53Q36.81 25.82 37.72 25.29Q37.64 24.84 37.49 24.26Q37.34 23.69 37.18 23.12Q37.02 22.55 36.9 22.16Q36.81 21.89 36.96 21.64Q37.1 21.39 37.37 21.31Q37.65 21.23 37.9 21.37Q38.15 21.52 38.23 21.79Q38.42 22.46 38.61 23.23Q38.8 24.01 38.93 24.72Q39.48 24.51 40.1 24.33Q40.73 24.15 41.39 24Q41.67 23.93 41.91 24.08Q42.15 24.23 42.21 24.51Q42.27 24.79 42.12 25.03Q41.97 25.26 41.69 25.32Q40.25 25.62 39.36 25.96Q38.46 26.3 37.98 26.67Q37.51 27.05 37.33 27.44Q37.15 27.84 37.15 28.27Q37.15 29.17 38.25 29.55Q39.36 29.92 41.69 29.58Q41.98 29.53 42.2 29.71Q42.43 29.89 42.46 30.16Q42.5 30.45 42.32 30.67Q42.15 30.9 41.86 30.93Z" fill="#4A4338"/><path d="M35.79 43.38Q35.5 43.43 35.27 43.27Q35.04 43.11 34.99 42.83Q34.88 42.25 34.83 41.47Q34.77 40.69 34.77 39.83Q34.77 38.97 34.81 38.09Q34.86 37.22 34.96 36.42Q35.06 35.62 35.19 34.99Q35.25 34.71 35.49 34.56Q35.73 34.4 36.01 34.46Q36.29 34.53 36.44 34.76Q36.6 35 36.54 35.29Q36.35 36.1 36.25 37.06Q36.15 38.01 36.12 39Q36.09 39.98 36.15 40.91Q36.21 41.83 36.34 42.59Q36.4 42.87 36.23 43.1Q36.07 43.33 35.79 43.38ZM40.51 42.76Q39.01 42.76 38.28 42.22Q37.55 41.68 37.4 40.64Q37.36 40.36 37.52 40.13Q37.69 39.9 37.98 39.85Q38.25 39.82 38.48 39.99Q38.71 40.15 38.76 40.44Q38.83 40.93 39.23 41.18Q39.63 41.42 40.54 41.42Q41.4 41.42 42.62 41.15Q42.9 41.08 43.14 41.25Q43.38 41.41 43.44 41.68Q43.5 41.96 43.34 42.19Q43.17 42.43 42.9 42.5Q42.28 42.65 41.66 42.71Q41.05 42.76 40.51 42.76ZM38.4 37.07Q38.13 37.13 37.89 36.97Q37.65 36.82 37.6 36.53Q37.54 36.25 37.69 36.01Q37.85 35.77 38.14 35.73Q38.78 35.6 39.58 35.56Q40.37 35.52 41.15 35.55Q41.93 35.58 42.53 35.68Q42.82 35.73 42.98 35.96Q43.14 36.2 43.08 36.48Q43.04 36.77 42.8 36.93Q42.56 37.08 42.29 37.04Q41.36 36.88 40.36 36.88Q39.36 36.89 38.4 37.07Z" fill="#4A4338"/><path d="M26.37 18.49Q24.99 18.49 24.2 17.81Q23.41 17.13 23.41 15.61V9.48Q23.41 9.19 23.61 8.99Q23.82 8.79 24.1 8.79Q24.39 8.79 24.59 8.99Q24.79 9.19 24.79 9.48V15.61Q24.79 16.46 25.18 16.79Q25.56 17.13 26.37 17.13Q27.08 17.13 27.71 16.75Q28.33 16.37 28.73 15.53Q28.85 15.26 29.13 15.17Q29.4 15.08 29.66 15.21Q29.92 15.32 30.01 15.6Q30.09 15.87 29.98 16.14Q29.47 17.28 28.5 17.88Q27.53 18.49 26.37 18.49Z" fill="#4A4338"/><path d="M25.06 31.01Q24.77 31.01 24.57 30.82Q24.37 30.62 24.36 30.34Q24.36 30.05 24.55 29.85Q24.75 29.65 25.03 29.63Q28.25 29.58 28.25 27.79Q28.25 27.21 27.85 26.87Q27.45 26.54 26.78 26.54Q26.05 26.54 25.26 26.9Q24.47 27.27 23.83 27.99Q23.68 28.16 23.44 28.2Q23.21 28.24 23.01 28.14Q22.81 28.05 22.72 27.85Q22.63 27.64 22.66 27.43Q22.75 26.94 22.84 26.38Q22.94 25.82 23.06 25.24Q23.17 24.65 23.29 24.16Q23.34 23.87 23.59 23.73Q23.84 23.59 24.11 23.65Q24.39 23.72 24.54 23.97Q24.69 24.22 24.62 24.49Q24.54 24.82 24.43 25.24Q24.32 25.66 24.21 26.13Q25.53 25.23 26.82 25.23Q27.67 25.23 28.3 25.55Q28.93 25.87 29.28 26.45Q29.63 27.02 29.63 27.79Q29.63 29.23 28.51 30.11Q27.38 30.98 25.06 31.01ZM26.9 23.82Q26.53 23.63 26.06 23.42Q25.6 23.21 25.13 23Q24.67 22.8 24.31 22.67Q24.06 22.56 23.96 22.29Q23.87 22.01 23.99 21.76Q24.11 21.49 24.38 21.41Q24.64 21.32 24.91 21.42Q25.29 21.57 25.73 21.76Q26.17 21.95 26.62 22.15Q27.07 22.35 27.44 22.54Q27.69 22.67 27.8 22.92Q27.91 23.18 27.81 23.45Q27.69 23.7 27.43 23.82Q27.16 23.93 26.9 23.82Z" fill="#4A4338"/><path d="M23.77 44.06Q23.49 44.06 23.3 43.87Q23.1 43.67 23.1 43.4V40.87Q22.91 41.16 22.72 41.46Q22.53 41.75 22.37 42.02Q22.22 42.26 21.93 42.31Q21.65 42.36 21.42 42.21Q21.19 42.05 21.14 41.77Q21.09 41.49 21.25 41.26Q21.58 40.81 22.06 40.12Q22.54 39.44 23.1 38.73V37.25Q23.07 37.27 23.02 37.27Q22.98 37.28 22.93 37.3Q22.8 37.32 22.57 37.39Q22.33 37.46 22.12 37.52Q21.91 37.59 21.83 37.61Q21.55 37.67 21.31 37.52Q21.07 37.37 21 37.08Q20.94 36.81 21.1 36.56Q21.25 36.32 21.53 36.27Q21.63 36.24 21.85 36.19Q22.07 36.14 22.31 36.09Q22.56 36.04 22.73 36Q22.92 35.96 23.1 35.93V34.28Q23.1 34 23.3 33.8Q23.49 33.61 23.77 33.61Q24.05 33.61 24.24 33.8Q24.44 34 24.44 34.28V36.16Q24.63 36.29 24.76 36.53Q24.84 36.67 24.87 36.85Q25.41 36.4 25.95 36.13Q26.48 35.85 27.01 35.85Q28.29 35.85 28.81 36.7Q29.32 37.54 28.99 39.39Q28.86 40.13 28.81 40.57Q28.75 41.02 28.75 41.25Q28.76 41.48 28.81 41.57Q28.86 41.66 28.96 41.72Q29.22 41.85 29.54 41.73Q29.86 41.61 30.22 41.27Q30.43 41.07 30.71 41.11Q31 41.14 31.19 41.36Q31.38 41.58 31.35 41.86Q31.32 42.14 31.12 42.34Q30.42 43 29.6 43.16Q28.78 43.32 28.13 42.96Q27.74 42.73 27.55 42.34Q27.37 41.95 27.38 41.29Q27.39 40.64 27.58 39.62Q27.76 38.61 27.74 38.09Q27.71 37.57 27.51 37.38Q27.31 37.19 26.94 37.19Q26.6 37.19 26.18 37.44Q25.77 37.69 25.33 38.12Q24.88 38.54 24.44 39.07V43.4Q24.44 43.67 24.24 43.87Q24.05 44.06 23.77 44.06Z" fill="#4A4338"/><path d="M15.94 18.37Q14.59 18.17 13.7 17.58Q12.82 16.99 12.38 16.15Q11.95 15.31 11.95 14.4Q11.95 13.48 12.31 12.68Q12.67 11.88 13.34 11.3Q12.66 11.4 11.87 11.53Q11.09 11.66 10.36 11.8Q9.63 11.93 9.08 12.03Q8.79 12.08 8.57 11.91Q8.34 11.73 8.3 11.46Q8.25 11.17 8.42 10.94Q8.58 10.72 8.87 10.67Q9.24 10.62 9.81 10.52Q10.39 10.42 11.1 10.31Q11.82 10.19 12.56 10.07Q13.31 9.94 14.03 9.82Q14.75 9.7 15.35 9.59Q15.94 9.49 16.32 9.42Q16.59 9.38 16.82 9.54Q17.06 9.7 17.11 9.96Q17.16 10.24 17.02 10.48Q16.88 10.72 16.6 10.77Q15.79 10.89 15.18 11.26Q14.58 11.62 14.16 12.13Q13.74 12.64 13.52 13.21Q13.31 13.78 13.31 14.33Q13.31 15.45 14.07 16.13Q14.83 16.82 16.14 17Q16.42 17.05 16.59 17.28Q16.76 17.51 16.71 17.78Q16.68 18.07 16.45 18.24Q16.22 18.41 15.94 18.37ZM17.4 13.66Q17.25 13.79 17.04 13.77Q16.83 13.75 16.7 13.57Q16.58 13.41 16.38 13.16Q16.19 12.92 16.02 12.73Q15.92 12.61 15.93 12.43Q15.93 12.25 16.08 12.12Q16.22 12 16.4 12Q16.58 12.01 16.73 12.13Q16.9 12.28 17.12 12.53Q17.35 12.77 17.5 12.96Q17.62 13.12 17.59 13.33Q17.57 13.54 17.4 13.66ZM18.51 12.68Q18.36 12.82 18.15 12.81Q17.93 12.8 17.8 12.64Q17.66 12.48 17.44 12.25Q17.23 12.02 17.06 11.85Q16.94 11.73 16.94 11.55Q16.93 11.36 17.07 11.23Q17.2 11.1 17.38 11.09Q17.57 11.09 17.71 11.2Q17.9 11.33 18.14 11.55Q18.38 11.78 18.54 11.97Q18.68 12.12 18.67 12.32Q18.66 12.53 18.51 12.68Z" fill="#4A4338"/><path d="M15.05 31.31Q14.82 31.47 14.53 31.42Q14.24 31.37 14.08 31.15Q13.69 30.59 13.2 29.98Q12.71 29.37 12.23 28.81Q11.75 28.25 11.36 27.86Q10.68 27.2 10.45 26.61Q10.22 26.02 10.46 25.44Q10.7 24.86 11.41 24.19Q11.65 23.98 11.99 23.64Q12.33 23.31 12.71 22.93Q13.09 22.55 13.45 22.17Q13.8 21.79 14.09 21.49Q14.29 21.29 14.58 21.28Q14.87 21.27 15.08 21.47Q15.29 21.65 15.29 21.95Q15.3 22.24 15.1 22.45Q14.7 22.88 14.21 23.37Q13.72 23.86 13.26 24.3Q12.8 24.75 12.47 25.05Q12.02 25.46 11.88 25.75Q11.73 26.05 11.88 26.33Q12.02 26.62 12.43 27.05Q12.82 27.45 13.32 28.01Q13.82 28.58 14.32 29.19Q14.83 29.8 15.21 30.35Q15.38 30.57 15.33 30.86Q15.28 31.15 15.05 31.31Z" fill="#4A4338"/><path d="M12.97 43.69Q11.92 43.67 11.32 43.19Q10.71 42.71 10.73 41.87Q10.76 41.37 11.02 41Q11.28 40.64 11.72 40.45Q12.17 40.26 12.75 40.31Q13.67 40.39 14.04 40.94Q14.4 41.49 14.25 42.19Q14.66 41.99 14.91 41.62Q15.17 41.25 15.17 40.65Q15.17 40.2 14.91 39.84Q14.66 39.47 14.19 39.27Q13.72 39.07 13.11 39.11Q12.51 39.14 11.8 39.47Q11.1 39.8 10.37 40.51Q10.16 40.7 9.85 40.7Q9.54 40.69 9.34 40.46Q9.16 40.24 9.18 39.96Q9.19 39.68 9.41 39.52Q10.12 38.98 10.84 38.38Q11.55 37.77 12.2 37.19Q12.85 36.6 13.34 36.12Q13.66 35.82 13.56 35.62Q13.46 35.43 13.06 35.48Q12.67 35.53 12.17 35.6Q11.67 35.67 11.23 35.73Q10.95 35.77 10.72 35.6Q10.49 35.43 10.46 35.14Q10.41 34.86 10.59 34.64Q10.76 34.41 11.04 34.37Q11.3 34.33 11.68 34.3Q12.07 34.26 12.48 34.23Q12.88 34.2 13.17 34.17Q13.92 34.12 14.39 34.37Q14.86 34.62 15.04 35.05Q15.21 35.48 15.05 35.99Q14.9 36.5 14.39 36.94Q14.16 37.14 13.81 37.45Q13.46 37.76 13.09 38.08Q13.75 37.96 14.37 38.07Q14.99 38.17 15.48 38.51Q15.97 38.84 16.25 39.39Q16.54 39.93 16.54 40.67Q16.54 41.72 16.08 42.4Q15.62 43.09 14.82 43.4Q14.01 43.72 12.97 43.69ZM12.76 42.42Q12.78 42.42 12.83 42.42Q12.86 42.42 12.91 42.42Q12.97 42.43 13.03 42.42Q13.2 42.04 13.09 41.79Q12.99 41.53 12.68 41.49Q12.4 41.45 12.22 41.56Q12.05 41.67 12.02 41.91Q12.01 42.37 12.76 42.42Z" fill="#4A4338"/></g><g transform="translate(82 44) rotate(15 27 78)"><rect x="0" y="0" width="54" height="78" rx="5" fill="#1F6B52"/><rect x="4.5" y="4.5" width="45" height="69" rx="2" fill="#FFFAEC"/><path d="M42.05 17.68Q40.31 18.08 38.95 18.03Q37.59 17.98 36.68 17.51Q35.78 17.03 35.42 16.17Q35.31 15.91 35.42 15.64Q35.54 15.38 35.8 15.27Q36.07 15.16 36.33 15.27Q36.59 15.39 36.69 15.65Q36.91 16.15 37.59 16.41Q38.26 16.68 39.33 16.67Q40.39 16.67 41.74 16.33Q42.01 16.26 42.25 16.42Q42.5 16.57 42.56 16.85Q42.62 17.13 42.47 17.37Q42.32 17.61 42.05 17.68ZM40.99 11.39Q40.37 11.23 39.66 11.14Q38.95 11.05 38.26 11.04Q37.57 11.03 36.98 11.09Q36.69 11.12 36.46 10.95Q36.24 10.78 36.21 10.49Q36.17 10.2 36.34 9.98Q36.52 9.75 36.8 9.72Q37.49 9.65 38.32 9.68Q39.15 9.71 39.94 9.8Q40.73 9.89 41.31 10.04Q41.59 10.12 41.74 10.36Q41.89 10.59 41.82 10.87Q41.76 11.15 41.51 11.3Q41.27 11.46 40.99 11.39Z" fill="#4A4338"/><path d="M38.63 31.21Q38.34 31.22 38.14 31.03Q37.93 30.83 37.91 30.54Q37.9 30.26 38.09 30.04Q38.29 29.83 38.57 29.82Q39.94 29.76 40.7 29.25Q41.46 28.75 41.46 27.78Q41.46 26.93 40.75 26.6Q40.37 26.41 39.83 26.41Q39.3 26.4 38.68 26.64Q38.07 26.87 37.45 27.43Q37.13 27.7 36.79 28Q36.46 28.3 36.16 28.55Q35.94 28.74 35.66 28.71Q35.38 28.69 35.19 28.47Q35.01 28.24 35.04 27.96Q35.07 27.68 35.29 27.51Q35.77 27.12 36.31 26.63Q36.86 26.15 37.4 25.63Q37.94 25.11 38.41 24.61Q38.87 24.11 39.21 23.69Q39.54 23.25 39.44 23.03Q39.33 22.81 38.77 22.86Q38.66 22.87 38.42 22.9Q38.18 22.92 37.92 22.95Q37.65 22.99 37.45 23.01Q37.25 23.03 37.19 23.04Q36.91 23.08 36.69 22.9Q36.47 22.72 36.44 22.44Q36.4 22.15 36.58 21.93Q36.76 21.71 37.03 21.68Q37.22 21.65 37.53 21.63Q37.85 21.61 38.2 21.58Q38.54 21.55 38.78 21.54Q39.56 21.48 40.08 21.7Q40.59 21.92 40.81 22.33Q41.02 22.73 40.93 23.26Q40.83 23.78 40.38 24.32Q40.21 24.54 39.93 24.86Q39.64 25.17 39.44 25.4Q39.91 25.22 40.44 25.25Q40.98 25.29 41.37 25.45Q42.05 25.74 42.44 26.33Q42.84 26.92 42.84 27.78Q42.84 29.32 41.74 30.23Q40.63 31.13 38.63 31.21Z" fill="#4A4338"/><path d="M39.58 43.86Q38.22 43.86 37.44 43.14Q36.65 42.43 36.65 41.11Q36.65 40.97 36.69 40.72Q36.72 40.46 36.77 40.13Q36.45 40.07 36.15 40Q35.86 39.93 35.62 39.88Q35.34 39.8 35.21 39.54Q35.08 39.29 35.16 39.03Q35.25 38.76 35.5 38.62Q35.75 38.48 36.01 38.57Q36.41 38.69 37.01 38.8Q37.07 38.46 37.14 38.12Q37.21 37.77 37.26 37.42Q36.95 37.36 36.69 37.3Q36.42 37.24 36.25 37.2Q35.99 37.12 35.85 36.87Q35.71 36.62 35.79 36.36Q35.87 36.08 36.11 35.94Q36.35 35.81 36.63 35.89Q36.77 35.92 37 35.97Q37.23 36.02 37.52 36.08Q37.61 35.54 37.68 35.1Q37.76 34.66 37.77 34.38Q37.79 34.09 38.03 33.92Q38.26 33.75 38.54 33.78Q38.83 33.82 39 34.04Q39.17 34.26 39.14 34.55Q39.1 34.84 39.03 35.31Q38.95 35.77 38.84 36.32Q39.02 36.36 39.18 36.37Q39.33 36.39 39.46 36.42Q39.74 36.46 39.91 36.68Q40.08 36.9 40.05 37.17Q40.01 37.46 39.79 37.63Q39.56 37.8 39.29 37.76Q39.15 37.75 38.97 37.72Q38.78 37.69 38.59 37.67Q38.52 38 38.45 38.34Q38.39 38.67 38.33 38.99Q38.56 39.01 38.78 39.04Q38.99 39.06 39.17 39.07Q39.45 39.08 39.64 39.3Q39.83 39.51 39.82 39.78Q39.8 40.07 39.59 40.26Q39.38 40.44 39.09 40.43Q38.86 40.41 38.61 40.39Q38.36 40.37 38.09 40.34Q38 40.89 38 41.11Q38 42.49 39.58 42.49Q40.23 42.49 40.67 42.18Q41.1 41.88 41.2 41.38Q41.37 40.51 40.49 39.7Q40.29 39.51 40.31 39.22Q40.32 38.92 40.54 38.73Q40.75 38.53 41.02 38.55Q41.3 38.58 41.51 38.77Q42.15 39.38 42.4 40.1Q42.66 40.82 42.53 41.54Q42.36 42.59 41.56 43.22Q40.77 43.86 39.58 43.86Z" fill="#4A4338"/><path d="M26.28 18.33Q25.36 18.33 24.8 17.88Q24.24 17.44 24.24 16.57Q24.24 15.77 24.8 15.3Q25.36 14.83 26.33 14.83Q26.64 14.83 26.95 14.86Q26.94 14.52 26.93 14.14Q26.92 13.76 26.91 13.37Q26.37 13.4 25.89 13.41Q25.4 13.42 25.1 13.41Q24.83 13.4 24.64 13.19Q24.45 12.99 24.46 12.71Q24.48 12.42 24.68 12.24Q24.88 12.05 25.17 12.07Q25.45 12.08 25.9 12.06Q26.36 12.04 26.87 12.01Q26.87 11.74 26.87 11.49Q26.86 11.24 26.86 11.01Q26.41 11.03 25.99 11.05Q25.57 11.07 25.24 11.07Q24.96 11.07 24.77 10.86Q24.57 10.65 24.59 10.36Q24.6 10.09 24.8 9.9Q25 9.71 25.29 9.71Q25.67 9.71 26.16 9.69Q26.64 9.66 27.16 9.63Q27.68 9.59 28.16 9.54Q28.63 9.49 28.99 9.44Q29.27 9.4 29.5 9.56Q29.73 9.72 29.77 10Q29.82 10.27 29.65 10.5Q29.48 10.73 29.21 10.78Q29 10.81 28.75 10.84Q28.5 10.87 28.22 10.89Q28.22 11.15 28.23 11.39Q28.23 11.64 28.23 11.91Q28.94 11.85 29.43 11.78Q29.7 11.73 29.93 11.89Q30.15 12.05 30.2 12.33Q30.25 12.61 30.09 12.83Q29.92 13.05 29.65 13.1Q29.13 13.19 28.27 13.26Q28.28 13.78 28.29 14.26Q28.3 14.75 28.31 15.15Q28.96 15.36 29.51 15.64Q30.07 15.93 30.48 16.23Q30.71 16.4 30.76 16.69Q30.81 16.98 30.65 17.21Q30.48 17.43 30.2 17.48Q29.92 17.54 29.69 17.37Q29.11 16.93 28.33 16.57Q28.23 18.33 26.28 18.33ZM22.52 18.45Q22.23 18.49 22 18.34Q21.77 18.18 21.71 17.9Q21.64 17.52 21.61 16.88Q21.57 16.24 21.56 15.44Q21.55 14.64 21.57 13.79Q21.58 12.93 21.63 12.12Q21.68 11.31 21.75 10.63Q21.83 9.96 21.93 9.54Q22 9.26 22.24 9.11Q22.48 8.96 22.76 9.03Q23.04 9.09 23.19 9.33Q23.33 9.58 23.27 9.86Q23.15 10.38 23.06 11.17Q22.98 11.97 22.94 12.9Q22.89 13.83 22.89 14.74Q22.89 15.65 22.94 16.42Q22.99 17.18 23.07 17.66Q23.12 17.94 22.96 18.17Q22.79 18.4 22.52 18.45ZM26.28 17.05Q26.99 17.05 26.99 16.36V16.14Q26.63 16.07 26.28 16.07Q25.92 16.07 25.75 16.21Q25.59 16.36 25.59 16.57Q25.59 16.79 25.75 16.92Q25.91 17.05 26.28 17.05Z" fill="#4A4338"/><path d="M24.84 31.41Q24.56 31.49 24.3 31.4Q24.05 31.31 23.92 31.06Q23.8 30.8 23.9 30.52Q23.99 30.24 24.25 30.14Q25.13 29.81 25.61 29.39Q26.09 28.98 26.29 28.44Q25.9 28.62 25.52 28.62Q24.61 28.62 24.03 28.16Q23.46 27.69 23.46 26.78Q23.46 25.87 24.06 25.36Q24.65 24.84 25.56 24.84Q25.64 24.84 25.71 24.84Q25.78 24.85 25.86 24.86Q25.83 24.67 25.81 24.46Q25.79 24.25 25.78 24.02Q24.63 24.07 23.52 24.15Q22.41 24.24 21.46 24.33Q21.18 24.36 20.96 24.19Q20.74 24.02 20.71 23.75Q20.69 23.46 20.86 23.24Q21.03 23.02 21.31 23.01Q22.29 22.93 23.44 22.87Q24.59 22.8 25.77 22.76V21.77Q25.77 21.48 25.97 21.29Q26.16 21.09 26.45 21.09Q26.75 21.09 26.94 21.29Q27.14 21.48 27.14 21.77V22.71Q28.09 22.69 28.97 22.67Q29.84 22.65 30.58 22.64Q30.86 22.64 31.05 22.85Q31.24 23.06 31.23 23.33Q31.22 23.62 31.02 23.8Q30.82 23.99 30.53 23.98Q29.06 23.92 27.14 23.98Q27.15 24.38 27.18 24.78Q27.21 25.18 27.23 25.55Q27.78 26.21 27.78 27.33Q27.78 28.77 27.03 29.85Q26.28 30.93 24.84 31.41ZM25.52 27.44Q25.85 27.43 26.04 27.26Q26.23 27.09 26.23 26.77Q26.23 26.68 26.21 26.56Q26.2 26.45 26.17 26.33Q25.93 26.05 25.54 26.05Q25.22 26.05 24.99 26.24Q24.77 26.43 24.77 26.76Q24.77 27.09 24.98 27.27Q25.2 27.45 25.52 27.44Z" fill="#4A4338"/><path d="M28.99 43.57Q27.63 43.37 26.75 42.78Q25.86 42.19 25.43 41.35Q25 40.51 25 39.6Q25 38.68 25.36 37.88Q25.72 37.08 26.4 36.5Q25.71 36.6 24.93 36.73Q24.15 36.86 23.41 37Q22.68 37.13 22.12 37.23Q21.85 37.28 21.62 37.11Q21.39 36.93 21.34 36.66Q21.3 36.37 21.47 36.14Q21.64 35.92 21.93 35.87Q22.3 35.82 22.87 35.72Q23.45 35.62 24.16 35.51Q24.87 35.39 25.62 35.27Q26.37 35.14 27.09 35.02Q27.81 34.9 28.4 34.79Q29 34.69 29.38 34.62Q29.65 34.58 29.88 34.74Q30.11 34.9 30.16 35.16Q30.22 35.44 30.07 35.68Q29.91 35.92 29.63 35.97Q28.79 36.08 28.18 36.44Q27.56 36.81 27.16 37.32Q26.76 37.83 26.56 38.4Q26.37 38.98 26.37 39.52Q26.37 40.64 27.13 41.32Q27.89 42 29.19 42.2Q29.47 42.25 29.65 42.48Q29.82 42.71 29.77 42.98Q29.73 43.27 29.5 43.44Q29.28 43.61 28.99 43.57Z" fill="#4A4338"/><path d="M11.06 17.93Q10.8 17.82 10.69 17.56Q10.57 17.3 10.69 17.03Q10.79 16.77 11.06 16.65Q11.33 16.54 11.59 16.67Q12.22 16.94 12.62 16.84Q13.02 16.73 13.02 16.3Q13.02 15.77 12.83 15.36Q12.64 14.94 12.41 14.56Q12.22 14.24 12.06 13.91Q11.9 13.57 11.84 13.18Q11.78 12.79 11.91 12.28Q11.98 12.01 12.22 11.86Q12.46 11.71 12.74 11.78Q13.01 11.85 13.16 12.09Q13.3 12.33 13.24 12.62Q13.14 13.11 13.3 13.49Q13.47 13.87 13.7 14.26Q13.94 14.66 14.17 15.15Q14.39 15.63 14.39 16.34Q14.39 17 14.1 17.43Q13.82 17.86 13.33 18.07Q12.84 18.28 12.25 18.24Q11.67 18.21 11.06 17.93ZM17.91 17.08Q17.67 17.23 17.4 17.17Q17.13 17.1 16.97 16.86Q16.78 16.56 16.46 16.16Q16.14 15.76 15.78 15.36Q15.43 14.95 15.12 14.65Q14.91 14.46 14.9 14.18Q14.89 13.91 15.08 13.7Q15.28 13.49 15.56 13.49Q15.84 13.48 16.05 13.68Q16.42 14.02 16.81 14.46Q17.21 14.89 17.56 15.33Q17.91 15.77 18.13 16.13Q18.29 16.37 18.22 16.64Q18.15 16.92 17.91 17.08ZM8.88 17.1Q8.66 17.29 8.38 17.27Q8.1 17.25 7.91 17.03Q7.72 16.82 7.74 16.53Q7.77 16.25 7.99 16.07Q8.19 15.9 8.49 15.65Q8.79 15.41 9.12 15.16Q9.45 14.91 9.74 14.68Q10.03 14.46 10.22 14.31Q10.45 14.14 10.73 14.17Q11.01 14.21 11.18 14.44Q11.36 14.65 11.32 14.94Q11.28 15.22 11.04 15.39Q10.75 15.61 10.34 15.92Q9.94 16.24 9.55 16.56Q9.16 16.87 8.88 17.1ZM13.6 11.64Q13.12 11.31 12.57 11.01Q12.03 10.72 11.56 10.54Q11.3 10.44 11.16 10.2Q11.02 9.95 11.1 9.69Q11.19 9.41 11.45 9.27Q11.7 9.12 11.96 9.23Q12.36 9.38 12.8 9.59Q13.25 9.81 13.68 10.06Q14.1 10.31 14.43 10.54Q14.66 10.71 14.69 10.99Q14.72 11.27 14.55 11.5Q14.38 11.73 14.1 11.77Q13.83 11.8 13.6 11.64Z" fill="#4A4338"/><path d="M14.82 31.3Q14.54 31.38 14.29 31.26Q14.04 31.13 13.94 30.85Q13.86 30.59 14 30.34Q14.14 30.09 14.41 30.01Q15.37 29.7 15.81 29.15Q16.25 28.6 16.25 27.86Q16.25 27.23 15.87 26.75Q15.48 26.28 14.74 26.07Q14.55 26.94 14.19 27.73Q13.83 28.52 13.34 29.15Q13.41 29.3 13.49 29.4Q13.66 29.65 13.6 29.92Q13.54 30.2 13.3 30.36Q13.07 30.51 12.79 30.45Q12.52 30.39 12.36 30.15Q11.85 30.57 11.29 30.79Q10.73 31.01 10.16 31.01Q9.35 31.01 8.84 30.57Q8.32 30.13 8.32 29.11Q8.32 28.23 8.68 27.5Q9.04 26.77 9.68 26.2Q10.31 25.63 11.09 25.26Q11.08 24.94 11.1 24.62Q11.11 24.3 11.14 23.96Q10.09 24.02 9.25 24Q8.96 23.99 8.78 23.78Q8.6 23.57 8.61 23.3Q8.63 23.02 8.83 22.83Q9.03 22.64 9.31 22.65Q9.75 22.67 10.26 22.66Q10.77 22.65 11.3 22.63Q11.34 22.38 11.39 22.13Q11.44 21.88 11.49 21.63Q11.55 21.34 11.79 21.19Q12.02 21.04 12.3 21.1Q12.57 21.16 12.72 21.39Q12.87 21.63 12.82 21.92Q12.78 22.07 12.75 22.22Q12.72 22.38 12.7 22.53Q13.2 22.48 13.65 22.42Q14.1 22.37 14.5 22.31Q14.77 22.25 15 22.41Q15.23 22.57 15.28 22.85Q15.32 23.11 15.16 23.35Q15 23.59 14.74 23.63Q14.24 23.7 13.67 23.76Q13.1 23.83 12.49 23.87Q12.45 24.36 12.43 24.83Q13.03 24.69 13.67 24.69Q14.93 24.69 15.81 25.1Q16.68 25.51 17.13 26.22Q17.59 26.93 17.59 27.85Q17.59 28.62 17.3 29.31Q17.01 30 16.4 30.51Q15.78 31.03 14.82 31.3ZM10.24 29.71Q10.61 29.71 11 29.52Q11.39 29.32 11.76 28.99Q11.32 27.94 11.16 26.61Q10.46 27.05 10.05 27.7Q9.64 28.35 9.64 29.09Q9.64 29.43 9.79 29.57Q9.93 29.71 10.24 29.71ZM12.74 27.77Q12.98 27.36 13.17 26.9Q13.36 26.44 13.47 25.94Q13.21 25.95 12.94 25.99Q12.68 26.02 12.44 26.09Q12.47 26.54 12.55 26.95Q12.62 27.37 12.74 27.77Z" fill="#4A4338"/><path d="M11.75 43.89Q10.8 43.89 10.23 43.45Q9.65 43 9.65 42.13Q9.65 41.35 10.23 40.88Q10.81 40.41 11.79 40.41Q12.14 40.41 12.48 40.44L12.45 39.14Q11.25 39.18 10.33 39.14Q10.04 39.12 9.87 38.9Q9.69 38.69 9.7 38.42Q9.72 38.14 9.94 37.96Q10.15 37.77 10.42 37.8Q10.86 37.82 11.37 37.82Q11.88 37.83 12.41 37.82Q12.4 37.54 12.4 37.27Q12.4 36.99 12.39 36.73Q11.83 36.74 11.3 36.73Q10.77 36.73 10.33 36.71Q10.04 36.7 9.87 36.49Q9.69 36.28 9.7 35.99Q9.72 35.71 9.94 35.53Q10.15 35.35 10.42 35.37Q11.28 35.43 12.37 35.4V34.41Q12.37 34.13 12.56 33.93Q12.76 33.72 13.05 33.72Q13.33 33.72 13.53 33.93Q13.74 34.13 13.74 34.41Q13.74 34.62 13.74 34.86Q13.74 35.09 13.75 35.36Q14.22 35.32 14.66 35.28Q15.09 35.24 15.45 35.2Q15.73 35.16 15.95 35.33Q16.17 35.5 16.21 35.77Q16.24 36.06 16.08 36.28Q15.91 36.51 15.63 36.54Q15.23 36.59 14.75 36.62Q14.28 36.66 13.77 36.68Q13.77 36.94 13.78 37.22Q13.78 37.5 13.79 37.77Q14.25 37.75 14.67 37.71Q15.09 37.67 15.45 37.62Q15.73 37.58 15.95 37.75Q16.17 37.92 16.21 38.2Q16.24 38.47 16.08 38.7Q15.91 38.92 15.63 38.96Q15.24 39 14.78 39.04Q14.32 39.07 13.82 39.09Q13.84 39.55 13.85 39.97Q13.85 40.38 13.86 40.74Q14.53 40.93 15.13 41.22Q15.73 41.51 16.19 41.83Q16.42 41.98 16.47 42.27Q16.52 42.56 16.36 42.79Q16.2 43.02 15.92 43.07Q15.63 43.12 15.4 42.96Q15.08 42.73 14.69 42.52Q14.3 42.3 13.87 42.13Q13.83 43.04 13.28 43.46Q12.72 43.89 11.75 43.89ZM11.73 42.59Q12.21 42.59 12.36 42.42Q12.51 42.26 12.51 41.95V41.73Q12.11 41.66 11.73 41.66Q11.37 41.66 11.19 41.79Q11.02 41.91 11.02 42.13Q11.02 42.59 11.73 42.59Z" fill="#4A4338"/></g><g class="mv m-lift"><g transform="translate(53 36) scale(1)"><rect x="0" y="0" width="54" height="78" rx="5" fill="#1F6B52"/><rect x="4.5" y="4.5" width="45" height="69" rx="2" fill="#FFFAEC"/><path d="M28.2 56.08Q24.48 56.08 22.46 54.26Q20.44 52.44 20.44 49.2Q20.44 46.12 22.56 44.22Q24.68 42.32 28.52 42.32Q28.84 42.32 29.2 42.32Q29.56 42.32 29.92 42.36Q29.88 40.76 29.82 38.96Q29.76 37.16 29.72 35.24Q27.68 35.36 25.82 35.38Q23.96 35.4 22.64 35.36Q21.44 35.32 20.64 34.44Q19.84 33.56 19.88 32.36Q19.96 31.16 20.82 30.34Q21.68 29.52 22.88 29.6Q24.08 29.64 25.86 29.6Q27.64 29.56 29.6 29.48Q29.56 28.16 29.56 26.9Q29.56 25.64 29.56 24.48Q29.56 23.24 30.42 22.38Q31.28 21.52 32.52 21.52Q33.76 21.52 34.62 22.38Q35.48 23.24 35.48 24.48Q35.48 25.56 35.5 26.72Q35.52 27.88 35.52 29.08Q38.88 28.84 40.56 28.52Q41.76 28.32 42.74 29.04Q43.72 29.76 43.88 30.92Q44.08 32.08 43.38 33.06Q42.68 34.04 41.52 34.24Q40.52 34.4 38.98 34.56Q37.44 34.72 35.64 34.88Q35.72 37.28 35.78 39.54Q35.84 41.8 35.88 43.64Q38.08 44.4 39.96 45.4Q41.84 46.4 43.16 47.4Q44.16 48.16 44.36 49.38Q44.56 50.6 43.84 51.64Q43.12 52.64 41.9 52.9Q40.68 53.16 39.72 52.4Q37.96 51 35.92 49.92Q35.2 56.08 28.2 56.08ZM14.96 56.12Q13.72 56.32 12.72 55.62Q11.72 54.92 11.48 53.72Q11.24 52.4 11.12 50.1Q11 47.8 10.96 44.94Q10.92 42.08 10.98 38.98Q11.04 35.88 11.2 32.96Q11.36 30.04 11.62 27.64Q11.88 25.24 12.24 23.76Q12.56 22.56 13.6 21.92Q14.64 21.28 15.84 21.56Q17.04 21.84 17.7 22.9Q18.36 23.96 18.04 25.16Q17.68 26.6 17.44 28.82Q17.2 31.04 17.04 33.68Q16.88 36.32 16.82 39.1Q16.76 41.88 16.8 44.5Q16.84 47.12 16.98 49.24Q17.12 51.36 17.36 52.68Q17.56 53.88 16.86 54.9Q16.16 55.92 14.96 56.12ZM28.2 50.44Q29.08 50.44 29.6 50Q30.12 49.56 30.12 48.6Q30.12 48.52 30.12 48.36Q30.12 48.2 30.08 47.96Q29.64 47.88 29.16 47.84Q28.68 47.8 28.2 47.8Q27.24 47.8 26.8 48.18Q26.36 48.56 26.36 49.16Q26.36 49.8 26.78 50.12Q27.2 50.44 28.2 50.44Z" fill="#C2352B"/></g></g><g transform="translate(28 34) scale(1.5)"><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(288)"/><circle cx="0" cy="0" r="3" fill="#FFC93C"/></g><g transform="translate(134 28) scale(1.15)"><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(0)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(72)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(144)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(216)"/><ellipse cx="0" cy="-7" rx="4.6" ry="6" fill="#F4A6B7" transform="rotate(288)"/><circle cx="0" cy="0" r="3" fill="#FFC93C"/></g></g></g></svg>
+          <span class="verb">とる</span>
+        </span>
+        <span class="name">かるたびより</span>
         <span class="prog" data-app="hyakunin" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-todofuken" href="todofuken.html" aria-label="にほんちず パズルで あそぶ">
-        <span class="ico" aria-hidden="true">🗾</span>
-        <span class="name"><span class="w">にほんちず</span> <span class="w">パズル</span></span>
-        <span class="desc"><span class="w">ちずに</span> <span class="w">ピースを</span> <span class="w">はめよう！</span></span>
+      <a class="card c-todofuken" style="--rb:#C8372D" href="todofuken.html" aria-label="にほんちず パズルで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p-todofuken" width="32" height="16" patternUnits="userSpaceOnUse"><circle cx="0" cy="8" r="16" fill="#69B2B3"/><circle cx="0" cy="8" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="0" cy="8" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="0" cy="8" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="8" r="16" fill="#69B2B3"/><circle cx="32" cy="8" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="8" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="8" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="16" r="16" fill="#69B2B3"/><circle cx="16" cy="16" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="16" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="16" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="0" cy="24" r="16" fill="#69B2B3"/><circle cx="0" cy="24" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="0" cy="24" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="0" cy="24" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="24" r="16" fill="#69B2B3"/><circle cx="32" cy="24" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="24" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="32" cy="24" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="32" r="16" fill="#69B2B3"/><circle cx="16" cy="32" r="15" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="32" r="10" fill="none" stroke="#7FBFBF" stroke-width="1.8"/><circle cx="16" cy="32" r="5" fill="none" stroke="#7FBFBF" stroke-width="1.8"/></pattern></defs><rect x="0" y="0" width="320" height="200" rx="0" fill="#69B2B3"/><rect x="0" y="0" width="320" height="200" rx="0" fill="url(#p-todofuken)"/></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#C8372D" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><rect x="18" y="12" width="124" height="116" rx="9" fill="#C98B4B"/><rect x="25" y="19" width="110" height="102" rx="5" fill="#5BB4D6"/><path d="M34 40q5 -5 10 0t10 0M36 52q4 -4 8 0t8 0M100 104q5 -5 10 0t10 0" fill="none" stroke="#9AD6EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(35 23) scale(0.9)"><path d="M70 9L79 4L95 15L90 23L80 26L74 32L67 24Z" fill="#4794B4" /><path d="M70 37L78 39L79 52L74 65L66 70L60 68L56 74L52 82L46 78L42 76L30 78L16 83L13 77L28 70L42 67L50 60L54 52L62 54L67 46Z" fill="#F2B33D" stroke="#F2B33D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 85L40 81L43 87L33 93L26 91Z" fill="#E8604C" stroke="#E8604C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 84L16 86L18 94L14 106L8 104L8 95L2 90Z" fill="#6FB553" stroke="#6FB553" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="112" r="1.8" fill="#6FB553"/></g><g class="mv m-hop"><g transform="translate(35 23) scale(0.9)"><path d="M70 9L79 4L95 15L90 23L80 26L74 32L67 24Z" fill="#FFF4DC" stroke="#FFF4DC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg>
+          <span class="verb">はめる</span>
+        </span>
+        <span class="name">にほんちず パズル</span>
         <span class="prog" data-app="todofuken" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-kokki" href="kokki.html" aria-label="せかいの こっきで あそぶ">
-        <span class="ico" aria-hidden="true">🏳️</span>
-        <span class="name"><span class="w">せかいの</span> <span class="w">こっき</span></span>
-        <span class="desc"><span class="w">こっきクイズで</span> <span class="w">おみやげ</span> <span class="w">あつめ！</span></span>
+      <a class="card c-kokki" style="--rb:#1F3F66" href="kokki.html" aria-label="せかいの こっきで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="200" rx="0" fill="#F0DBA8"/><path d="M160 100L420 100L417 141ZM160 100L407 180L392 218ZM160 100L370 253L344 284ZM160 100L313 310L278 332ZM160 100L240 347L201 357ZM160 100L160 360L119 357ZM160 100L80 347L42 332ZM160 100L7 310L-24 284ZM160 100L-50 253L-72 218ZM160 100L-87 180L-97 141ZM160 100L-100 100L-97 59ZM160 100L-87 20L-72 -18ZM160 100L-50 -53L-24 -84ZM160 100L7 -110L42 -132ZM160 100L80 -147L119 -157ZM160 100L160 -160L201 -157ZM160 100L240 -147L278 -132ZM160 100L313 -110L344 -84ZM160 100L370 -53L392 -18ZM160 100L407 20L417 59Z" fill="#F4E3B9" /></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#1F3F66" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><rect x="56" y="118" width="48" height="10" rx="5" fill="#8A5A2B"/><rect x="76" y="104" width="8" height="18" rx="0" fill="#8A5A2B"/><path d="M80 20A46 46 0 0 1 80 112" fill="none" stroke="#C98B4B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="66" r="40" fill="#4FA8DC"/><path d="M52 45Q62 28 80 32Q86 42 74 48Q72 60 62 62Q50 58 52 45Z" fill="#7CBF5F" /><path d="M94 50Q112 46 118 62Q114 82 102 88Q92 78 96 68Q86 60 94 50Z" fill="#7CBF5F" /><path d="M62 82Q74 76 80 86Q78 98 70 100Q60 94 62 82Z" fill="#7CBF5F" /><circle cx="68.45" cy="68" r="2.73" fill="#2B2A33"/><circle cx="91.55" cy="68" r="2.73" fill="#2B2A33"/><path d="M76.22 71.15Q80 75.35 83.78 71.15" fill="none" stroke="#2B2A33" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="62.15" cy="73.25" rx="3.78" ry="2.52" fill="#F4A6B7"/><ellipse cx="97.85" cy="73.25" rx="3.78" ry="2.52" fill="#F4A6B7"/><g class="mv m-wave"><g transform="translate(8 42) rotate(-8)"><rect x="-3" y="-3" width="4" height="82" rx="2" fill="#FFF4DC"/><rect x="0" y="0" width="12.0" height="24" rx="0" fill="#2F55A4"/><rect x="12.0" y="0" width="12.0" height="24" rx="0" fill="#FFF"/><rect x="24.0" y="0" width="12.0" height="24" rx="0" fill="#D6263C"/></g><g transform="translate(116 30) rotate(8)"><rect x="-3" y="-3" width="4" height="82" rx="2" fill="#FFF4DC"/><rect x="0" y="0" width="36" height="24" rx="0" fill="#FFF"/><circle cx="18.0" cy="12.0" r="7.19" fill="#D6263C"/></g></g></g></g></svg>
+          <span class="verb">あてる</span>
+        </span>
+        <span class="name">せかいの こっき</span>
         <span class="prog" data-app="kokki" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
-
-      <a class="card c-zukei" href="zukei.html" aria-label="つみきと てんかいずで あそぶ">
-        <span class="ico" aria-hidden="true">🧊</span>
-        <span class="name"><span class="w">つみき＆</span> <span class="w">てんかいず</span></span>
-        <span class="desc"><span class="w">かぞえて</span> <span class="w">おって</span> <span class="w">ずけいマスター！</span></span>
+      <a class="card c-zukei dk" style="--rb:#E9A72B" href="zukei.html" aria-label="つみきと てんかいずで あそぶ">
+        <span class="art" aria-hidden="true">
+          <svg class="pat" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p-zukei" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h18v18H0zM18 18h18v18H18z" fill="#80608F"/></pattern></defs><rect x="0" y="0" width="320" height="200" rx="0" fill="#775687"/><rect x="0" y="0" width="320" height="200" rx="0" fill="url(#p-zukei)"/></svg>
+          <svg class="toy" viewBox="0 0 160 130"><circle cx="80" cy="66" r="59" fill="#FBF0D6" stroke="#E9A72B" stroke-width="3"/><g class="jump"><g transform="translate(2.4 5.6) scale(0.97)"><path d="M56.61 60.5L80 74L80 101L56.61 87.5Z" fill="#E8604C" /><path d="M103.38 60.5L80 74L80 101L103.38 87.5Z" fill="#B94C3C" /><path d="M80 47L103.38 60.5L80 74L56.61 60.5Z" fill="#F2A79C" /><path d="M33.23 74.0L56.61 87.5L56.61 114.5L33.23 101.0Z" fill="#2F7FC1" /><path d="M80.0 74.0L56.61 87.5L56.61 114.5L80.0 101.0Z" fill="#25659A" /><path d="M56.61 60.5L80.0 74.0L56.61 87.5L33.23 74.0Z" fill="#8CB8DC" /><path d="M80.0 74.0L103.38 87.5L103.38 114.5L80.0 101.0Z" fill="#F2B33D" /><path d="M126.76 74.0L103.38 87.5L103.38 114.5L126.76 101.0Z" fill="#C18F30" /><path d="M103.38 60.5L126.76 74.0L103.38 87.5L80.0 74.0Z" fill="#F7D594" /><path d="M56.61 87.5L80 101L80 128L56.61 114.5Z" fill="#3DA17A" /><path d="M103.38 87.5L80 101L80 128L103.38 114.5Z" fill="#308061" /><path d="M80 74L103.38 87.5L80 101L56.61 87.5Z" fill="#94CBB5" /><path d="M33.23 47.0L56.61 60.5L56.61 87.5L33.23 74.0Z" fill="#F2B33D" /><path d="M80.0 47.0L56.61 60.5L56.61 87.5L80.0 74.0Z" fill="#C18F30" /><path d="M56.61 33.5L80.0 47.0L56.61 60.5L33.23 47.0Z" fill="#F7D594" /><g class="mv m-hop"><path d="M33.23 20.0L56.61 33.5L56.61 60.5L33.23 47.0Z" fill="#E8604C" /><path d="M80.0 20.0L56.61 33.5L56.61 60.5L80.0 47.0Z" fill="#B94C3C" /><path d="M56.61 6.5L80.0 20.0L56.61 33.5L33.23 20.0Z" fill="#F2A79C" /></g></g></g></svg>
+          <span class="verb">つむ</span>
+        </span>
+        <span class="name">つみき＆てんかいず</span>
         <span class="prog" data-app="zukei" aria-hidden="true">
-          <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
+          <span class="pbar"><i></i></span>
         </span>
       </a>
     </main>
@@ -3073,6 +2802,72 @@
       renderPills: renderPills,
       sameName: sameName
     };
+  })();
+  </script>
+  <script>
+  /* Boxes react to touch. Looks only: links work without this. */
+  (function () {
+    'use strict';
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var last = -1;
+
+    function hello(c) {
+      c.classList.remove('hi');
+      void c.offsetWidth;
+      c.classList.add('hi');
+      setTimeout(function () {
+        c.classList.remove('hi');
+      }, 950);
+    }
+
+    cards.forEach(function (c) {
+      c.addEventListener('touchstart', function () {
+        if (!calm) {
+          hello(c);
+        }
+      }, { passive: true });
+      c.addEventListener('mouseenter', function () {
+        if (!calm) {
+          hello(c);
+        }
+      });
+      c.addEventListener('click', function (e) {
+        if (calm || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        e.preventDefault();
+        if (document.querySelector('.card.go')) {
+          return;
+        }
+        c.classList.add('go');
+        setTimeout(function () {
+          window.location.href = c.href;
+        }, 340);
+      });
+    });
+
+    /* Coming back with the back button: close every box again */
+    window.addEventListener('pageshow', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('go');
+      });
+    });
+
+    /* Now and then one box says hello */
+    if (!calm && cards.length > 1) {
+      setInterval(function () {
+        if (document.hidden || document.body.classList.contains('lock')) {
+          return;
+        }
+        var n = Math.floor(Math.random() * cards.length);
+        if (n === last) {
+          n = (n + 1) % cards.length;
+        }
+        last = n;
+        hello(cards[n]);
+      }, 3600);
+    }
   })();
   </script>
 </body>
