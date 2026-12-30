@@ -1,0 +1,181 @@
+'use strict';
+
+// Keep a saved preference separate from the temporary selections in a round.
+const medal = n => {
+ const s = score(n);
+ return s.days.length >= 2 ? 3 : s.listen ? 2 : s.seen || s.look || s.position || s.attempts ? 1 : 0;
+};
+const known = () => order.filter(n=>score(n).listen);
+const signature = (n, list) => face(n).slice(0,Math.max(2,mark(n,list).length));
+const dueToday = () => seen().filter(n=>score(n).last<tickDay() && score(n).review<=tickDay())
+ .sort((a,b)=>score(a).review-score(b).review || score(b).err-score(a).err);
+const seasonalSteps=[2,4,6,8,12];
+function suggestBoard(){
+ const learned=known(), attempts=st.log.filter(e=>e.phase==='listen'&&!e.byText);
+ let count=2;
+ for (const size of seasonalSteps.slice(1)){
+  const recent=attempts.filter(e=>e.size>=count).slice(-Math.min(6,count+2));
+  if(learned.length<size || recent.length<Math.min(6,count+2) ||
+     recent.filter(e=>e.clean).length < Math.ceil(.8*recent.length))break;
+  count=size;
+ }
+ return count;
+}
+function nextSet(){
+ const size=suggestBoard(), eligible=known();
+ let candidates=[...new Set([...dueToday(),...swap(eligible.filter(n=>score(n).err)),...swap(eligible)])];
+ if(candidates.length<2)candidates=[...new Set([...candidates,...seen(),...first])];
+ return candidates.slice(0,size);
+}
+function automatic(){
+ const due=dueToday();
+ if(due.length && seen().length>=2 && st.sound){
+  let n=Math.min(suggestBoard(),4);
+  let list=Array.from(new Set([...due,...swap(known()),...swap(seen())])).slice(0,n);
+  return {pool:list,mode:'recall',count:list.length};
+ }
+ return {pool:plan(),mode:'lesson',count:2};
+}
+function soundInputOpen(){
+ if(g.phase!=='listen'||g.byText||!st.sound||voice.ended)return true;
+ // Guard against taps on the recorded lead-in, without scoring children on speed.
+ return voice.currentTime>=.34;
+}
+function readyToRead(){
+ g.ready=false;g.played=false;
+ let firstTurn=!g.step||g.mode==='lesson'&&g.step===2;
+ let label=g.mode==='recall'?'おさらい':g.mode==='match'?'とりきり かるた':'きいて とろう';
+ let index=g.step-(g.mode==='lesson'?2:0),total=g.seq.length-(g.mode==='lesson'?2:0);
+ frame(label,index,total,'volume');
+ say(firstTurn?(g.mode==='recall'?'まえの ふだ、わかるかな？':'ばしょを おぼえよう'):'つぎの ふだだよ',
+  firstTurn?'じゅんびが できたら おしてね':g.mode==='match'?'のこった ふだを みてね':'ならんだ ふだを みてね',true);
+ board();
+ act(btn('read',st.sound?'よんで！':'もじで みる','sun',st.sound?'volume':'book')+
+  (g.mode==='lesson'?'':btn('finish','ここまで','plain')));
+}
+function placeStart(){
+ g.phase='position';g.ready=false;
+ frame('ばしょあて',g.step,g.seq.length,'eye');
+ say('どこに あるかな？','ふだの ばしょを おぼえてね',true);
+ board();act(btn('cover','おぼえた！','sun','eye')+btn('finish','ここまで','plain'));
+}
+function placeCover(){
+ if(g.phase!=='position'||g.locked||g.ready)return;
+ const key=signature(g.n,g.board);
+ say('「<span>'+key+'</span>」は どこ？','ふだを めくってみてね',key.length>2);
+ $$('.board .fuda').forEach((b,i)=>{
+  b.disabled=false;b.classList.add('covered');b.setAttribute('aria-label',(i+1)+'まいめを めくる');
+ });
+ g.ready=true;g.t0=performance.now();
+ act(btn('peek','もういちど みる','','eye')+btn('finish','ここまで','plain'));
+}
+function placeTake(n,el){
+ if(!g.ready||g.locked||g.phase!=='position'||!el.classList.contains('covered'))return;
+ el.classList.remove('covered');el.setAttribute('aria-label',face(n));
+ if(n!==g.n){
+   g.wrong=true;g.help=true;
+   say('ここは「'+signature(n,g.board)+'」','「'+signature(g.n,g.board)+'」も さがしてみよう',true);
+   return;
+ }
+ g.locked=true;log();Garden.bounce();el.classList.add('win');
+ $$('.board .fuda').forEach(b=>b.disabled=true);
+ say(g.wrong||g.help?'みつけたね！':'そこだね！','「'+signature(n,g.board)+'」が あったね');
+ act(btn('next',g.step+1===g.seq.length?'できた！':'つぎへ','main'));
+}
+function routeTask(){
+ if(g.mode==='position') {placeStart();return true}
+ if(g.mode==='paper'){paperTurn();return true}
+ return false;
+}
+function pairLine(n,board){
+ let k=poems[n].key,other=board.find(x=>x!==n&&k.length>1&&k.slice(0,-1)===poems[x].key.slice(0,-1));
+ if(other) return 'さいごの「'+k.at(-1)+'」と「'+poems[other].key.at(-1)+'」を ききわけよう';
+ return 'うたの はじめと ふだの はじめ';
+}
+function similarMenu(){
+ const list=[[15,50],[31,64],[11,76],[7,12],[1,79],[27,49],[42,75],[83,93],[1,15],[20,88],[26,56]];
+ popup('similar','にている ふだ','<p>いっしょに ならべて、ちがう ところを みつけよう。</p><div class="vlist">'+
+ list.map(([a,b],i)=>{
+  let near=i<8;
+  let words=[a,b].map(n=>near?poems[n].key:anchor(n));
+  let cut=0;while(cut<words[0].length&&words[0][cut]===words[1][cut])cut++;
+  let pair=words.map(word=>word.slice(0,cut)+'<span class="accent">'+word.slice(cut)+'</span>').join('　と　');
+  return entry('pair:'+a+','+b,near?'volume':'eye',pair,near?'こえを ききわけよう':'ふだの もじを みくらべよう')
+ }).join('')+'</div><div class="row">'+btn('menu','もどる')+'</div>')
+}
+function paperSetup(){
+ const board=st.picks.length>=2?[...st.picks]:(st.last?.cards?.length>=2?st.last.cards.slice(0,12):first.slice(0,2));
+ paperIds=board.slice(0,12);
+ popup('paper','紙の札で遊ぶ','<p>次の'+paperIds.length+'枚を机の上に並べます。上の句を読み上げたら、お子さんが札を取るのを待ってから答えを開いてください。</p>'+
+ '<div class="tip">'+paperIds.map(n=>n+'番「'+anchor(n)+'」').join('　')+'</div>'+
+ (board.length>12?'<p>選んだ順に最初の12枚で遊びます。</p>':'')+
+ '<div class="row">'+btn('paperBegin','読み手をはじめる','main','volume')+btn('print','札を印刷する')+'</div>'+
+ '<p class="detail">印刷用の札はA4縦、倍率100％を想定しています。切ってお使いください。紙の札で取った結果は画面の成績に入りません。</p>'+
+ '<div class="row">'+btn('pickPaper','使う札を選ぶ')+btn('parent','もどる')+'</div>');
+}
+let paperIds=[],returnPaper=false;
+function printCards(){
+ const box=$('#printout');
+ box.innerHTML=paperIds.map((n,i)=>(i%9===0?'<div class="page">':'')+card(n,0,false,true)+((i+1)%9===0||i===paperIds.length-1?'</div>':'')).join('');
+ dlg.close();window.print();paperSetup();
+}
+function paperTurn(){
+ g.phase='paper';g.locked=false;frame('かみの かるた',g.step,g.seq.length,'volume');
+ say(g.step?'つぎを よむよ':'ふだを ならべてね','とれたら こたえを みてね',true);
+ $('#field').innerHTML='<div class="sheet summary"><h2>みみを すましてね</h2><p>みつけたら ふだを とろう。</p></div>';
+ act(btn('paperRead','よんで！','sun','volume')+btn('paperEnd','おしまい','plain'));
+}
+function paperRead(){
+ if(g.phase!=='paper'||g.locked)return;
+ full(g.n,'kami');
+ say('どの ふだかな？','かみの ふだを とってね');
+ act(btn('paperRead','もういちど','','volume')+btn('paperAnswer','こたえ','main')+btn('paperEnd','おしまい','plain'));
+}
+function paperAnswer(){
+ if(g.phase!=='paper'||g.locked)return;
+ stop();g.locked=true;let p=poems[g.n];Garden.mood(p);
+ say('「'+p.key+'」で「'+anchor(g.n)+'」','「'+p.upper[0]+'」の うた',true);
+ $('#field').innerHTML='<div class="note"><div class="single">'+card(g.n,0,false,true)+'</div><div class="sheet">'+waka(g.n)+'<div class="short">'+p.q[0]+'</div></div></div>';
+ act(btn('full','ぜんぶ きく','','volume')+btn('next',g.step===g.seq.length-1?'おしまい':'つぎへ','main'));
+}
+function paperEnd(){
+ stop();g.phase='paperEnd';g.locked=true;Garden.bounce();frame('かみの かるた',0,0,'flower');
+ say('おつかれさま！','いっしょに あそんでくれて ありがとう',true);
+ $('#field').innerHTML='<div class="sheet summary"><h2>きょうの ふだ</h2><div class="row">'+g.pool.map(n=>btn('detail:'+n,poems[n].key+' ・ '+anchor(n))).join('')+'</div></div>';
+ act(btn('again','もういちど')+btn('fresh','がめんで あそぶ','main'));
+}
+function gardenPage(n=0){
+ let start=Math.max(0,Math.min(9,n));
+ let arr=order.slice(start*10,start*10+10),total=known().length;
+ popup('garden','うたの にわ','<div class="garden-top"><strong>さいた はな　'+total+' / 100</strong><span>'+ (start+1)+' / 10 の にわ</span></div>'+
+ '<canvas class="grove" role="img" aria-label="10この うたの はな"></canvas>'+
+ '<p class="detail">であったら めが でるよ。こえだけで とれたら はな。ちがう ひにも とれたら きらきら。</p>'+
+ '<div class="flowers">'+arr.map((k,i)=>{
+  let stage=medal(k);
+  return '<button class="plant state-'+stage+'" data-act="plant:'+k+'"><b>'+(i+1)+'</b> '+poems[k].upper[0]+'<small>'+['たね','ふたば','さいた！','きらきら'][stage]+'</small></button>'
+ }).join('')+'</div><div class="row">'+(start?btn('grove:'+(start-1),'まえの にわ'):'')+(start<9?btn('grove:'+(start+1),'つぎの にわ'):'')+btn('gardenPlay:'+start,'ここで あそぶ','main')+'</div>');
+ Orchard.paint($('.grove'),arr.map(medal),start%4);
+ gardenIndex=start;
+}
+let gardenIndex=0;
+function grow(n,before){
+ const after=medal(n);
+ if(after<2||after<=before)return;
+ g.bloomed.push({n,stage:after});
+}
+function showGarden(counts){
+ let target=g.bloomed.at(-1)?.n || counts[0] || 87;
+ let page=Math.floor(order.indexOf(target)/10);
+ let items=order.slice(10*page,10*page+10);
+ let name=g.bloomed.length?(g.bloomed.some(e=>e.stage===3)?'おはなが かがやいたよ！':'おはなが さいたよ！'):'うたの にわ';
+ let sheet=$('.summary');
+ let open=document.createElement('button');open.className='garden-mini';open.dataset.act='grove:'+page;
+ open.innerHTML='<canvas aria-hidden="true"></canvas><span>'+name+'　'+known().length+' / 100</span>';
+ sheet.prepend(open);Orchard.paint(open.querySelector('canvas'),items.map(medal),page%4);
+}
+function friendPicker(){
+ popup('friend','だれと あそぶ？','<p>すきな こを えらんでね。</p><div class="friends">'+[['usagi','うさぎ'],['neko','ねこ'],['kuma','くま']].map(([v,l])=>
+ '<button data-act="pet:'+v+'" aria-pressed="'+(st.pet===v)+'"><canvas width="48" height="52" aria-hidden="true"></canvas>'+l+'</button>').join('')+'</div>');
+ $$('.friends canvas').forEach(can=>Garden.portrait(can,can.parentNode.dataset.act.split(':')[1]));
+}
+

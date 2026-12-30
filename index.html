@@ -1178,10 +1178,10 @@
         </span>
       </a>
 
-      <a class="card c-hyakunin" href="hyakunin.html" aria-label="ひゃくにん いっしゅで あそぶ">
+      <a class="card c-hyakunin" href="hyakunin.html?v=karuta1" aria-label="かるたびよりで ひゃくにんいっしゅを あそぶ">
         <span class="ico" aria-hidden="true">🎋</span>
-        <span class="name"><span class="w">ひゃくにん</span> <span class="w">いっしゅ</span></span>
-        <span class="desc"><span class="w">うさぎひめと</span> <span class="w">かるた</span> <span class="w">しょうぶ！</span></span>
+        <span class="name"><span class="w">かるたびより</span></span>
+        <span class="desc"><span class="w">きいて</span> <span class="w">とろう！</span> <span class="w">ひゃくにんいっしゅ</span></span>
         <span class="prog" data-app="hyakunin" aria-hidden="true">
           <span class="pbar"><i></i></span>
           <span class="ptxt">これから！</span>
@@ -1355,6 +1355,8 @@
     /* Shared players */
     var SH_P = 'wakuwaku-park:players';
     var SH_C = 'wakuwaku-park:current';
+    var UTAFUDA = 'hyakunin-isshu-v2:utafuda:';
+    var UTAFUDA_GUEST = 'hyakunin-isshu-v2:guest';
     var P_ICONS = ['🐰', '🌸', '🍡', '🌙', '⭐', '🍓', '🐱', '🐶'];
     var P_MAX = 8;
     var SHARED = [];
@@ -1601,18 +1603,25 @@
 
     function refreshShared() {
       SHARED = readShared();
-      if (!byIdP(SHARED, CUR_ID)) {
+      if (gatherShared()) {
+        writeShared(SHARED);
+      }
+      // ゲーム内での切り替えや、CSVから復元した選択をホームにも反映する。
+      var selected = byIdP(SHARED, getRaw(SH_C) || '');
+      if (selected) {
+        CUR_ID = selected.id;
+      } else if (!byIdP(SHARED, CUR_ID)) {
         var g = guessPlayer() || SHARED[0] || null;
         CUR_ID = g ? g.id : '';
         if (CUR_ID) {
           setRaw(SH_C, CUR_ID);
         }
       }
-      if (gatherShared()) {
-        writeShared(SHARED);
-      }
       renderPills();
       renderBadges();
+      if (pm && pm.classList.contains('open')) {
+        renderSummary();
+      }
     }
 
     /* Storage prefixes */
@@ -1654,7 +1663,7 @@
       'kotoba-gacha-v2': 'こくご クイズ',
       'sansu-board-v2': 'さんすう ボード',
       'shiritori-robot-v3': 'しりとり ロボ',
-      'hyakunin-isshu-v2': 'ひゃくにん いっしゅ',
+      'hyakunin-isshu-v2': 'ひゃくにん いっしゅ（旧版）',
       'todofuken-map-v1': 'にほんちず パズル',
       'todofuken-sugoroku-v2': 'にほんいっしゅう クイズ',
       'todofuken-puzzle-v1': 'にほんいっしゅう クイズ',
@@ -1802,27 +1811,49 @@
       return out;
     }
 
+    function hyakuninCounts(old, game) {
+      var count = { old: 0, solo: 0, total: 0 };
+      for (var i = 1; i <= 100; i++) {
+        var collected = old && ((old.cleared && old.cleared[i]) || (old.learned && old.learned[i]));
+        var solo = game && game.scores && game.scores[i] && game.scores[i].listen > 0;
+        if (collected) { count.old++; }
+        if (solo) { count.solo++; }
+        if (collected || solo) { count.total++; }
+      }
+      return count;
+    }
+
+    function legacyHyakuninPlayer(list, person) {
+      var hit = byIdP(list, person.id);
+      if (hit) { return hit; }
+      // 旧版だけ別IDのことがある。両名簿で一意な完全一致だけを結び付ける。
+      var name = nrmName(person.name);
+      function exact(p) { return nrmName(p.name) === name; }
+      var matches = list.filter(exact);
+      if (!name || matches.length !== 1 || SHARED.filter(exact).length !== 1 ||
+          byIdP(SHARED, matches[0].id)) {
+        return null;
+      }
+      return matches[0];
+    }
+
     function hyakuninRows() {
       var pl = asPlayers('hyakunin-isshu-v2:players'),
         out = [];
-      for (var i = 0; i < pl.length; i++) {
-        var s = readJSON('hyakunin-isshu-v2:p:' + pl[i].id) || {};
-        var set = {},
-          a1 = keysOf(s.cleared),
-          a2 = keysOf(s.learned),
-          j;
-        for (j = 0; j < a1.length; j++) {
-          set[a1[j]] = 1;
-        }
-        for (j = 0; j < a2.length; j++) {
-          set[a2[j]] = 1;
-        }
-        var n = Object.keys(set).length;
+      for (var i = 0; i < SHARED.length; i++) {
+        var person = SHARED[i];
+        var previous = legacyHyakuninPlayer(pl, person);
+        var old = previous && readJSON('hyakunin-isshu-v2:p:' + previous.id);
+        var game = readJSON(UTAFUDA + person.id);
+        if (!old && !game && !previous) { continue; }
+        var count = hyakuninCounts(old, game);
         out.push({
-          icon: pl[i].icon || '🎋',
-          who: pl[i].name,
-          n: n,
-          memo: 'おぼえた ' + n + ' / 100'
+          sid: person.id,
+          icon: person.icon || '🎋',
+          who: person.name,
+          n: count.total,
+          memo: '自力で取れた ' + count.solo + '枚' + (count.old ?
+            '・旧版で集めた ' + count.old + '枚（重複を除き ' + count.total + '枚）' : '')
         });
       }
       return out;
@@ -2054,7 +2085,8 @@
           if (rows[j].n > best) {
             best = rows[j].n;
           }
-          if (mn && sameName(rows[j].who, mn) && rows[j].n > mine) {
+          var isMine = id === 'hyakunin' ? me && rows[j].sid === me.id : mn && sameName(rows[j].who, mn);
+          if (isMine && rows[j].n > mine) {
             mine = rows[j].n;
           }
         }
@@ -2106,7 +2138,7 @@
       sansu: 'さんすう ボード',
       tashizan: 'たしざん くく',
       shiritori: 'しりとり ロボ',
-      hyakunin: 'ひゃくにん いっしゅ',
+      hyakunin: 'かるたびより（百人一首）',
       todofuken: 'にほんちず パズル',
       kokki: 'せかいの こっき',
       zukei: 'つみき＆てんかいず'
@@ -2244,7 +2276,12 @@
             (d && Array.isArray(d.cleared) ? d.cleared.length : 0) + ' / 3';
         }
       } else if (p === 'hyakunin-isshu-v2') {
-        if (k === 'hyakunin-isshu-v2:players') {
+        if (k === UTAFUDA_GUEST || k.indexOf(UTAFUDA) === 0) {
+          id = k.slice(UTAFUDA.length);
+          app = 'かるたびより（百人一首）';
+          who = k === UTAFUDA_GUEST ? 'ゲスト' : 'プレイヤー「' + playerName(SH_P, id) + '」';
+          memo = '自力で取れた ' + hyakuninCounts(null, d).solo + ' / 100';
+        } else if (k === 'hyakunin-isshu-v2:players') {
           who = 'プレイヤー一覧';
           memo = (Array.isArray(d) ? d.length : 0) + '人';
         } else if (k === 'hyakunin-isshu-v2:current') {
@@ -2252,18 +2289,8 @@
           memo = 'ID: ' + raw;
         } else if (k.indexOf(':p:') > 0) {
           id = k.slice(k.indexOf(':p:') + 3);
-          var set = {},
-            a1 = keysOf(d && d.cleared),
-            a2 = keysOf(d && d.learned),
-            j;
-          for (j = 0; j < a1.length; j++) {
-            set[a1[j]] = 1;
-          }
-          for (j = 0; j < a2.length; j++) {
-            set[a2[j]] = 1;
-          }
           who = 'プレイヤー「' + playerName('hyakunin-isshu-v2:players', id) + '」';
-          memo = 'おぼえた ' + Object.keys(set).length + ' / 100';
+          memo = '旧版で集めた ' + hyakuninCounts(d, null).old + ' / 100';
         } else {
           who = 'きろく';
           memo = '';
@@ -2579,10 +2606,17 @@
     }
 
     function rawIsValid(key, raw) {
+      var karuta = key === UTAFUDA_GUEST || key.indexOf(UTAFUDA) === 0;
       try {
-        JSON.parse(raw);
+        var d = JSON.parse(raw);
+        if (karuta) {
+          return !!(key !== UTAFUDA && d && d.scores &&
+            typeof d.scores === 'object' && !Array.isArray(d.scores));
+        }
         return true;
-      } catch (e) {}
+      } catch (e) {
+        if (karuta) { return false; }
+      }
       return /:current$/.test(key) || /-muted$/.test(key);
     }
 
@@ -2778,8 +2812,6 @@
       confirmBox.hidden = true;
       fileInput.value = '';
       refreshShared();
-      renderSummary();
-      renderBadges();
       say(n + '件のきろくを ふっかつ しました！');
     });
 
@@ -2982,6 +3014,7 @@
     renderPills();
     renderBadges();
     window.addEventListener('storage', refreshShared);
+    window.addEventListener('pageshow', refreshShared);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) {
         refreshShared();
@@ -3044,3 +3077,4 @@
   </script>
 </body>
 </html>
+
