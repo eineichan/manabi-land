@@ -77,7 +77,7 @@ function placeTake(n,el){
    say('ここは「'+signature(n,g.board)+'」','「'+signature(g.n,g.board)+'」も さがしてみよう',true);
    return;
  }
- g.locked=true;log();Garden.bounce();el.classList.add('win');
+ g.locked=true;if(st.sound&&typeof playTakeSound==='function')playTakeSound();log();Garden.bounce();el.classList.add('win');
  $$('.board .fuda').forEach(b=>b.disabled=true);
  say(g.wrong||g.help?'みつけたね！':'そこだね！','「'+signature(n,g.board)+'」が あったね');
  act(btn('next',g.step+1===g.seq.length?'できた！':'つぎへ','main'));
