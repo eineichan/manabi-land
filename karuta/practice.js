@@ -11,7 +11,7 @@ const dueToday = () => seen().filter(n=>score(n).last<tickDay() && score(n).revi
  .sort((a,b)=>score(a).review-score(b).review || score(b).err-score(a).err);
 const seasonalSteps=[2,4,6,8,12];
 function suggestBoard(){
- const learned=known(), attempts=st.log.filter(e=>e.phase==='listen'&&!e.byText);
+ const learned=known(), attempts=st.log.filter(e=>e.phase==='listen'&&!e.byText&&!e.model&&!e.solo);
  let count=2;
  for (const size of seasonalSteps.slice(1)){
   const recent=attempts.filter(e=>e.size>=count).slice(-Math.min(6,count+2));
@@ -27,31 +27,45 @@ function nextSet(){
  if(candidates.length<2)candidates=[...new Set([...candidates,...seen(),...first])];
  return candidates.slice(0,size);
 }
-function automatic(){
- const due=dueToday();
- if(due.length && seen().length>=2 && st.sound){
-  let n=Math.min(suggestBoard(),4);
-  let list=Array.from(new Set([...due,...swap(known()),...swap(seen())])).slice(0,n);
-  return {pool:list,mode:'recall',count:list.length};
+// Two small sets introduce cards. Mix familiar cards back in for a short
+// listening round, with more choices only after independent catches.
+function automatic(run){
+ const due=dueToday(),familiar=known(),size=Math.min(6,suggestBoard());
+ if(st.sound&&((!run.started&&due.length&&seen().length>=2)||
+    (run.sets>=2&&size>=4&&familiar.length>=size))){
+  const pool=[...new Set([...due,...swap(familiar.filter(n=>score(n).err)),...swap(familiar),...swap(seen())])].slice(0,size);
+  run.sets=0;
+  return {pool,mode:'recall',count:pool.length};
  }
  return {pool:plan(),mode:'lesson',count:2};
 }
 function soundInputOpen(){
  if(g.phase!=='listen'||g.byText||!st.sound||voice.ended)return true;
  // Guard against taps on the recorded lead-in, without scoring children on speed.
- return voice.currentTime>=.34;
+ return voice.currentTime>=poems[g.n].bounds[0]+.07;
 }
 function readyToRead(){
  g.ready=false;g.played=false;
- let firstTurn=!g.step||g.mode==='lesson'&&g.step===2;
- let label=g.mode==='recall'?'おさらい':g.mode==='match'?'とりきり かるた':'きいて とろう';
- let index=g.step-(g.mode==='lesson'?2:0),total=g.seq.length-(g.mode==='lesson'?2:0);
- frame(label,index,total,'volume');
- say(firstTurn?(g.mode==='recall'?'まえの ふだ、わかるかな？':'ばしょを おぼえよう'):'つぎの ふだだよ',
-  firstTurn?'じゅんびが できたら おしてね':g.mode==='match'?'のこった ふだを みてね':'ならんだ ふだを みてね',true);
+ if(g.run){
+  practiceFrame();
+  board();
+  if(!g.run.started){
+   say(st.sound?'よんでも いい？':'ふだを みてね');
+   act(btn('read',st.sound?'よんで！':'はじめる','sun first-read',st.sound?'volume':'play'));
+  }else{
+   const changed=!g.step||g.mode==='lesson'&&g.step===2;
+   say(changed?'ふだを みてね':st.sound?'きいてね':'みてね');
+   practiceControls(false);
+   // Only deal changes need a moment to scan the board.
+   schedule(changed?950:90,read);
+  }
+  return;
+ }
+ const label=g.mode==='match'?'とりきり かるた':st.sound?'きいて とろう':'みて とろう';
+ frame(label,g.step,g.seq.length,st.sound?'volume':'book');
+ say(!g.step?'ふだを みてね':'つぎの ふだだよ');
  board();
- act(btn('read',st.sound?'よんで！':'もじで みる','sun',st.sound?'volume':'book')+
-  (g.mode==='lesson'?'':btn('finish','ここまで','plain')));
+ act(btn('read',st.sound?'よんで！':'もじで みる','sun',st.sound?'volume':'book')+btn('finish','ここまで','plain'));
 }
 function placeStart(){
  g.phase='position';g.ready=false;
@@ -86,11 +100,6 @@ function routeTask(){
  if(g.mode==='position') {placeStart();return true}
  if(g.mode==='paper'){paperTurn();return true}
  return false;
-}
-function pairLine(n,board){
- let k=poems[n].key,other=board.find(x=>x!==n&&k.length>1&&k.slice(0,-1)===poems[x].key.slice(0,-1));
- if(other) return 'さいごの「'+k.at(-1)+'」と「'+poems[other].key.at(-1)+'」を ききわけよう';
- return 'うたの はじめと ふだの はじめ';
 }
 function similarMenu(){
  const list=[[15,50],[31,64],[11,76],[7,12],[1,79],[27,49],[42,75],[83,93],[1,15],[20,88],[26,56]];
@@ -135,7 +144,7 @@ function paperAnswer(){
  if(g.phase!=='paper'||g.locked)return;
  stop();g.locked=true;let p=poems[g.n];Garden.mood(p);
  say('「'+p.key+'」で「'+anchor(g.n)+'」','「'+p.upper[0]+'」の うた',true);
- $('#field').innerHTML='<div class="note"><div class="single">'+card(g.n,0,false,true)+'</div><div class="sheet">'+waka(g.n)+'<div class="short">'+p.q[0]+'</div></div></div>';
+ $('#field').innerHTML='<div class="note"><div class="single">'+card(g.n,anchor(g.n).length,false,true)+'</div></div>';
  act(btn('full','ぜんぶ きく','','volume')+btn('next',g.step===g.seq.length-1?'おしまい':'つぎへ','main'));
 }
 function paperEnd(){

@@ -208,3 +208,37 @@ nav button{min-width:35px}nav{gap:8px}nav button b{font-size:11px}nav button:las
 @media(max-width:900px){.park-link{flex-direction:column;gap:0;font-size:12px;margin-right:0;padding-right:8px}}
 @media(max-width:520px){.brand{max-width:none;font-size:clamp(13px,3.8vw,16px);letter-spacing:0}.park-link{padding-right:4px;border:0;font-size:11px}}
 @media(max-width:370px){header{padding:0 2vw}.brand span{display:none}.park-link{padding:0 5px}}
+
+/* Keep the two cards and replay controls in place while the reader speaks. */
+body:has(#mat[data-listening="true"]){--hill:clamp(152px,25svh,268px)}
+#mat[data-listening="true"]{gap:clamp(12px,2.1svh,24px);padding-block:clamp(14px,2.3svh,27px) max(22px,env(safe-area-inset-bottom))}
+#mat[data-listening="true"] .session{min-height:1.5em;font-size:clamp(15px,1.45vw,20px);color:#645338;letter-spacing:.03em}
+#mat[data-listening="true"] #actions{min-height:60px;gap:clamp(10px,1.8vw,22px)}
+#mat[data-listening="true"] .btn:disabled{opacity:.8}
+#mat #actions .first-read{min-width:min(100%,290px);font-size:clamp(22px,2vw,28px);letter-spacing:.08em;min-height:58px;padding-block:5px}
+.extra{padding-top:12px;border-top:2px dashed #dbcda9}
+.extra .vlist,details p{margin-top:14px}
+summary{cursor:pointer;min-height:40px;display:list-item;line-height:2.25}
+@media(max-width:550px){
+ #mat[data-listening="true"] #actions{gap:2.3vw}
+ #mat[data-listening="true"] #actions .btn:not(.first-read){padding-inline:2.8vw;font-size:clamp(14px,4vw,17px);letter-spacing:0;gap:.35em}
+ #mat[data-listening="true"] #actions .btn.plain{padding-inline:1vw}
+ #mat #actions .first-read{min-width:65%}
+}
+@media(max-height:630px) and (orientation:landscape){
+ body:has(#mat[data-listening="true"]){--hill:clamp(88px,26svh,130px)}
+ #mat[data-listening="true"]{padding-block:8px 13px;gap:8px}
+ #mat[data-listening="true"] .session{display:none}
+ #mat[data-listening="true"] #actions{min-height:44px}
+ #mat #actions .first-read{min-height:44px;font-size:19px;min-width:195px}
+}
+@media(max-height:760px) and (orientation:portrait){
+ body:has(#mat[data-listening="true"]){--hill:clamp(112px,19.5svh,149px)}
+ #mat[data-listening="true"] .session{min-height:1.6em}
+ #mat[data-listening="true"]{padding-top:11px;gap:13px}
+}
+@media(max-height:640px) and (orientation:portrait){
+ #mat[data-listening="true"] .session{display:none}
+ #mat[data-listening="true"]{padding-top:16px}
+ #say h1.long{font-size:16px}
+}
