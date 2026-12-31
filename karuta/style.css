@@ -219,6 +219,10 @@ body:has(#mat[data-listening="true"]){--hill:clamp(152px,25svh,268px)}
 }
 #mat[data-listening="true"] #actions .btn{padding-inline:0;white-space:nowrap}
 #mat[data-listening="true"] [data-act="full"]{grid-column:2/4}
+#mat[data-listening="true"] #actions:has([data-act="recap"]) [data-act="full"]{grid-column:auto}
+#say h1.long:has(br){font-size:clamp(16px,2vw,25px);line-height:1.26}
+#say h1.long:has(br) span{font-size:1em}
+#say h1.long:has(br)+p{margin-top:1px}
 #mat[data-listening="true"] [data-act="next"]{font-size:clamp(19px,1.6vw,25px)}
 #mat[data-listening="true"] .btn:disabled{opacity:.8}
 #mat #actions .first-read{min-width:min(100%,290px);font-size:clamp(22px,2vw,28px);letter-spacing:.08em;min-height:58px;padding-block:5px}
@@ -230,6 +234,7 @@ summary{cursor:pointer;min-height:40px;display:list-item;line-height:2.25}
  #mat[data-listening="true"] #actions .btn:not(.first-read){font-size:clamp(14px,4vw,17px);letter-spacing:0;gap:.3em}
  #mat[data-listening="true"] #actions .btn.main{font-size:clamp(17px,4.8vw,21px)}
  #mat[data-listening="true"] #actions .btn:not([data-act="full"],.first-read) i{display:none}
+ #mat[data-listening="true"] #actions:has([data-act="recap"]) .btn i{display:none}
  #mat #actions .first-read{min-width:65%}
 }
 @media(max-height:630px) and (orientation:landscape){

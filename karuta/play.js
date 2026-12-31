@@ -88,7 +88,7 @@ addEventListener('pointerup',primeTakeSound,{passive:true});
 addEventListener('keydown',primeTakeSound);
 addEventListener('pagehide',stopTakeSound);
 function soundIcon(){$('#volume').innerHTML=ico(st.sound?'volume':'off');$('#volume').setAttribute('aria-label',st.sound?'おとを けす':'おとを だす')}
-function stop(){aKey++;voice.onplaying=voice.onended=voice.onerror=null;voice.pause();clearTimeout(readTimer)}
+function stop(){aKey++;voice.onplaying=voice.ontimeupdate=voice.onended=voice.onerror=null;voice.pause();clearTimeout(readTimer)}
 function speak(n,part='voice',start,fail){
  stop();let key=aKey,bad=()=>{if(key!==aKey)return;stop();if(fail)fail();else toast('こえが でなかったよ。もういちど おしてね。')};
  if(!st.sound){if(fail)fail();return}
@@ -119,18 +119,19 @@ function frame(title,idx=0,total=0,icon='flower'){
 function act(s){$('#actions').innerHTML=s}
 function advance(){
  if(g.run){
-  if(g.run.started)begin(g.mode,null,g.count,g.run);
+  if(g.run.started)begin(g.mode,null,g.run.adaptive?practiceSize():g.count,g.run);
  }else if(g.locked){g.step++;next()}
 }
 function practiceFrame(){
  const {rotation,taken}=g.run;
- const position=rotation.at+' / '+rotation.deck.length;
+ const position=g.recap?'おさらい':rotation.at+' / '+rotation.deck.length;
  $('#steps').innerHTML='<span>'+position+'</span>'+(taken?'<span class="caught">とれた　'+taken+'まい</span>':'');
 }
 function practiceControls(){
  const listen=g.locked?btn('full','うたを きく','','volume'):
   btn('read','もういちど','',st.sound?'volume':'eye')+btn('hint','ヒント','','bulb');
- act(btn('pause','やすむ','plain')+listen+btn('next','つぎへ','main'));
+ const review=reviewChoice()?btn('recap','おさらい'):'';
+ act(btn('pause','やすむ','plain')+listen+review+btn('next','つぎへ','main'));
 }
 function pausePractice(){
  if(!g.run)return;
@@ -139,7 +140,8 @@ function pausePractice(){
 }
 function cue(n,sub=''){
  const start=signature(n,g.board),sound=poems[n].key;
- say('<span>'+sound+'</span> → <span>'+start+'</span>',sub,sound.length+start.length>5);
+ const length=sound.length+start.length;
+ say('<span>'+sound+'</span>'+(length>7?'<br>':' ')+'→ <span>'+start+'</span>',sub,length>5);
 }
 function accents(correct=false){
  $$('.board .fuda').forEach(el=>{
@@ -185,13 +187,13 @@ function waka(n,show=true,k=false){
  return '<div class="waka">'+lines+'<br>'+(show?low.map(v=>'<span>'+v+'</span>').join(''):'<span>　　　＊　＊　＊</span>')+'</div>'
 }
 const seen=()=>order.filter(n=>score(n).seen||score(n).attempts);
-function newRun(started=false,taken=0,pool=ids){
+function newRun(started=false,taken=0,pool=ids,adaptive=true){
  const all=pool.length===ids.length;
  const rotation=(all&&st.rotation)||{deck:[],at:0,last:[]};
- return {started,taken,pool,rotation,all};
+ return {started,taken,pool,rotation,all,adaptive,reviewAt:-Infinity};
 }
 function train(pool,count=pool.length,model=false){
- begin(model?'lesson':'listen',null,count,newRun(true,0,pool));
+ begin(model?'lesson':'listen',null,count,newRun(true,0,pool,false));
 }
 // A single poem opened from the book starts a full deck with that poem.
 function startWith(n){
@@ -199,12 +201,12 @@ function startWith(n){
  run.rotation={deck:[n,...swap(ids.filter(k=>k!==n))],at:0,last:[]};
  begin('lesson',null,2,run);
 }
-function begin(mode='auto',pool=null,count=2,run=null){
- if(mode==='auto'){mode='lesson';run=newRun()}
+function begin(mode='auto',pool=null,count=2,run=null,recap=null){
+ if(mode==='auto'){mode='lesson';run=newRun();count=practiceSize()}
  stop();if(dlg.open)dlg.close();
  let b,seq;
  if(run){
-  // Only an explicit retry supplies the board. Next always deals once.
+  // A requested review or replay has its own board and leaves the deck alone.
   b=pool||deal(run,count);
   seq=[b[0]];
  }else{
@@ -214,7 +216,12 @@ function begin(mode='auto',pool=null,count=2,run=null){
   const takeAll=mode==='match'||mode==='paper';
   seq=swap(b).slice(0,takeAll?b.length:Math.min(6,b.length));
  }
- g={mode,run,seq,board:swap(b),step:0,events:[],n:seq[0],removed:[],bloomed:[],pool:b,count:b.length};
+ const cards=swap(b);
+ if(recap&&cards[recap.slot]===seq[0]){
+  const j=(recap.slot+1)%cards.length;
+  [cards[recap.slot],cards[j]]=[cards[j],cards[recap.slot]];
+ }
+ g={mode,run,recap,seq,board:cards,step:0,events:[],n:seq[0],removed:[],bloomed:[],pool:b,count:b.length};
  Garden.set(st.pet);soundIcon();window.scrollTo(0,0);next();
 }
 function next(){
@@ -238,7 +245,7 @@ function next(){
  g.t0=performance.now();return
  }
  g.phase='listen';
- g.model=g.mode==='lesson'&&!score(n).seen&&!score(n).attempts;
+ g.clueAt=!g.recap&&!score(n).seen&&!score(n).attempts?2:poems[n].bounds[2];
  readyToRead()
 }
 function read(){
@@ -258,10 +265,11 @@ function read(){
   g.t0=performance.now()+(text?0:(p.bounds[0]-.022)*1000/st.speed);
   $$('.board .fuda').forEach(b=>b.disabled=false);
   if(g.run)practiceFrame();
-  if(g.model||g.help){
-   g.help=true;cue(n,'この ふだは どこ？');accents();
+  if(g.help||(text&&g.mode==='lesson')){
+   g.help=true;cue(n);accents();
   }else if(text)say('「<span>'+p.key+'</span>」',st.sound?'こえが でないよ':'どの ふだかな？',p.key.length>3);
   else say(g.count===2?'どっち？':'どれかな？');
+  if(g.mode==='lesson'&&!text)followReading();
   if(g.run)$$('#actions [data-act="read"],#actions [data-act="hint"]').forEach(b=>b.disabled=false);
   else act(btn('read','もういちど','',st.sound?'volume':'book')+btn('hint','ヒント','','bulb'));
  }
@@ -271,11 +279,12 @@ function read(){
   practiceControls();
   $$('#actions [data-act="read"],#actions [data-act="hint"]').forEach(b=>b.disabled=true);
  }else act(btn('read','もういちど','','volume'));
- speak(n,'kami',()=>enable(false),()=>enable(true))
+ speak(n,g.mode==='lesson'?'voice':'kami',()=>enable(false),()=>enable(true))
 }
 function hint(){
  if(!g.ready||g.locked||!['look','listen'].includes(g.phase))return;
  const more=g.help,key=mark(g.n,g.board);g.help=true;
+ g.requested=true;
  if(g.phase==='listen'){
   cue(g.n,more?'ここだよ':'みぎうえを みてね');accents();
  }else say('「<span>'+key+'</span>」を さがして','',key.length>2);
@@ -290,11 +299,11 @@ function log(){
  const before=medal(n);
  const activeSize=g.count-g.removed.length;
  const solo=phase==='listen'&&activeSize===1;
- const clean=!g.model&&!g.help&&!g.wrong&&!g.repeat&&!g.byText&&!solo&&elapsed>=0;
+ const clean=!g.help&&!g.wrong&&!g.repeat&&!g.byText&&!solo&&elapsed>=0;
  const ms=clean&&elapsed<30000?Math.round(elapsed):null;
  if(phase==='look'&&clean)s.look++;
  if(phase==='position'&&clean)s.position=(s.position||0)+1;
- if(phase==='listen'&&!g.model&&!solo&&!g.byText){
+ if(phase==='listen'&&!solo&&!g.byText){
   s.attempts++;s.last=day;
   if(clean){
    s.listen++;s.err=0;
@@ -303,13 +312,22 @@ function log(){
   }else{s.err++;s.review=day}
  }
  st.scores[n]=s;
- let e={n,phase,clean,model:!!g.model,ms,day,size:activeSize,help:g.help,wrong:g.wrong,byText:g.byText,solo,speed:st.speed};
+ let e={n,phase,clean,ms,day,size:activeSize,help:g.help,wrong:g.wrong,byText:g.byText,solo,speed:st.speed};
+ if(g.run?.adaptive&&phase==='listen'){
+  e.auto=true;e.recap=!!g.recap;e.slot=g.board.indexOf(n);
+  e.found=!g.wrong&&!g.requested&&!g.pointed&&!g.repeat&&!g.byText;
+ }
  st.log=[...st.log.slice(-399),e];g.events.push(e);grow(n,before);save();
 }
 function take(n,el){
  if(g.phase==='position')return placeTake(n,el);
  if(!g.ready||g.locked||!['look','listen'].includes(g.phase))return;
- if(!soundInputOpen()){g.repeat=true;return}
+ if(!soundInputOpen()){
+  g.repeat=true;
+  if(!g.help)say('きいてね');
+  return
+ }
+ updateClue(voice.ended);
  if(n!==g.n){g.wrong=true;hint();return}
  g.locked=true;stop();if(st.sound)playTakeSound();log();Garden.bounce();el.classList.add('win');
  let was=g.phase;
@@ -350,8 +368,8 @@ function summary(){
  $('#field').innerHTML='<div class="sheet summary"><h2>'+label+'</h2><div class="row badges">'+counts.slice(0,4).map(n=>btn('detail:'+n,poems[n].key+' ・ '+anchor(n))).join('')+'</div></div>';
  showGarden(counts);
  let chosen=g.mode==='look'||g.mode==='position'?btn('sameSound','この ふだを きく','main','volume'):
-   size>2?btn('challenge',size+'まいで あそぶ','main','game'):btn('fresh','つぎの 2まい','main');
- act(btn('again','もういちど')+chosen+(size>2&&!['look','position'].includes(g.mode)?btn('fresh','おまかせ 2まい'):'')+btn('rest','おやすみ','plain'))
+   size>2?btn('challenge',size+'まいで あそぶ','main','game'):btn('fresh','おまかせで あそぶ','main');
+ act(btn('again','もういちど')+chosen+(size>2&&!['look','position'].includes(g.mode)?btn('fresh','おまかせ'):'')+btn('rest','おやすみ','plain'))
 }
 
 let modal='',backPage='',find='',filter='all',sel=0,hideLow=false,useK=false;
@@ -377,7 +395,7 @@ function close(){
 const entry=(k,ic,t,l)=>'<button data-act="'+k+'" class="item">'+ico(ic)+'<b>'+t+'<small>'+l+'</small></b></button>';
 function menu(){
  popup('menu','ふだを えらぶ','<div class="vlist">'+
- entry('auto','volume','おまかせ','100しゅを 2まいずつ。はじめての うたは ヒントつき')+
+ entry('auto','volume','おまかせ','はじめは 2まい。まよったら ヒントが でるよ')+
  entry('setup:listen','game','こえだけで とる','ふだの かずを えらべるよ')+
  '</div><div class="row">'+btn('close','つづける','main')+btn('book','うたずかん','','book')+'</div>'+
  '<details class="extra"><summary>ほかの れんしゅう</summary><div class="vlist">'+
@@ -396,7 +414,7 @@ function setup(){
  let pool=source(),counts=[2,4,6,8,12].filter(x=>x<=pool.length);
  if(!counts.includes(cfg.count))cfg.count=counts.at(-1)||2;
  const titles={look:'もじさがし',position:'ばしょあて',match:'とりきり かるた',listen:'こえだけで とる'};
- const info={look:'みほんと おなじ もじを さがしてね。',position:'ばしょを おぼえたら、うらがえして あてよう。',match:'とった ふだは きえるよ。さいごの 1まいまで とってみよう。',listen:'「つぎへ」で つぎの うたを よむよ。'};
+ const info={look:'みほんと おなじ もじを さがしてね。',position:'ばしょを おぼえたら、うらがえして あてよう。',match:'とった ふだは きえるよ。さいごの 1まいまで とってみよう。',listen:'うえのく だけを よむよ。「つぎへ」で すすもう。'};
  const ranges=[['all','100しゅ ぜんぶ'],['suggest','おすすめ'],['one','1もじで わかる 7まい'],['seen','であった ふだ'],['pick','えらんだ ふだ'],...(player().legacy.length>=2?[['prior','まえの かるたの ふだ']]:[]),['review','おさらい']];
  const scope=ranges.find(([key])=>key===cfg.range)?.[1]||'どの ふだに する？';
  popup('setup',titles[cfg.type],'<p>'+info[cfg.type]+'</p>'+
@@ -453,11 +471,11 @@ function parent(){
  (player().legacy.length?'<p class="detail">前の百人一首で集めた '+player().legacy.length+' 枚は、「ふだ」から選べます。ここで声だけで取れた札は別に数えます。</p>':'')+
  '<div class="row">'+btn('picker','知っている歌を選ぶ','main')+btn('paperSetup','紙の札で遊ぶ')+'</div>'+
  '<div class="tip"><b>今日の声かけ</b><p>'+KarutaPark.html(latest)+'</p></div>'+
- '<p>まずは紙の札も2枚だけ。読む前に「'+f+'の札はどこだっけ？」と指で確かめてから「'+word+'」と読んでみてください。場所を入れ替えてもう一回。子どもが見つけるまで待ちます。</p>'+
- '<h3>今日、自力でできた回数</h3>'+metric('look','文字を探す')+metric('position','場所を思い出す')+metric('listen','声で札を取る')+
- '<p class="detail">ヒントでは、並んでいる札を見分けられる長さの文字を赤くします。図鑑では100首を見分ける長さで示します。</p><p class="detail">ヒントや聞き直しなしで、最初に正しい札を取れた回数です。お手本、消音や音声が出なかったときの文字出題、残り1枚の回は集計から除きます。記録は直近400回から集計します。</p>'+
- '<h3>これまでに声だけで取れた札</h3><p>自力で取れた　<b>'+win+' / 100 枚</b>　　別の日にも　<b>'+twice+' 枚</b></p>'+
- '<p>おまかせは2枚ずつ並べ、初めて取る歌にはヒントを出します。「つぎへ」を押すと次の歌に進みます。取らずに進んだ歌は成績に入りません。読み上げる歌は100首を一巡するまで重複せず、一巡したら混ぜ直します。「ふだ」から範囲を絞ったときは、その中で一巡します。</p>'+
+ '<p>紙の札でも、まず2枚並べて「'+word+'」と読み、少し待ちます。迷ったら「'+f+'」と札の最初だけ伝えて、自分で探す時間をとってみてください。</p>'+
+ '<h3>今日、自力でできた回数</h3>'+metric('look','文字を探す')+metric('position','場所を思い出す')+metric('listen','上の句だけで取る')+
+ '<p class="detail">ヒントや聞き直しがなく、最初の一度で取れた回数です。下の句を聞いてから取った札も練習回数には入ります。飛ばした歌、文字だけの出題、最後の1枚、以前のお手本は除きます。直近400回が対象です。</p>'+
+ '<h3>これまでに上の句だけで取れた札</h3><p>自力で取れた　<b>'+win+' / 100 枚</b>　　別の日にも　<b>'+twice+' 枚</b></p>'+
+ '<p>「おまかせ」では、まず上の句を聞きます。初めての歌は約2秒後、取ったことのある歌は下の句が始まる頃にヒントが出ます。札を探せるようになると2枚から4枚、上の句だけでも取れてくると6枚に増えます。迷う回が続くと枚数が減ります。</p><p>「つぎへ」だけなら、100首を一巡するまで同じ歌は出ません。ヒントが必要だった歌は、ほかの札を4枚以上取ってから「おさらい」で1首だけ試せます。「つぎへ」で元の続きに戻ります。</p>'+
  '<h3>朗読の速さ</h3>'+opts('speed',[[.8,'ゆっくり'],[1,'ふつう'],[1.2,'はやめ']],st.speed)+
  '<div class="row">'+btn('challenge','おすすめの'+suggestBoard()+'枚で練習')+(st.picks.length>=2?btn('pickedLesson','選んだ歌でおまかせ練習','main'):'')+btn('setup:listen','耳で取る練習')+'</div>'+
  '<details><summary>札と音声の仕様・資料</summary><p class="detail">取り札は縦書きで、濁点を外した表記です。決まり字は全100首が残っているときの音を基準にしています。読みや歌の表記は版によって異なります。44番と74番は元のまなびランドの読みを使っています。全首から選べる少数札の練習用で、対戦や空札はありません。</p><p class="detail"><a href="./hyakunin-classic.html" target="_blank" rel="noopener">まなびランドの朗読・本文</a> ／ <a href="https://github.com/fumiama/OguraHyakuninIsshu" target="_blank" rel="noopener">読み札画像と漢字表記</a> ／ <a href="https://akinotakai.net/about_karuta/kimariji/" target="_blank" rel="noopener">大津あきのた会の決まり字</a></p></details>')
@@ -506,9 +524,10 @@ document.addEventListener('click',e=>{
  case 'hint':hint();break;
  case 'read':read();break;
  case 'finish':summary();break;
- case 'again':begin(g.mode,g.pool,g.count,g.run);break;
+ case 'recap':reviewOne();break;
+ case 'again':begin(g.mode,g.pool,g.count,g.run,g.recap);break;
  case 'fresh':if(g.run)advance();else begin();break;
- case 'auto':begin('lesson',null,2,newRun(true,g.run?.taken));break;
+ case 'auto':begin('lesson',null,practiceSize(),newRun(true,g.run?.taken));break;
  case 'rest':
  stop();Garden.mood(poems[81]);say('また あそぼうね','おやすみなさい');frame('おしまい',0,0,'heart');$('#field').innerHTML='<div class="sheet summary"><h2>きょうは ここまで</h2><p class="short">'+praise(g.events)+'</p></div>';act(btn('fresh','また あそぶ','main'));break;
  case 'pickedLesson':train(swap(st.picks),2,true);break;

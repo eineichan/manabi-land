@@ -6,7 +6,9 @@ const medal = n => {
  return s.days.length >= 2 ? 3 : s.listen ? 2 : s.seen || s.look || s.position || s.attempts ? 1 : 0;
 };
 const known = () => order.filter(n=>score(n).listen);
-const signature = (n, list) => face(n).slice(0,Math.max(2,mark(n,list).length));
+// Keep a short, familiar start for each card. Extend it if another card on
+// this particular board starts the same way.
+const signature = (n,list) => face(n).slice(0,Math.max(Math.min(3,anchor(n).length),mark(n,list).length));
 const dueToday = () => seen().filter(n=>score(n).last<tickDay() && score(n).review<=tickDay())
  .sort((a,b)=>score(a).review-score(b).review || score(b).err-score(a).err);
 const seasonalSteps=[2,4,6,8,12];
@@ -27,11 +29,53 @@ function nextSet(){
  if(candidates.length<2)candidates=[...new Set([...candidates,...seen(),...first])];
  return candidates.slice(0,size);
 }
+function practiceSize(){
+ const recent=st.log.filter(e=>e.auto&&!e.recap&&!e.byText&&[2,4,6].includes(e.size)).slice(-6);
+ const size=recent.at(-1)?.size||2;
+ const last=recent.slice(-3);
+ if(size>2&&last.length===3&&last.every(e=>e.size===size)&&last.filter(e=>!e.found).length>=2)return size-2;
+ // Locating a card using its printed start is a useful first step. For six
+ // choices also require successful retrieval from the upper verse alone.
+ if(size<6&&recent.length===6&&recent.every(e=>e.size===size)&&recent.filter(e=>e.found).length>=5
+    &&(size===2||recent.filter(e=>e.clean).length>=3))return size+2;
+ return size;
+}
+function reviewChoice(){
+ if(!g.run?.adaptive||g.recap||!g.locked||!st.sound||g.byText)return null;
+ const recent=st.log.filter(e=>e.auto&&!e.byText).slice(-30);
+ if(recent.slice(-4).some(e=>e.recap)||g.run.taken-g.run.reviewAt<4)return null;
+ const {deck,at}=g.run.rotation;
+ const seen=new Set();
+ let choice=null;
+ for(const e of recent.reverse()){
+  if(seen.has(e.n))continue;
+  const spaced=seen.size>=4;
+  seen.add(e.n);
+  if(!spaced||e.clean||e.recap||g.board.includes(e.n)||e.n===deck[at]||!score(e.n).err)continue;
+  if(e.wrong)return e;
+  if(!choice)choice=e;
+ }
+ return choice;
+}
+function reviewOne(){
+ const e=reviewChoice();
+ if(!e)return;
+ const run=g.run,{deck,at}=run.rotation;
+ const excluded=[...g.board,deck[at],e.n];
+ const others=swap(ids.filter(n=>!excluded.includes(n)));
+ const cards=[e.n,...others.slice(0,g.count-1)];
+ run.reviewBoard=cards;run.reviewAt=run.taken;
+ begin('lesson',cards,cards.length,run,e);
+}
 // The deck is the order of the readings. A wrong tap, a hint or a replay
 // must never add to it. The other cards on the mat are just choices.
 function deal(run,count){
  const {pool}=run, size=pool.length, half=Math.floor(size/2);
  let {deck,at,last}=run.rotation;
+ if(run.reviewBoard){
+  last=last.concat(run.reviewBoard);
+  run.reviewBoard=null;
+ }
  if(at===deck.length){
   deck=swap(pool);at=0;
   // Keep the first pair clear of the previous board, even across a shuffle.
@@ -49,8 +93,9 @@ function deal(run,count){
   // In the second half change partners so the same pairs don't recur.
   const shift=Math.floor((half-1)/2);
   const other=at<half?at+half:(at-half+shift)%half;
-  board=[target,deck[other]];
- }else{
+  if(!last.includes(deck[other])||size<4)board=[target,deck[other]];
+ }
+ if(!board){
   const upcoming=deck[at+1];
   const others=swap(pool.filter(n=>n!==target));
   const rank=n=>Number(last.includes(n))+2*Number(n===upcoming);
@@ -63,6 +108,25 @@ function soundInputOpen(){
  if(g.phase!=='listen'||g.byText||!st.sound||voice.ended)return true;
  // Guard against taps on the recorded lead-in, without scoring children on speed.
  return voice.currentTime>=poems[g.n].bounds[0]+.07;
+}
+// Use the recording's position, not a wall clock. Playback may buffer, be
+// paused, or be slowed down. Check again on a tap between media events.
+function updateClue(ended=false){
+ if(g.mode!=='lesson'||g.locked||!g.ready||g.byText)return;
+ const at=voice.currentTime;
+ if(!g.help&&(ended||at>=g.clueAt)){
+  g.help=true;cue(g.n);accents();
+ }
+ if(ended&&!g.pointed){
+  g.pointed=true;cue(g.n,'ここだよ');accents(true);
+  $$('.board .fuda').find(el=>el.dataset.act==='take:'+g.n)?.classList.add('flash');
+ }
+}
+function followReading(){
+ const key=aKey;
+ voice.ontimeupdate=()=>{if(key===aKey)updateClue()};
+ voice.onended=()=>{if(key===aKey)updateClue(true)};
+ updateClue();
 }
 function readyToRead(){
  g.ready=false;g.played=false;
