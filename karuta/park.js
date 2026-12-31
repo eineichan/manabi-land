@@ -41,13 +41,19 @@ const KarutaPark = (()=>{
   const base=fresh();
   base.sound=!p.muted;
   const valid=n=>Number.isInteger(n)&&n>=1&&n<=100;
-  // Old stars are suggestions for the first lesson, never independent audio wins.
   if(!data||typeof data!=='object')return base;
   if(['usagi','kuma','neko'].includes(data.pet))base.pet=data.pet;
   if([.8,1,1.2].includes(data.speed))base.speed=data.speed;
   if(typeof data.sound==='boolean')base.sound=data.sound;
   const list=values=>Array.isArray(values)?[...new Set(values.filter(valid))]:[];
   base.picks=list(data.picks);
+  const rotation=data.rotation;
+  if(rotation && Number.isInteger(rotation.at) && rotation.at>0 && rotation.at<=ids.length){
+   const deck=list(rotation.deck),last=list(rotation.last);
+   if(deck.length===ids.length && last[0]===deck[rotation.at-1] && last.length<=12){
+    base.rotation={deck,at:rotation.at,last};
+   }
+  }
   if(Array.isArray(data.log))base.log=data.log.filter(v=>valid(v?.n)&&[.8,1,1.2].includes(v.speed)&&valid(v.size)&&(v.ms===null||Number.isFinite(v.ms))).slice(-400);
   if(data.last&&typeof data.last.label==='string')base.last={day:data.last.day,label:data.last.label,cards:list(data.last.cards)};
   for(const n of ids){

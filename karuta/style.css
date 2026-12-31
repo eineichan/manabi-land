@@ -213,16 +213,23 @@ nav button{min-width:35px}nav{gap:8px}nav button b{font-size:11px}nav button:las
 body:has(#mat[data-listening="true"]){--hill:clamp(152px,25svh,268px)}
 #mat[data-listening="true"]{gap:clamp(12px,2.1svh,24px);padding-block:clamp(14px,2.3svh,27px) max(22px,env(safe-area-inset-bottom))}
 #mat[data-listening="true"] .session{min-height:1.5em;font-size:clamp(15px,1.45vw,20px);color:#645338;letter-spacing:.03em}
-#mat[data-listening="true"] #actions{min-height:60px;gap:clamp(10px,1.8vw,22px)}
+#mat[data-listening="true"] #actions{min-height:60px;gap:clamp(8px,1.8vw,22px)}
+#mat[data-listening="true"] #actions:has([data-act="next"]){
+ display:grid;grid-template-columns:1fr 1.85fr 1.48fr 1.5fr;max-width:660px;
+}
+#mat[data-listening="true"] #actions .btn{padding-inline:0;white-space:nowrap}
+#mat[data-listening="true"] [data-act="full"]{grid-column:2/4}
+#mat[data-listening="true"] [data-act="next"]{font-size:clamp(19px,1.6vw,25px)}
 #mat[data-listening="true"] .btn:disabled{opacity:.8}
 #mat #actions .first-read{min-width:min(100%,290px);font-size:clamp(22px,2vw,28px);letter-spacing:.08em;min-height:58px;padding-block:5px}
 .extra{padding-top:12px;border-top:2px dashed #dbcda9}
 .extra .vlist,details p{margin-top:14px}
 summary{cursor:pointer;min-height:40px;display:list-item;line-height:2.25}
 @media(max-width:550px){
- #mat[data-listening="true"] #actions{gap:2.3vw}
- #mat[data-listening="true"] #actions .btn:not(.first-read){padding-inline:2.8vw;font-size:clamp(14px,4vw,17px);letter-spacing:0;gap:.35em}
- #mat[data-listening="true"] #actions .btn.plain{padding-inline:1vw}
+ #mat[data-listening="true"] #actions{gap:1.7vw}
+ #mat[data-listening="true"] #actions .btn:not(.first-read){font-size:clamp(14px,4vw,17px);letter-spacing:0;gap:.3em}
+ #mat[data-listening="true"] #actions .btn.main{font-size:clamp(17px,4.8vw,21px)}
+ #mat[data-listening="true"] #actions .btn:not([data-act="full"],.first-read) i{display:none}
  #mat #actions .first-read{min-width:65%}
 }
 @media(max-height:630px) and (orientation:landscape){
@@ -238,7 +245,6 @@ summary{cursor:pointer;min-height:40px;display:list-item;line-height:2.25}
  #mat[data-listening="true"]{padding-top:11px;gap:13px}
 }
 @media(max-height:640px) and (orientation:portrait){
- #mat[data-listening="true"] .session{display:none}
  #mat[data-listening="true"]{padding-top:16px}
  #say h1.long{font-size:16px}
 }

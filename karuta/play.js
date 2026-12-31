@@ -2,17 +2,16 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), dlg=$('#dialog'), voice=$('#voice');
 const ids=Object.values(poems).map(p=>p.id);
 const first=[87,18,57,22,70,81,77],order=[...first,...ids.filter(n=>!first.includes(n)).sort((a,b)=>poems[a].key.length-poems[b].key.length||a-b)];
-const any=a=>a[Math.floor(Math.random()*a.length)];
 const swap=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[b[i],b[k]]=[b[k],b[i]]}return b};
 const tickDay=()=>{const t=new Date();return Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)};
 const kana=s=>s.normalize('NFD').replace(/[\u3099\u309a]/g,'');
 const face=n=>kana(poems[n].lower.join(''));
 function mark(n,list=ids){let t=face(n);for(let i=1;i<=t.length;i++)if(!list.some(k=>k!==n&&face(k).startsWith(t.slice(0,i))))return t.slice(0,i);return t}
 const anchor=n=>face(n).slice(0,Math.max(2,mark(n).length));
-function fresh(){return {pet:'usagi',speed:1,sound:true,picks:[],scores:{},log:[],last:null}}
+function fresh(){return {pet:'usagi',speed:1,sound:true,picks:[],scores:{},log:[],last:null,rotation:null}}
 let user=KarutaPark.open(),local=KarutaPark.available();
 const player=()=>user.players[user.num];
-let st=KarutaPark.read(player()),g={},aKey=0,banner,readTimer,flowTimer;
+let st=KarutaPark.read(player()),g={},aKey=0,banner,readTimer;
 function save(){
  try{KarutaPark.write(player(),st);local=true}catch{
   if(local)toast('きろくを ほぞん できなかったよ。');
@@ -89,7 +88,7 @@ addEventListener('pointerup',primeTakeSound,{passive:true});
 addEventListener('keydown',primeTakeSound);
 addEventListener('pagehide',stopTakeSound);
 function soundIcon(){$('#volume').innerHTML=ico(st.sound?'volume':'off');$('#volume').setAttribute('aria-label',st.sound?'おとを けす':'おとを だす')}
-function stop(){aKey++;clearTimeout(flowTimer);voice.onplaying=voice.onended=voice.onerror=null;voice.pause();clearTimeout(readTimer)}
+function stop(){aKey++;voice.onplaying=voice.onended=voice.onerror=null;voice.pause();clearTimeout(readTimer)}
 function speak(n,part='voice',start,fail){
  stop();let key=aKey,bad=()=>{if(key!==aKey)return;stop();if(fail)fail();else toast('こえが でなかったよ。もういちど おしてね。')};
  if(!st.sound){if(fail)fail();return}
@@ -118,26 +117,25 @@ function frame(title,idx=0,total=0,icon='flower'){
  $('#field').innerHTML='';$('#actions').innerHTML='';
 }
 function act(s){$('#actions').innerHTML=s}
-// No deadline on a child's turn. Only the gap between readings is timed.
-function schedule(delay,fn){
- const key=aKey,round=g;
- clearTimeout(flowTimer);
- flowTimer=setTimeout(()=>{
-  if(key===aKey&&round===g&&!dlg.open&&!document.hidden)fn();
- },delay);
+function advance(){
+ if(g.run){
+  if(g.run.started)begin(g.mode,null,g.count,g.run);
+ }else if(g.locked){g.step++;next()}
 }
-function advance(){if(g.locked){g.step++;next()}}
 function practiceFrame(){
- const label=g.run.taken?'とれた　'+g.run.taken+'まい':'';
- $('#steps').innerHTML=label?'<span class="caught">'+label+'</span>':'';
+ const {rotation,taken}=g.run;
+ const position=rotation.at+' / '+rotation.deck.length;
+ $('#steps').innerHTML='<span>'+position+'</span>'+(taken?'<span class="caught">とれた　'+taken+'まい</span>':'');
 }
-function practiceControls(active){
- act(btn('read','もういちど','',st.sound?'volume':'eye',!active)+btn('hint','ヒント','','bulb',!active)+btn('pause','やすむ','plain'));
+function practiceControls(){
+ const listen=g.locked?btn('full','うたを きく','','volume'):
+  btn('read','もういちど','',st.sound?'volume':'eye')+btn('hint','ヒント','','bulb');
+ act(btn('pause','やすむ','plain')+listen+btn('next','つぎへ','main'));
 }
 function pausePractice(){
  if(!g.run)return;
  popup('pause','ひとやすみ','<div class="row">'+btn('close','つづける','main')+btn('again','おなじ ふだで')+btn('fresh','ふだを かえる')+'</div>'+
-  '<div class="row">'+btn('menu','れんしゅうを えらぶ','plain')+'<a class="btn plain" href="./index.html">ホーム</a></div>');
+  '<div class="row">'+(g.run.pool.length<ids.length?btn('auto','100しゅ ぜんぶ','main'):'')+btn('menu','れんしゅうを えらぶ','plain')+'<a class="btn plain" href="./index.html">ホーム</a></div>');
 }
 function cue(n,sub=''){
  const start=signature(n,g.board),sound=poems[n].key;
@@ -187,58 +185,37 @@ function waka(n,show=true,k=false){
  return '<div class="waka">'+lines+'<br>'+(show?low.map(v=>'<span>'+v+'</span>').join(''):'<span>　　　＊　＊　＊</span>')+'</div>'
 }
 const seen=()=>order.filter(n=>score(n).seen||score(n).attempts);
-function plan(skip=[]){
- const unused=n=>!score(n).seen&&!score(n).attempts;
- // Inside a priority group every poem has a chance to open the session.
- const fresh=[...new Set([...swap(st.picks),...swap(player().legacy),...swap(ids)])].filter(unused);
- const previous=st.last?.cards||[];
- const pool=[...fresh,...swap(ids.filter(n=>!unused(n))).sort((a,b)=>
-   Number(previous.includes(a))-Number(previous.includes(b))||
-   score(a).seen-score(b).seen||score(b).err-score(a).err)];
- const options=skip.length?pool.filter(n=>!skip.includes(n)):pool;
- const one=options[0],candidates=options.slice(1,Math.max(2,fresh.filter(n=>!skip.includes(n)).length));
- // Prefer different first characters when the two have not been selected explicitly.
- const two=st.picks.includes(options[1])||player().legacy.includes(options[1])?options[1]:
-  candidates.find(n=>face(n)[0]!==face(one)[0])||options[1];
- return [one,two];
+function newRun(started=false,taken=0,pool=ids){
+ const all=pool.length===ids.length;
+ const rotation=(all&&st.rotation)||{deck:[],at:0,last:[]};
+ return {started,taken,pool,rotation,all};
 }
-function newRun(started=false,taken=0){return {started,taken,sets:0}}
 function train(pool,count=pool.length,model=false){
- const run={...newRun(true),fixed:pool};
- begin(model?'lesson':'listen',pool,count,run);
+ begin(model?'lesson':'listen',null,count,newRun(true,0,pool));
+}
+// A single poem opened from the book starts a full deck with that poem.
+function startWith(n){
+ const run=newRun(true);
+ run.rotation={deck:[n,...swap(ids.filter(k=>k!==n))],at:0,last:[]};
+ begin('lesson',null,2,run);
 }
 function begin(mode='auto',pool=null,count=2,run=null){
- if(mode==='auto'){
-  run=run||newRun();
-  ({pool,mode,count}=automatic(run));
- }
+ if(mode==='auto'){mode='lesson';run=newRun()}
  stop();if(dlg.open)dlg.close();
- let list=Array.from(new Set(pool));
- if(list.length<count)list.push(...swap(order.filter(n=>!list.includes(n))).slice(0,count-list.length));
- let b=mode==='lesson'?list.slice(0,2):swap(list).slice(0,count);
- const takeAll=mode==='match'||mode==='paper';
- // A card may be read twice. Hearing one card does not give away the next one.
- let seq;
- if(mode==='lesson')seq=[...swap(b),...swap([...b,any(b)])];
- else if(b.length===2&&(mode==='recall'||run))seq=swap([...b,any(b)]);
- else if(mode==='recall')seq=swap(b).slice(0,3);
- else seq=swap(b).slice(0,takeAll?b.length:Math.min(6,b.length));
- g={mode,run,source:[...pool],seq,board:swap(b),step:0,events:[],n:seq[0],again:[],removed:[],bloomed:[],pool:b,count:b.length};
+ let b,seq;
+ if(run){
+  // Only an explicit retry supplies the board. Next always deals once.
+  b=pool||deal(run,count);
+  seq=[b[0]];
+ }else{
+  const list=[...new Set(pool)];
+  if(list.length<count)list.push(...swap(order.filter(n=>!list.includes(n))).slice(0,count-list.length));
+  b=swap(list).slice(0,count);
+  const takeAll=mode==='match'||mode==='paper';
+  seq=swap(b).slice(0,takeAll?b.length:Math.min(6,b.length));
+ }
+ g={mode,run,seq,board:swap(b),step:0,events:[],n:seq[0],removed:[],bloomed:[],pool:b,count:b.length};
  Garden.set(st.pet);soundIcon();window.scrollTo(0,0);next();
-}
-function continuePractice(){
- const run=g.run;
- if(g.mode==='lesson')run.sets++;
- const cards=[...new Set(g.events.map(e=>e.n))];
- st.last={label:praise(g.events),day:tickDay(),cards};save();
- if(run.fixed)return nextChoice();
- begin('auto',null,2,run);
-}
-function nextChoice(){
- const deck=g.run.fixed;
- const other=swap(deck.filter(n=>!g.board.includes(n)));
- const pool=other.concat(swap(g.board)).slice(0,g.count);
- begin(g.mode==='lesson'&&deck.length>2?'lesson':'listen',pool,g.count,g.run);
 }
 function next(){
  if(g.step===0){
@@ -248,7 +225,6 @@ function next(){
  stop();if(!g.run||!g.step)Garden.mood(null);Object.assign(g,{help:false,wrong:false,repeat:false,ready:false,played:false,t0:0,locked:false,byText:false});
  if(g.step>=g.seq.length){
   if(g.mode==='paper')return paperEnd();
-  if(g.run)return continuePractice();
   return summary()
  }
  g.n=g.seq[g.step];let n=g.n;
@@ -262,13 +238,17 @@ function next(){
  g.t0=performance.now();return
  }
  g.phase='listen';
- g.model=g.mode==='lesson'&&g.step<2;
- if(g.mode==='lesson'&&g.step===2)g.board.reverse();
+ g.model=g.mode==='lesson'&&!score(n).seen&&!score(n).attempts;
  readyToRead()
 }
 function read(){
  if(g.locked||g.phase!=='listen')return;
- if(g.run)g.run.started=true;
+ if(g.run){
+  g.run.started=true;
+  if(g.run.all&&st.rotation!==g.run.rotation){
+   st.rotation=g.run.rotation;save();
+  }
+ }
  if(g.played)g.repeat=true;
  let n=g.n,p=poems[n];g.played=true;g.ready=false;g.t0=0;
  $$('.board .fuda').forEach(b=>b.disabled=true);
@@ -282,11 +262,15 @@ function read(){
    g.help=true;cue(n,'この ふだは どこ？');accents();
   }else if(text)say('「<span>'+p.key+'</span>」',st.sound?'こえが でないよ':'どの ふだかな？',p.key.length>3);
   else say(g.count===2?'どっち？':'どれかな？');
-  if(g.run)practiceControls(true);
+  if(g.run)$$('#actions [data-act="read"],#actions [data-act="hint"]').forEach(b=>b.disabled=false);
   else act(btn('read','もういちど','',st.sound?'volume':'book')+btn('hint','ヒント','','bulb'));
  }
  say(st.sound?'きいてね':'みてね');
- if(g.run)practiceControls(false);else act(btn('read','もういちど','','volume'));
+ if(g.run){
+  // Keep Next in the DOM while playback starts, even during a rapid tap.
+  practiceControls();
+  $$('#actions [data-act="read"],#actions [data-act="hint"]').forEach(b=>b.disabled=true);
+ }else act(btn('read','もういちど','','volume'));
  speak(n,'kami',()=>enable(false),()=>enable(true))
 }
 function hint(){
@@ -332,15 +316,12 @@ function take(n,el){
  $$('.board .fuda').forEach(b=>b.disabled=true);
  if(was==='listen'){
   learn(n);
-  if(g.mode==='match')g.removed.push(n);
-  else if(!g.model&&(!g.byText||g.run)&&(g.wrong||g.help||g.repeat)&&!g.again.includes(n)){
-   if(g.run&&g.seq.at(-1)===n)g.seq.push(any(g.board.filter(other=>other!==n)));
-   g.seq.push(n);g.again.push(n);
-  }
   if(g.run){
+   st.last={label:praise(g.events),day:tickDay(),cards:[...g.board]};save();
    g.run.taken++;practiceFrame();accents(true);cue(n,'とれた！');
-   practiceControls(false);schedule(730,advance);return
+   practiceControls();return
   }
+  if(g.mode==='match')g.removed.push(n);
   Garden.mood(poems[n]);cue(n,'とれた！');
  }else say('とれた！','「'+mark(n,g.board)+'」だね');
  act((was==='listen'?btn('full','うたを きく','','volume'):'')+btn('next',g.step+1===g.seq.length?'できた！':'つぎへ','main'))
@@ -385,8 +366,7 @@ function popup(key,title,html){
 function close(){
  stop();dlg.close();modal='';
  if(g.run){
-  if(g.locked)schedule(550,advance);
-  else readyToRead();
+  if(!g.locked)readyToRead();
   return;
  }
  if(g.phase==='listen'&&g.played&&!g.locked){
@@ -397,7 +377,7 @@ function close(){
 const entry=(k,ic,t,l)=>'<button data-act="'+k+'" class="item">'+ico(ic)+'<b>'+t+'<small>'+l+'</small></b></button>';
 function menu(){
  popup('menu','ふだを えらぶ','<div class="vlist">'+
- entry('auto','volume','おまかせ','2まいから。はじめは ヒントつき')+
+ entry('auto','volume','おまかせ','100しゅを 2まいずつ。はじめての うたは ヒントつき')+
  entry('setup:listen','game','こえだけで とる','ふだの かずを えらべるよ')+
  '</div><div class="row">'+btn('close','つづける','main')+btn('book','うたずかん','','book')+'</div>'+
  '<details class="extra"><summary>ほかの れんしゅう</summary><div class="vlist">'+
@@ -416,7 +396,7 @@ function setup(){
  let pool=source(),counts=[2,4,6,8,12].filter(x=>x<=pool.length);
  if(!counts.includes(cfg.count))cfg.count=counts.at(-1)||2;
  const titles={look:'もじさがし',position:'ばしょあて',match:'とりきり かるた',listen:'こえだけで とる'};
- const info={look:'みほんと おなじ もじを さがしてね。',position:'ばしょを おぼえたら、うらがえして あてよう。',match:'とった ふだは きえるよ。さいごの 1まいまで とってみよう。',listen:'とると つぎの うたを よむよ。'};
+ const info={look:'みほんと おなじ もじを さがしてね。',position:'ばしょを おぼえたら、うらがえして あてよう。',match:'とった ふだは きえるよ。さいごの 1まいまで とってみよう。',listen:'「つぎへ」で つぎの うたを よむよ。'};
  const ranges=[['all','100しゅ ぜんぶ'],['suggest','おすすめ'],['one','1もじで わかる 7まい'],['seen','であった ふだ'],['pick','えらんだ ふだ'],...(player().legacy.length>=2?[['prior','まえの かるたの ふだ']]:[]),['review','おさらい']];
  const scope=ranges.find(([key])=>key===cfg.range)?.[1]||'どの ふだに する？';
  popup('setup',titles[cfg.type],'<p>'+info[cfg.type]+'</p>'+
@@ -470,14 +450,14 @@ function parent(){
  popup('parent','おうちの方へ','<h3>遊ぶ人</h3>'+opts('who',user.players.map((p,i)=>[i,KarutaPark.html(p.name)]),user.num)+
  '<p class="detail">'+(local?(player().id?'まなびランドと同じ名前で、このブラウザに保存します。':'このブラウザではゲストとして記録します。名前はホームで追加できます。'):'この環境では記録を保存できません。')+'</p>'+
  '<p class="detail"><a href="./index.html">まなびランドのホーム</a>　／　<a href="./hyakunin-classic.html">前の百人一首で遊ぶ</a></p>'+
- (player().legacy.length?'<p class="detail">前の百人一首で集めた '+player().legacy.length+' 枚は、おまかせ練習で優先します。ここで声だけで取れた札は別に数えます。</p>':'')+
+ (player().legacy.length?'<p class="detail">前の百人一首で集めた '+player().legacy.length+' 枚は、「ふだ」から選べます。ここで声だけで取れた札は別に数えます。</p>':'')+
  '<div class="row">'+btn('picker','知っている歌を選ぶ','main')+btn('paperSetup','紙の札で遊ぶ')+'</div>'+
  '<div class="tip"><b>今日の声かけ</b><p>'+KarutaPark.html(latest)+'</p></div>'+
  '<p>まずは紙の札も2枚だけ。読む前に「'+f+'の札はどこだっけ？」と指で確かめてから「'+word+'」と読んでみてください。場所を入れ替えてもう一回。子どもが見つけるまで待ちます。</p>'+
  '<h3>今日、自力でできた回数</h3>'+metric('look','文字を探す')+metric('position','場所を思い出す')+metric('listen','声で札を取る')+
- '<p class="detail">見本では、並んでいる札を見分けられる長さの文字を赤くします。図鑑では100首を見分ける長さで示します。</p><p class="detail">ヒントや聞き直しなしで、最初に正しい札を取れた回数です。お手本の2回、消音や音声が出なかったときの文字出題、残り1枚の回は集計から除きます。記録は直近400回から集計します。</p>'+
+ '<p class="detail">ヒントでは、並んでいる札を見分けられる長さの文字を赤くします。図鑑では100首を見分ける長さで示します。</p><p class="detail">ヒントや聞き直しなしで、最初に正しい札を取れた回数です。お手本、消音や音声が出なかったときの文字出題、残り1枚の回は集計から除きます。記録は直近400回から集計します。</p>'+
  '<h3>これまでに声だけで取れた札</h3><p>自力で取れた　<b>'+win+' / 100 枚</b>　　別の日にも　<b>'+twice+' 枚</b></p>'+
- '<p>おまかせは2枚ずつ。最初に上の句の音と取り札の頭を一緒に示し、次は声だけで繰り返します。慣れると覚えた札を4枚、6枚と並べて復習します。「ふだ」から枚数を選んで声だけでも練習できます。</p>'+
+ '<p>おまかせは2枚ずつ並べ、初めて取る歌にはヒントを出します。「つぎへ」を押すと次の歌に進みます。取らずに進んだ歌は成績に入りません。読み上げる歌は100首を一巡するまで重複せず、一巡したら混ぜ直します。「ふだ」から範囲を絞ったときは、その中で一巡します。</p>'+
  '<h3>朗読の速さ</h3>'+opts('speed',[[.8,'ゆっくり'],[1,'ふつう'],[1.2,'はやめ']],st.speed)+
  '<div class="row">'+btn('challenge','おすすめの'+suggestBoard()+'枚で練習')+(st.picks.length>=2?btn('pickedLesson','選んだ歌でおまかせ練習','main'):'')+btn('setup:listen','耳で取る練習')+'</div>'+
  '<details><summary>札と音声の仕様・資料</summary><p class="detail">取り札は縦書きで、濁点を外した表記です。決まり字は全100首が残っているときの音を基準にしています。読みや歌の表記は版によって異なります。44番と74番は元のまなびランドの読みを使っています。全首から選べる少数札の練習用で、対戦や空札はありません。</p><p class="detail"><a href="./hyakunin-classic.html" target="_blank" rel="noopener">まなびランドの朗読・本文</a> ／ <a href="https://github.com/fumiama/OguraHyakuninIsshu" target="_blank" rel="noopener">読み札画像と漢字表記</a> ／ <a href="https://akinotakai.net/about_karuta/kimariji/" target="_blank" rel="noopener">大津あきのた会の決まり字</a></p></details>')
@@ -518,7 +498,6 @@ document.addEventListener('click',e=>{
  st.sound=!st.sound;stop();if(!st.sound)stopTakeSound();else primeTakeSound();save();soundIcon();
  if(g.phase==='listen'&&g.played&&!g.locked){g.repeat=true;read()}
  else if(g.phase==='listen'&&!g.locked)readyToRead()
- else if(g.run&&g.locked)schedule(600,advance);
  toast(st.sound?'おとを だすよ':'おとを けしたよ');break;
  case 'take':take(n,el);break;
  case 'next':advance();break;
@@ -528,12 +507,8 @@ document.addEventListener('click',e=>{
  case 'read':read();break;
  case 'finish':summary();break;
  case 'again':begin(g.mode,g.pool,g.count,g.run);break;
- case 'fresh':
-  if(g.run?.fixed)nextChoice();
-  else if(g.run)begin('lesson',plan(g.pool),2,g.run);
-  else begin();
-  break;
- case 'auto':begin('auto',null,2,newRun(true,g.run?.taken));break;
+ case 'fresh':if(g.run)advance();else begin();break;
+ case 'auto':begin('lesson',null,2,newRun(true,g.run?.taken));break;
  case 'rest':
  stop();Garden.mood(poems[81]);say('また あそぼうね','おやすみなさい');frame('おしまい',0,0,'heart');$('#field').innerHTML='<div class="sheet summary"><h2>きょうは ここまで</h2><p class="short">'+praise(g.events)+'</p></div>';act(btn('fresh','また あそぶ','main'));break;
  case 'pickedLesson':train(swap(st.picks),2,true);break;
@@ -543,7 +518,7 @@ document.addEventListener('click',e=>{
  case 'who':switchPlayer(n);break;
  case 'filter':filter=b;book(modal==='picker');break;
  case 'detail':backPage='';useK=false;hideLow=false;detail(n);break;
- case 'single':train([sel,any(ids.filter(a=>face(a)[0]!==face(sel)[0]))],2,true);break;
+ case 'single':startWith(sel);break;
  case 'previous':case 'following':hideLow=false;detail((sel+(a==='previous'?98:100))%100+1);break;
  case 'letters':useK=!useK;detail(sel);break;
  case 'dplay':full(sel,hideLow?'kami':'voice');break;

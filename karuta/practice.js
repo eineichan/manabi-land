@@ -27,17 +27,37 @@ function nextSet(){
  if(candidates.length<2)candidates=[...new Set([...candidates,...seen(),...first])];
  return candidates.slice(0,size);
 }
-// Two small sets introduce cards. Mix familiar cards back in for a short
-// listening round, with more choices only after independent catches.
-function automatic(run){
- const due=dueToday(),familiar=known(),size=Math.min(6,suggestBoard());
- if(st.sound&&((!run.started&&due.length&&seen().length>=2)||
-    (run.sets>=2&&size>=4&&familiar.length>=size))){
-  const pool=[...new Set([...due,...swap(familiar.filter(n=>score(n).err)),...swap(familiar),...swap(seen())])].slice(0,size);
-  run.sets=0;
-  return {pool,mode:'recall',count:pool.length};
+// The deck is the order of the readings. A wrong tap, a hint or a replay
+// must never add to it. The other cards on the mat are just choices.
+function deal(run,count){
+ const {pool}=run, size=pool.length, half=Math.floor(size/2);
+ let {deck,at,last}=run.rotation;
+ if(at===deck.length){
+  deck=swap(pool);at=0;
+  // Keep the first pair clear of the previous board, even across a shuffle.
+  for(const index of [0,half]){
+   if(!last.includes(deck[index]))continue;
+   const j=deck.findIndex((n,i)=>i>0&&!last.includes(n));
+   if(j>0)[deck[index],deck[j]]=[deck[j],deck[index]];
+  }
+  if(deck[0]===last[0])[deck[0],deck[1]]=[deck[1],deck[0]];
  }
- return {pool:plan(),mode:'lesson',count:2};
+ const target=deck[at];
+ let board;
+ if(count===2 && size%2===0){
+  // With 100 poems, the first 50 boards show every card exactly once.
+  // In the second half change partners so the same pairs don't recur.
+  const shift=Math.floor((half-1)/2);
+  const other=at<half?at+half:(at-half+shift)%half;
+  board=[target,deck[other]];
+ }else{
+  const upcoming=deck[at+1];
+  const others=swap(pool.filter(n=>n!==target));
+  const rank=n=>Number(last.includes(n))+2*Number(n===upcoming);
+  board=[target,...others.sort((a,b)=>rank(a)-rank(b)).slice(0,count-1)];
+ }
+ run.rotation={deck,at:at+1,last:board};
+ return board;
 }
 function soundInputOpen(){
  if(g.phase!=='listen'||g.byText||!st.sound||voice.ended)return true;
@@ -52,13 +72,7 @@ function readyToRead(){
   if(!g.run.started){
    say(st.sound?'よんでも いい？':'ふだを みてね');
    act(btn('read',st.sound?'よんで！':'はじめる','sun first-read',st.sound?'volume':'play'));
-  }else{
-   const changed=!g.step||g.mode==='lesson'&&g.step===2;
-   say(changed?'ふだを みてね':st.sound?'きいてね':'みてね');
-   practiceControls(false);
-   // Only deal changes need a moment to scan the board.
-   schedule(changed?950:90,read);
-  }
+  }else read();
   return;
  }
  const label=g.mode==='match'?'とりきり かるた':st.sound?'きいて とろう':'みて とろう';
